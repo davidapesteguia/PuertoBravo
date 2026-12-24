@@ -74,7 +74,7 @@ class Proceso:
         self.errores = open(os.path.join(self.datos, "_salida.txt"), "w", encoding="utf-8", errors="replace")
         self.p = subprocess.Popen([sys.executable, AGENTE, raiz, self.datos, modo, json.dumps(opc)], cwd=self.datos, env=entorno,
                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=self.errores)
-        self.info = self._leer(240)              # la primera vez, un juego puede tener que preparar sus sonidos
+        self.info = self._leer(900)              # la primera vez, un juego puede tener que preparar sus sonidos
 
     def _leer(self, espera):
         caja = {}
