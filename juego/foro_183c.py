@@ -299,6 +299,10 @@ def menu_viaje(p):
     def ops():
         lista = p.sis.policia_servicio.opciones_emisora(Opcion, cerrar_y)      # de servicio como policía, la emisora: pedir refuerzos
         lista += p.sis.banda_chofer.opciones_viaje(cerrar_y)      # conduce uno de los tuyos: adónde, seguir, perder a la policía... (issue 139)
+        if p.chofer_conduce() and not p.sis.banda_chofer.conduce():      # los de tu banda ya tienen sus órdenes
+            lista.append(Opcion(tr("Pedirle que vaya más o menos deprisa"), p.chofer_pide_estilo,
+                                ayuda=tr("Quien te lleva conduce a su manera: a velocidad de ciudad y parando en rojo. Cada vez que pulsas Intro cambia: deprisa, pero parando en rojo; a toda prisa, "
+                                         "sin parar en los semáforos; o sin prisa otra vez. También con Mayúsculas Y. Vale para este viaje, y no toca cómo conduce el piloto del GPS.")))
         pid, nombre = _con_quien(p)
         if pid:
             from . import menus_adultos

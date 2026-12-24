@@ -61880,6 +61880,12 @@
 "El piloto del GPS también en barcos y aeronaves": [
 "juego/piloto_vehiculos.py"
 ],
+"El piloto espera: el ancla está echada.": [
+"juego/piloto_vehiculos.py"
+],
+"El piloto espera: el motor está apagado. {tecla} lo arranca.": [
+"juego/piloto_vehiculos.py"
+],
 "El piloto frena y se arrima: algo pasa por aquí. Con la Y, sigue.": [
 "data/datos/vida.json"
 ],
@@ -88046,6 +88052,9 @@
 "Hasta que te ganes su confianza, solo hay sacos, y a precio de forastero.": [
 "juego/menus_trabajos_mundo.py"
 ],
+"Hasta qué distancia se oye el ruido de otro inquilino": [
+"editor/esquema_inquilinos.py"
+],
 "Hasta qué hora": [
 "editor/esquema_imperio.py"
 ],
@@ -109330,6 +109339,15 @@
 "juego/pareja_banda.py",
 "data/datos/relaciones.json"
 ],
+"Le pides a {n} que se dé prisa: corre más, pero para en rojo.": [
+"juego/misvehiculos.py"
+],
+"Le pides a {n} que vaya a toda prisa: corre todo lo que puede y no para en los semáforos.": [
+"juego/misvehiculos.py"
+],
+"Le pides a {n} que vaya sin prisa: a velocidad de ciudad y parando en rojo.": [
+"juego/misvehiculos.py"
+],
 "Le pides al piloto que se aparte": [
 "editor/esquema_carretera.py"
 ],
@@ -128558,6 +128576,9 @@
 ],
 "Metros entre el sitio y su puerta de servicio": [
 "editor/esquema_golpes_oficios.py"
+],
+"Metros entre las dos casas. Con cero, se quejan aunque vivan lejos.": [
+"editor/esquema_inquilinos.py"
 ],
 "Metros entre tu vehículo y el suyo para que el golpe sea una embestida tuya": [
 "editor/esquema_social_foro.py"
@@ -148287,6 +148308,9 @@
 "Pedirle que te lo devuelva sin pagar": [
 "juego/recuperar_regalo.py"
 ],
+"Pedirle que vaya más o menos deprisa": [
+"juego/foro_183c.py"
+],
 "Pedirle su coche prestado": [
 "juego/social_foro.py"
 ],
@@ -160820,6 +160844,9 @@
 ],
 "Quien te la tiene jurada te reconoce en la calle": [
 "editor/esquema_caos.py"
+],
+"Quien te lleva conduce a su manera: a velocidad de ciudad y parando en rojo. Cada vez que pulsas Intro cambia: deprisa, pero parando en rojo; a toda prisa, sin parar en los semáforos; o sin prisa otra vez. También con Mayúsculas Y. Vale para este viaje, y no toca cómo conduce el piloto del GPS.": [
+"juego/foro_183c.py"
 ],
 "Quien te lleva en su coche o pasa a buscarte va dentro de él. Si se lo atacas tú, a tiros, con granadas o embistiéndolo: con todas sus consecuencias, que es lo de serie, si el coche revienta con esa persona dentro, muere de verdad: deja tu vida social, se acaba lo vuestro (y la convivencia, si vivíais juntos) y la policía lo trata como un homicidio, con sus testigos. Si sobrevive, se acaba la relación, te tiene miedo, ya no te lleva ni vuelve a recogerte, y a menudo te denuncia. Con sin muertes, siempre sale con vida, aunque sea con heridas, y lo demás es igual. Con no pasa nada, sigue como si nada, como antes. Vale igual si es un hombre o una mujer. En un servidor en línea no hay vida social.": [
 "juego/agresion_social.py"
@@ -215308,6 +215335,9 @@
 "Vuelves al lugar donde empieza la misión, con el dinero, la salud y las armas que tenías al aceptarla.": [
 "juego/misiones.py"
 ],
+"Vuelves al mar a bordo de una lancha.": [
+"juego/misvehiculos.py"
+],
 "Vuelves al menú de la misión fallida sin saltarte nada.": [
 "juego/misiones.py"
 ],
@@ -215323,9 +215353,6 @@
 ],
 "Vuelves al principio de la carretera con todo: la carga y lo escondido. El encargo sigue, y tendrás que intentarlo otra vez.": [
 "juego/menus_contrabando.py"
-],
-"Vuelves al mar a bordo de una lancha.": [
-"juego/misvehiculos.py"
 ],
 "Vuelves al principio del libro.": [
 "juego/biblioteca.py"

@@ -547,8 +547,19 @@ class VidaSigue:
         return _num(self.mv().get("anios"), 0.0)
 
     def vs_edad_de(self, pers):
-        """Los años de una persona de tu vida (tu pareja, alguien que conoces): los de sus datos y los que han pasado."""
-        return int(_num(pers.get("edad"), AJV("edad_inicial"))) + int(self.vs_anios_pasados())
+        """Los años de una persona de tu vida (tu pareja, alguien que conoces): los de sus datos y los que han pasado. Si ya
+        ha celebrado el cumpleaños de este año, el que cumplió ese día ya cuenta (_vs_cumplen_hoy)."""
+        cumplidos = (self.mv().get("cumplidos") or {}).get(str(pers.get("id")), 0)
+        return int(_num(pers.get("edad"), AJV("edad_inicial"))) + max(int(self.vs_anios_pasados()), int(_num(cumplidos)))
+
+    def _vs_cumplen_hoy(self):
+        """Quien celebra hoy su cumpleaños tiene desde hoy un año más: antes la edad subía otro día cualquiera, cuando se
+        completaba el año de los adultos (foro, 1.8.9). Nunca va más de un año por delante de esa cuenta."""
+        if not gustos_activo(self) or not envejecer_activo(self):
+            return
+        for clave, _nombre, pers, social in self.vs_gente():
+            if social and pers.get("id") and self.vs_cumple_en(clave) == 0:
+                self.mv().setdefault("cumplidos", {})[str(pers["id"])] = int(self.vs_anios_pasados()) + 1
 
     def _vs_crecido(self, dias):
         """Los años que ha crecido en esos días el hijo que más ha crecido, con lo que de verdad ha crecido cada uno (también
@@ -1124,6 +1135,7 @@ class VidaSigue:
             return
         self._vs_dia_cumples()
         self._vs_dia_edad()
+        self._vs_cumplen_hoy()
         self._vs_dia_duelo()
         if ropa_activa(self):
             e = self.vs_ropa()

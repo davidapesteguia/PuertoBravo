@@ -1011,11 +1011,26 @@ class MisVehiculos:
             return tr('Subes al coche de {nombre}, de pasajero: te lleva a {lugar}. Con F te bajas.').format(nombre=c["nombre"], lugar=self.nombre_lugar(l) if l else "")
         return (tr('Subes a {nombre} de pasajero: conduce {nombre2}. Marca un destino con la L y te lleva. Con Q fijas y con Control disparas. Con F te bajas, y te espera. Para despedirlo, el móvil, en Servicios.').format(nombre=(v.nombre), nombre2=(c['nombre'])))
 
-    def chofer_tecla(self, k):
-        """Las teclas de conducir, cuando conduce el chófer. True si la tecla era de esas."""
+    def chofer_pide_estilo(self):
+        """Le pides a quien te lleva que vaya sin prisa, deprisa o a toda prisa. Vale mientras te lleve; tu modo del piloto no cambia."""
+        c, orden = self.chofer, ("normal", "prisa", "mucha_prisa")
+        actual = c.get("estilo", "normal")
+        c["estilo"] = orden[(orden.index(actual) + 1) % 3] if actual in orden else "normal"
+        self._piloto_prisa = None
+        self.son("menu_mover", cat="interfaz", vol=0.6)
+        self.decir({"normal": tr("Le pides a {n} que vaya sin prisa: a velocidad de ciudad y parando en rojo."),
+                    "prisa": tr("Le pides a {n} que se dé prisa: corre más, pero para en rojo."),
+                    "mucha_prisa": tr("Le pides a {n} que vaya a toda prisa: corre todo lo que puede y no para en los semáforos.")}[c["estilo"]].format(
+                        n=c["nombre"].split(",")[0]), True)
+
+    def chofer_tecla(self, k, mayus=False):
+        """Las teclas de conducir, cuando conduce el chófer. True si la tecla era de esas. Con Mayúsculas Y le pides que vaya más o menos deprisa."""
         import pygame
         if not self.chofer_conduce() or k not in (pygame.K_LEFT, pygame.K_RIGHT, pygame.K_u, pygame.K_y, pygame.K_j, pygame.K_e):
             return False
+        if k == pygame.K_y and mayus:
+            self.chofer_pide_estilo()
+            return True
         self.decir(tr('Conduce {nombre}: tú vas de pasajero. ').format(nombre=(self.chofer['nombre'])) + (tr('Vais a {nombre}.').format(nombre=(self.gps['nombre'])) if self.gps else tr("Marca un destino con la L.")), True)
         return True
 

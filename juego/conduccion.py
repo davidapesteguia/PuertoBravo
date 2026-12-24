@@ -686,7 +686,7 @@ class Conduccion:
             from . import foro_183c
             foro_183c.menu_viaje(self)
             return
-        if self.chofer_tecla(k):                                 # conduce tu chófer: las teclas de conducir no hacen nada
+        if self.chofer_tecla(k, mayus):                                 # conduce tu chófer: las teclas de conducir no hacen nada
             return
         if self.crucero_tecla(k, mayus) or self.sis.vehiculos_mas.tecla(k, mayus):      # la velocidad fija (ayudas_juego.py) o el cambio manual (vehiculos_mas.py)
             return
@@ -769,7 +769,10 @@ class Conduccion:
 
     def estilo_piloto(self):
         """Cómo conduce el piloto del GPS: normal, prisa, mucha_prisa o temerario (Opciones, o Mayúsculas Y al volante)."""
-        e = self.cfg["piloto_estilo"]
+        if self.chofer_conduce():                                # quien te lleva conduce a su manera, no con tu modo del piloto (foro, 1.8.9)
+            e = self.chofer.get("estilo", "normal")
+        else:
+            e = self.cfg["piloto_estilo"]
         return e if e in ESTILOS_PILOTO else "normal"
 
     def cambiar_estilo_piloto(self):

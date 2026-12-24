@@ -15,6 +15,7 @@ otro sitio, un golpe contra otro):
 - si el barco aparece lejos de donde lo dejó, retoma la ruta por el punto más cercano que tenga por delante, o la
   vuelve a calcular desde donde está, sin volver atrás;
 - cualquier flecha o el Espacio le quitan el mando al momento (motivo «mano»); la Y lo vuelve a poner;
+- espera, diciéndolo, si el motor está apagado o el ancla echada, y sigue solo al arrancar o levarla;
 - se para, diciéndolo, si delante hay poca agua o algo que cortaría el paso, si el barco está muy dañado, si se queda sin
   combustible o si no hay camino hasta el destino, y sigue solo cuando se puede;
 - al volver a un servidor tras un corte, sigue desde un punto seguro de la ruta o se quita, y lo dice (al_volver).
@@ -63,7 +64,7 @@ class Piloto:
 
     def __init__(self):
         self.estado = "navega"           # navega, pausado, llegado o cancelado
-        self.motivo = ""                 # por qué está pausado o cancelado: poca_agua, danado, sin_combustible, sin_camino, mano, sin_destino
+        self.motivo = ""                 # por qué está pausado o cancelado: motor_apagado, ancla, poca_agua, danado, sin_combustible, sin_camino, mano, sin_destino
         self.clave = None                # el destino para el que es la ruta
         self.destino = None              # (x, y)
         self.ruta = []                   # los puntos que le quedan; el primero es al que va ahora
@@ -234,6 +235,10 @@ def paso(p, v, dt, teclas, ruta_agua):
             _reanudar(p, pil)
         else:
             parar = ("sin_camino", tr("El piloto no encuentra un camino por el agua hasta ese destino."))
+    elif getattr(v, "motor_apagado", False):
+        parar = ("motor_apagado", tr("El piloto espera: el motor está apagado. {tecla} lo arranca.").format(tecla=p.tecla_motor_txt()))
+    elif getattr(v, "ancla", False):
+        parar = ("ancla", tr("El piloto espera: el ancla está echada."))
     elif not aire and getattr(v, "salud_max", 0) and v.salud < DANADO * v.salud_max:
         parar = ("danado", tr("El piloto se para: el barco está muy dañado para seguir solo. Llévalo tú a reparar."))
     elif not aire and not p.gastar_combustible(v, dt):

@@ -59,6 +59,7 @@ _NUMEROS = {
     "arreglo_conf": (tr("Confianza que sube al pagarlo"), _G_RENTA, _CONF, 0, 100),
     "suceso_pct": (tr("Probabilidad de que salga algo al llamar"), _G_SUCESOS, tr("Por ciento, de 0 a 100; uno al día como mucho. Su cumpleaños y las quejas de un vecino salen siempre."), 0, 100),
     "vecinos_pct": (tr("Probabilidad cada día de que un inquilino se queje del ruido de otro"), _G_SUCESOS, _PCT, 0, 100),
+    "vecinos_metros": (tr("Hasta qué distancia se oye el ruido de otro inquilino"), _G_SUCESOS, tr("Metros entre las dos casas. Con cero, se quejan aunque vivan lejos."), 0, 10000),
     "amistad_pct": (tr("Probabilidad cada día de que dos inquilinos se hagan amigos"), _G_SUCESOS, _PCT, 0, 100),
     "vecino_otro_conf": (tr("Confianza que baja en quien hace ruido al hablar con él o con ella"), _G_SUCESOS, _CONF, 0, 100),
     "irse_umbral": (tr("Por debajo de esta confianza, puede irse"), _G_MAL, tr("De 0 a 100."), 0, 100),

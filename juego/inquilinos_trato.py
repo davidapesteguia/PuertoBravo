@@ -25,6 +25,7 @@ frases, las formas de ser, los perfiles y los sucesos están en data/datos/inqui
 """
 from . import contenido
 from .i18n import tr
+import math
 import random
 import zlib
 
@@ -67,7 +68,7 @@ AJ = _Ajustes("inquilinos_trato", {
     "romance_min": 65, "romance_conf": 5, "romance_animo": 4,
     "subida_pct": 10, "subida_conf": 12, "bajada_pct": 10, "bajada_conf": 8, "abuso_pct": 125, "abuso_dia": 3,
     "pendiente_dias": 3, "pendiente_dia": 2, "arreglo_rentas": 1.5, "arreglo_conf": 6,
-    "suceso_pct": 35, "vecinos_pct": 4, "amistad_pct": 3, "vecino_otro_conf": 3,
+    "suceso_pct": 35, "vecinos_pct": 4, "vecinos_metros": 100, "amistad_pct": 3, "vecino_otro_conf": 3,
     "irse_umbral": 15, "irse_pct": 25, "denuncia_umbral": 8, "denuncia_pct": 40, "denuncia_puntos": 4, "multa_rentas": 3,
     "devolver_dias": 5, "apuro_euros": 40, "apuro_rentas": 3, "invita_min": 45, "cumple_falta_conf": 5, "trabajo_dias": 4,
     "perdon_dia": 0.5, "recuerdo_pct": 35, "tranquilo": 0.5, "animado": 1.6,
@@ -126,7 +127,7 @@ AJ = _Ajustes("inquilinos_trato", {
     "problemas_vivienda": [tr("la caldera, que hace un ruido raro"), tr("la humedad del dormitorio")],
 }, cero=("charla_conf", "visita_conf", "visita_animo", "info_min", "bano_min", "comer_min", "dormir_min", "dormir_dias", "cobijo_min", "cobijo_estrella_pct",
          "cobijo_no_conf", "prestamo_min", "pedir_no_conf", "noche_conf", "romance_conf", "romance_animo", "subida_conf", "bajada_conf", "abuso_dia",
-         "pendiente_dia", "arreglo_conf", "suceso_pct", "vecinos_pct", "amistad_pct", "vecino_otro_conf", "irse_umbral", "irse_pct",
+         "pendiente_dia", "arreglo_conf", "suceso_pct", "vecinos_pct", "vecinos_metros", "amistad_pct", "vecino_otro_conf", "irse_umbral", "irse_pct",
          "denuncia_umbral", "denuncia_pct", "denuncia_puntos", "multa_rentas", "apuro_euros", "apuro_rentas", "invita_min", "cumple_falta_conf",
          "perdon_dia", "recuerdo_pct", "prestamo_rentas"))
 
@@ -395,7 +396,7 @@ def dia(p, rng=random):
     # amistades y quejas entre vecinos
     if len(lista) >= 2:
         (la, aa, fa), (lb, ab, fb) = rng.sample(lista, 2)
-        if rng.random() * 100 < AJ("vecinos_pct") * fac and not fa.get("queja_de"):
+        if rng.random() * 100 < AJ("vecinos_pct") * fac and not fa.get("queja_de") and se_oyen(p, la, lb):
             fa["queja_de"] = lb
             fa.setdefault("vecinos", {})[lb] = _num(fa["vecinos"].get(lb)) - 15
             p.son("movil", cat="interfaz", vol=0.6)
@@ -446,6 +447,14 @@ def irse(p, lid, rng=random):
 
 
 # ====================================================================== los sucesos al llamar
+def se_oyen(p, la, lb):
+    """¿Están dos casas lo bastante cerca para que el ruido de una llegue a la otra? Con cero metros en los datos, siempre."""
+    a, b, metros = p.lug(la), p.lug(lb), AJ("vecinos_metros")
+    if a is None or b is None or metros <= 0:
+        return a is not None and b is not None
+    return a.mapa == b.mapa and math.hypot(a.x - b.x, a.y - b.y) <= metros
+
+
 def _cumple_hoy(p, f):
     return f.get("invita") is not None and int(f["invita"]) == p.dia and not f.get("fue")
 
@@ -458,6 +467,8 @@ def suceso_para(p, lid, f, rng=random):
         ops = de_tipo("cumple")
         if ops:
             return rng.choice(ops)
+    if f.get("queja_de") and not se_oyen(p, lid, f["queja_de"]):
+        f.pop("queja_de")                                        # de una partida de antes: se quejaba de quien vive en la otra punta
     if f.get("queja_de") and f["queja_de"] in p.j.alquiladas:
         ops = de_tipo("vecino")
         if ops:

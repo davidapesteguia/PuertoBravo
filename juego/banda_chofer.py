@@ -146,10 +146,7 @@ class BandaChofer(Subsistema):
         self._dice("frases_pierde")
 
     def estilo(self, e, callar=False):
-        p, c = self.p, self.j.banda_viva.chofer
-        if "estilo_antes" not in c:
-            c["estilo_antes"] = p.cfg["piloto_estilo"]
-        p.cfg["piloto_estilo"] = e
+        self.p.chofer["estilo"] = e                              # el suyo: tu modo del piloto no se toca (1.8.9)
         if not callar:
             self._dice("frases_despacio" if e == "normal" else "frases_prisa")
 
@@ -161,6 +158,7 @@ class BandaChofer(Subsistema):
         self._dice("frases_para")
 
     def _restaurar_estilo(self):
+        """De una partida de antes de la 1.8.9, que cambiaba tu modo del piloto mientras te llevaban: vuelve a ser el tuyo."""
         c = self.j.banda_viva.chofer
         if c and "estilo_antes" in c:
             self.p.cfg["piloto_estilo"] = c.pop("estilo_antes")
@@ -197,6 +195,7 @@ class BandaChofer(Subsistema):
                     self._dice("frases_despistados")
                     if not p.j.estrellas:
                         self._restaurar_estilo()
+                        p.chofer["estilo"] = "normal"            # despistada la policía, deja de correr
         self._t_susto -= dt
         if self._t_susto <= 0:
             self._t_susto = AJ("susto_cada")

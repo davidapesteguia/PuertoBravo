@@ -36,6 +36,7 @@
       "arreglo_conf": 6,
       "suceso_pct": 35,
       "vecinos_pct": 4,
+      "vecinos_metros": 100,
       "amistad_pct": 3,
       "vecino_otro_conf": 3,
       "irse_umbral": 15,

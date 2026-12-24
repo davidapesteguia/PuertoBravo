@@ -73,6 +73,17 @@ def _sapi_hablando(salida):
         return None
 
 
+def _llevar(salida, por_donde):
+    """Lleva una voz de Windows a la salida por la que suena el juego (sapi.py). Un lector de pantalla no tiene con qué: va
+    por la suya, salvo la voz de Windows que haga de lector cuando no hay ninguno abierto."""
+    if por_donde is None or salida is None:
+        return
+    for s in getattr(salida, "outputs", None) or (salida,):
+        llevar = getattr(s, "llevar_a", None)
+        if llevar is not None:
+            llevar(por_donde())
+
+
 class CanalVoz:
     """Un canal con su propia voz de Windows, aparte del lector de pantalla: habla a la vez que él, sin cortarle ni que
     él le corte. Tiene su cola: un aviso espera a que acabe el anterior del canal, salvo que se pida interrumpir, y se
@@ -88,6 +99,7 @@ class CanalVoz:
         self._crear = crear or sapi.nueva
         self._fallo = False
         self.voz = ""                   # qué voz de Windows, por su nombre; vacío, la que tenga puesta Windows
+        self.por_donde = None           # función() que dice por qué salida suena el juego: la voz va por la misma
 
     def abrir(self):
         """La voz de Windows del canal, abierta la primera vez que hace falta. None si no se puede abrir."""
@@ -98,6 +110,7 @@ class CanalVoz:
                 registro.excepcion("voz", "No se pudo abrir la voz de Windows del canal %s; va por el lector" % self.nombre)
                 self._fallo = True
                 return None
+            self.seguir_salida()                 # antes de hablar: la primera frase, también por los cascos
             if self.ajustes is not None:
                 a, self.ajustes = self.ajustes, None
                 self.ajustar(*a)
@@ -107,6 +120,9 @@ class CanalVoz:
                 except Exception:                # se desinstaló, o las opciones vienen de otro equipo: habla la de Windows
                     registro.excepcion("voz", "No está la voz de Windows elegida para el canal %s; habla la de Windows" % self.nombre)
         return self.salida
+
+    def seguir_salida(self):
+        _llevar(self.salida, self.por_donde)
 
     def elegir_voz(self, nombre):
         """Cambia la voz del canal: se vuelve a abrir con ella la próxima vez que hable."""
@@ -219,16 +235,18 @@ class Voz:
         self.canales = {}            # nombre: CanalVoz, los que hablan con su propia voz de Windows
         self.turnos = Turnos(self)   # con prisa, lo urgente primero (voz_turnos.py)
         self.guardado_t = -1e9       # cuándo entró lo último en el historial
+        self.por_donde = None        # función() que dice por qué salida suena el juego (app.py)
         self.crear_canal = None      # para las pruebas: función() que devuelve la voz de Windows de un canal
         if not muda:
             self._iniciar(sapi)
 
-    def _iniciar(self, sapi):
+    def _iniciar(self, con_windows):
         try:
-            if sapi:
+            if con_windows:
                 self.salida = sapi.nueva()
                 self.sapi = True
                 self.ajustar_sapi(*self._ajustes)
+                self.seguir_salida()
             else:
                 # Con su propia caché de COM y sin rendirse si JAWS falla: prueba NVDA, SAPI... (juego/lector.py)
                 from . import lector
@@ -241,7 +259,7 @@ class Voz:
         except Exception:
             registro.excepcion("voz", "No se pudo abrir la salida de voz")
             self.salida = None
-            if not sapi:
+            if not con_windows:
                 try:                             # último recurso: la voz de Windows
                     self._iniciar(True)
                 except Exception:
@@ -251,6 +269,13 @@ class Voz:
         self.callar()                    # que la voz de antes no se quede a media frase con su hilo de sonido en marcha
         self.callar_canales()
         self._iniciar(sapi)
+
+    def seguir_salida(self):
+        """Las voces de Windows, por la misma salida que el juego: la elegida en las opciones o la de Windows, y a la nueva si
+        cambia al enchufar o quitar unos auriculares."""
+        _llevar(self.salida, self.por_donde)
+        for c in self.canales.values():
+            c.seguir_salida()
 
     def canal_aparte(self, canal):
         """El CanalVoz por el que va ese canal, o None si va por la voz de siempre: con su opción en «windows» y solo si
@@ -272,6 +297,7 @@ class Voz:
         c = self.canales.get(canal)
         if c is None:
             c = self.canales[canal] = CanalVoz(canal, self.crear_canal)
+            c.por_donde = self.por_donde
         c.elegir_voz(voz)
         c.ajustar(*ajustes)
         return c
@@ -279,6 +305,7 @@ class Voz:
     def paso(self):
         """En cada fotograma: cada canal aparte, y la cola de los turnos, dicen lo siguiente cuando acaba lo anterior."""
         self.turnos.paso()
+        self.seguir_salida()
         for c in self.canales.values():
             c.avanzar()
 

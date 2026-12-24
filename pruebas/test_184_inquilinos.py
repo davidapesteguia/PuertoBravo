@@ -271,11 +271,15 @@ def test_cumpleanos_te_invita_y_si_faltas_se_nota(robot):
 
 def test_quejas_del_ruido_entre_vecinos(robot):
     p, casa = _partida(robot)
-    otra = next(l for l in p.lugares.values() if l.tipo == "casa" and l.id != casa.id and int(l.get("precio", 0) or 0) > 0)
-    p.j.propiedades.append(otra.id)
-    p.j.alquiladas[otra.id] = {"desde": p.dia, "renta": 40, "inquilino": "dos estudiantes", "cobrado": 0}
     T.AJ.n["vecinos_pct"] = 100
-    T.dia(p, random.Random(5))
+    lejos, otra = next(l for l in p.lugares.values() if l.tipo == "casa" and l.mapa != casa.mapa), p.lug("of_piso")
+    for vecina, seguidas in ((lejos, 5), (otra, 1)):             # quien vive en la otra punta no oye nada (foro 1510); quien vive al lado, sí
+        p.j.alquiladas = {casa.id: p.j.alquiladas[casa.id]}
+        p.j.propiedades.append(vecina.id)
+        p.j.alquiladas[vecina.id] = {"desde": p.dia, "renta": 40, "inquilino": "dos estudiantes", "cobrado": 0}
+        for i in range(seguidas):
+            T.dia(p, random.Random(5 + i))
+        assert vecina is otra or not [f for _, _, f in T.fichas(p) if f.get("queja_de")]
     quejas = [f for _, _, f in T.fichas(p) if f.get("queja_de")]
     assert len(quejas) == 1
     f = quejas[0]

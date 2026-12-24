@@ -121,6 +121,7 @@ class App:
             actualizador.anotar_mods_de_serie()               # cómo vienen los mods de serie, para no pisar los que cambies (issue 119)
         from . import audio_al
         self.mez = audio_al.crear(self.cfg, pruebas)          # el motor envolvente si se ha elegido y se puede; si no, el clásico
+        self.voz.por_donde = lambda: self.mez.nombre_salida   # las voces de Windows, por la misma salida que el juego (1.8.9)
         self.aplicar_volumenes()
         self.pila = []
         self.subtitulo = None                                # (escena, frase): lo que dice la escena abierta, para la ventana (menus.Dialogo, 1.8.4)
