@@ -553,6 +553,7 @@ class MisVehiculos:
             if mapa != self.mundo.id:
                 self.cambiar_mapa(mapa, x, y)
             self.teletransportar(x, y)
+            self._embarcar_al_volver()
             return None
         if mapa != self.mundo.id:                                # a otra localidad: viaja como datos y vuelve a la calle allí
             ficha = dict(self._veh_fuera_dict(v), n=int(getattr(v, "mio_n", 0)))
@@ -572,6 +573,20 @@ class MisVehiculos:
         self.teletransportar(x, y)
         self.decir(tr('{nombre} viene contigo: queda aparcado a tu lado, {direccion_txt}.').format(nombre=(v.nombre), direccion_txt=(self.direccion_txt(v.x, v.y))))
         return v
+
+    def _embarcar_al_volver(self):
+        """Si el juego te devuelve al mar, vuelves a bordo de una lancha, no a nado: nadando se sale a tierra enseguida, y una
+        misión que empieza en el mar se daba por fallada nada más reintentarla (1.8.9)."""
+        if self.mundo.tipo != "mar" or self.j.veh is not None:
+            return
+        modelo = "lancha" if "lancha" in self.modelos else next((i for i in self.mundo.barrios[0]["vehiculos"] if i in self.modelos), None)
+        if modelo is None:
+            return
+        x, y = self.pos()
+        v = self.crear_vehiculo(modelo, x, y, 0.0, None)
+        v.propio = True
+        self._subir(v, False, callar=True)
+        self.decir(tr("Vuelves al mar a bordo de una lancha."))
 
     def ficha_a_la_calle(self, ficha, casa=None):
         """Saca a la calle, a tu nombre, un vehículo guardado como ficha de garaje: delante de esa casa, o junto a ti.

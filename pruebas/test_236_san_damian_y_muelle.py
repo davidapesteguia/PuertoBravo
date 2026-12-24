@@ -221,3 +221,28 @@ def test_el_vehiculo_que_solo_sirve_para_moverse_se_puede_dejar_atras(robot):
     p.completadas += [m["id"] for m in _mod("nadie_salio_del_muelle")["misiones"] if m["id"] < "n2d07" or m["id"].startswith("nd")]
     test_misiones._jugar_mision(robot, next(m for m in p.datos["misiones"] if m["id"] == "n2d07"))
     assert "n2d07" in p.completadas
+
+
+@pytest.mark.parametrize("ident", ["n2c02", "n2c05", "n2d04"])
+def test_al_reintentar_en_el_mar_se_vuelve_embarcado(robot, ident):
+    """A nado se sale a tierra enseguida: una persecución por mar se daba por fallada nada más reintentarla."""
+    p = robot.nueva_partida()
+    p.cfg["sucesos"] = False
+    m = next(x for x in p.datos["misiones"] if x["id"] == ident)
+    l = p.lugares[m["lugar"]]
+    p.llevarte_a(l.mapa, l.x, l.y)
+    assert p.j.veh is not None and p.j.veh.modelo.get("barco")
+    p.iniciar_mision(m)
+    robot.saltar_dialogos()
+    robot.frames(4)
+    p.detener(True)
+    robot.tecla(pygame.K_ESCAPE)
+    c = robot.app.pila[-1]
+    assert "fallida" in c.titulo
+    c.i = next(k for k, o in enumerate(c.opciones) if o.texto.startswith("Reintentar desde el principio"))
+    robot.tecla(pygame.K_RETURN)
+    robot.saltar_dialogos()
+    robot.frames(60)
+    assert p.mision and p.mision["def"]["id"] == ident and p.mundo.tipo == "mar"
+    assert p.j.veh is not None and p.j.veh.modelo.get("barco") and not p.nadando
+    assert "Vuelves al mar a bordo de una lancha." in robot.app.voz.registro

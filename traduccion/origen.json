@@ -215324,6 +215324,9 @@
 "Vuelves al principio de la carretera con todo: la carga y lo escondido. El encargo sigue, y tendrás que intentarlo otra vez.": [
 "juego/menus_contrabando.py"
 ],
+"Vuelves al mar a bordo de una lancha.": [
+"juego/misvehiculos.py"
+],
 "Vuelves al principio del libro.": [
 "juego/biblioteca.py"
 ],

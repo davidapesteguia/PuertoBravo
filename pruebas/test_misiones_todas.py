@@ -7,7 +7,9 @@ Dos situaciones por misión:
 """
 import pygame
 
+from juego.grabaciones import PantallaGrabacion
 from juego.menus import Dialogo, Menu
+from juego.suenos_noche_escena import PantallaSueno
 
 HABLADOS = ("dialogo", "dar", "decision")
 
@@ -53,7 +55,7 @@ def _empezar(robot, p, m):
 
 def _escenas(robot, p, parar_en_final=False):
     """Pasa escenas y decisiones. Con parar_en_final, se detiene en la escena tras la que ya no queda nada que hacer."""
-    for _ in range(60):
+    for _ in range(120):
         c = robot.app.pila[-1]
         ms = p.mision
         if ms and parar_en_final and isinstance(c, (Dialogo, Menu)) and c is not p:
@@ -67,8 +69,24 @@ def _escenas(robot, p, parar_en_final=False):
         elif isinstance(c, Menu) and c is not p and "fallida" not in c.titulo:
             c.i = 0
             robot.tecla(pygame.K_RETURN)
+        elif isinstance(c, PantallaSueno):                       # el sueño de Marli: Intro lo sigue, y elige lo primero
+            robot.tecla(pygame.K_RETURN)
+        elif isinstance(c, PantallaGrabacion):                   # la grabación por capas: Escape la deja y pasa a la pregunta
+            robot.tecla(pygame.K_ESCAPE)
         else:
             return False
+    return False
+
+
+def _hasta_la_accion(robot, p):
+    """Pasa escenas hasta el primer tramo de acción. Falso si alguna no se acaba."""
+    _escenas(robot, p)
+    robot.frames(4)
+    for _ in range(20):                                          # un «ve a» al sitio donde ya estás se cumple solo y abre otra escena
+        if not (p.mision and _tipo(p) in HABLADOS and robot.app.pila[-1] is not p):
+            return True
+        _escenas(robot, p)
+        robot.frames(4)
     return False
 
 
@@ -87,16 +105,14 @@ def test_fallar_y_reintentar_en_todas_las_misiones(robot):
     for m in list(p.datos["misiones"]):
         if m.get("lugar") not in p.lugares or m.get("tutorial"):
             continue
-        if not any(q["tipo"] not in HABLADOS for q in m["pasos"]):
-            continue                                             # solo escenas: no hay nada que fallar
+        if all(q["tipo"] in HABLADOS or (q["tipo"] == "ir" and q.get("lugar") == m["lugar"]) for q in m["pasos"]):
+            continue                                             # solo escenas, o llegar a donde ya empieza (un epílogo): no hay nada que fallar
         for modo in ("detener", "morir"):
             _limpiar(robot, p)
             _empezar(robot, p, m)
-            _escenas(robot, p)
-            robot.frames(4)
-            while p.mision and _tipo(p) in HABLADOS and robot.app.pila[-1] is not p:      # un «ve a» al sitio donde ya estás se cumple solo y abre otra escena
-                _escenas(robot, p)
-                robot.frames(4)
+            if not _hasta_la_accion(robot, p):
+                malas.append((m["id"], modo, "una escena no se acaba", type(robot.app.pila[-1]).__name__))
+                continue
             if not p.mision:
                 malas.append((m["id"], modo, "se acaba sola al empezar"))
                 continue
@@ -114,9 +130,9 @@ def test_fallar_y_reintentar_en_todas_las_misiones(robot):
                 continue
             c.i = next(k for k, o in enumerate(c.opciones) if o.texto.startswith("Reintentar desde el principio"))
             robot.tecla(pygame.K_RETURN)
-            _escenas(robot, p)
-            robot.frames(20)
-            _escenas(robot, p)
+            _hasta_la_accion(robot, p)
+            robot.frames(16)
+            _hasta_la_accion(robot, p)
             if m["id"] in p.completadas:
                 malas.append((m["id"], modo, tipo0, "se da por completada al reintentar"))
             elif not p.mision or p.mision["paso"] != paso0:

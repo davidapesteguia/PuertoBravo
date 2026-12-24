@@ -13,6 +13,7 @@ import pygame
 import ayudas
 from juego import menus_juego, mesa, sistemas
 from juego.menus import Dialogo, Menu, Opcion
+from juego.menus_taller import PantallaTaller
 from test_ronda import BASURA, _coherente
 
 
@@ -36,6 +37,14 @@ class Total:
             assert not BASURA.search(frase), f"frase rara en {donde}: {frase!r}"
         self.leido = len(reg)
 
+    def atras(self):
+        """Sale de lo que haya encima: con Escape, y del trabajo de taller, por su menú, que es lo que abre Escape allí."""
+        self.robot.tecla(pygame.K_ESCAPE)
+        m = self.app.pila[-1]
+        if isinstance(m, Menu) and len(self.app.pila) > 1 and isinstance(self.app.pila[-2], PantallaTaller):
+            m.i = next(k for k, o in enumerate(m.opciones) if o.texto.startswith("Dejarlo aquí"))
+            self.robot.tecla(pygame.K_RETURN)
+
     def al_juego(self, donde):
         """Cierra lo que haya abierto hasta volver a la partida. De todo tiene que poderse salir."""
         app = self.app
@@ -49,7 +58,7 @@ class Total:
             elif isinstance(cima, Dialogo):
                 self.robot.tecla(pygame.K_ESCAPE)
             else:
-                self.robot.tecla(pygame.K_ESCAPE)
+                self.atras()
             self.robot.frames(1)
         assert app.pila and app.pila[-1] is app.partida, f"no se puede volver al juego desde {donde}"
 
@@ -144,6 +153,9 @@ def test_todos_los_vehiculos_y_todo_lo_que_se_hace_con_ellos(robot):
                 assert p.trabajo is None, donde
         # el taller: reparar, pintar y las tres mejoras al máximo, y que se noten
         if not barco and not modelo.get("vuela"):
+            if j.veh is not v:                                   # conduciendo una moto o una bici, a veces te caes
+                t.a_pie()
+                p._subir(v, False, callar=True)
             v.vel = 0.0
             v.x, v.y = p.mundo.plaza_junto_a(taller)[:2]
             v.salud = v.salud_max * 0.5
@@ -161,11 +173,15 @@ def test_todos_los_vehiculos_y_todo_lo_que_se_hace_con_ellos(robot):
                         break
                     m.i = k
                     robot.tecla(pygame.K_RETURN)
-                    while app.pila[-1] is not m and app.pila[-1] is not app.partida:
-                        robot.tecla(pygame.K_ESCAPE)
+                    for _ in range(40):
+                        if app.pila[-1] is m or app.pila[-1] is app.partida:
+                            break
+                        t.atras()
+                    else:
+                        raise AssertionError(f"{donde}: no se sale de {type(app.pila[-1]).__name__}, abierto desde el taller")
                 if app.pila[-1] is not m:
                     break
-            assert v.salud >= v.salud_max * 0.99, f"{donde}: el taller no repara"
+            assert v.salud >= v.salud_max * 0.99, (f"{donde}: el taller no repara", m.titulo if isinstance(m.titulo, str) else m.titulo(), [o.texto for o in m.opciones], app.voz.registro[-12:])
             assert all(sistemas.nivel(v, cual) == 3 for cual in ("motor", "frenos", "blindaje")), (donde, getattr(v, "mejoras", None))
             assert sistemas.factor_velocidad(v) > 1.0 and sistemas.factor_frenada(v) > 1.0
             t.al_juego(donde + ", taller")
