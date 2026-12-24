@@ -159,10 +159,9 @@ def test_traducidos_enteros():
             assert all(v.strip() for v in textos.values()) and not [k for k in textos if k not in cat], (m, cod)
 
 
-# Las que se quitaron del polaco porque decían algo mal (las dos terminaciones seguidas, o el género de otra persona): las lee el
-# lector de pantalla hasta que se vuelvan a grabar. Phonon no tiene voces en polaco.
-POLACO_SIN_VOZ = set("sd06_1_4 sd07_1_4 nd01_5_2 nd02_6_1 nd05_1_1 nd08_2_2 nd12_8_2 n2a02_6_2 n2a05_3_1 n2a10_1_1 n2b05_2_1 n2b05_2_4 n2b07_5_1 "
-                     "n2c01_4_1 n2c04_4_1 n2c10_1_2 n2d10_2_2 n2d10_3_1 n2d10_6_1".split())
+# La única frase polaca que sigue sin voz: el modelo no distingue «położyłaś» de «położyłeś» (las dos suenan igual), así que
+# grabarla dejaría el masculino donde toca el femenino. La lee el lector de pantalla. Las demás se volvieron a grabar.
+POLACO_SIN_VOZ = {"n2d10_10_1"}
 
 
 def test_cada_frase_tiene_su_voz_en_espanol_ingles_y_polaco():
@@ -179,7 +178,7 @@ def test_cada_frase_tiene_su_voz_en_espanol_ingles_y_polaco():
                     for n, (quien, texto) in enumerate(paso["lineas"] if paso["tipo"] == "dialogo" else []):
                         base = voces.nombre(q["id"], k, n)
                         for forma, _, g in voces.formas(quien, trad.get(texto, texto)):
-                            if (base + forma).lower() not in hay and not (cod == "pl" and (base in POLACO_SIN_VOZ or g == "m")):
+                            if (base + forma).lower() not in hay and not (cod == "pl" and base in POLACO_SIN_VOZ):
                                 faltan.add(base + forma)
             assert not faltan, (m, cod, sorted(faltan)[:10])
 
