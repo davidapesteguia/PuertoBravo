@@ -82,3 +82,10 @@ def test_los_oficios_y_los_puestos_se_traducen_en_todos_los_idiomas():
             cat = json.load(open(os.path.join(RAIZ, "data", "idiomas", cod, "textos.json"), encoding="utf-8"))["textos"]
             assert cat.get(k), (cod, k)
     assert i18n.es_identificador("camarera", "femenino") is False and i18n.es_identificador("amable", "desc") is False
+
+
+def test_los_verbos_que_cambian_de_raiz_van_bien_en_femenino():
+    """szedł hace szła, ął hace ęła y mógł hace mogła: pegar la terminación femenina al masculino da palabras que no existen."""
+    femenino = "\n".join(MARCA.sub(r"\2", t) for t in _catalogo().values())
+    malas = re.findall(r"\b\w*(?:szedła|ąła|ógła|niósła|łęła|łogła|łła|\bwszła|\bzszła|[bd]szła)\w*", femenino)
+    assert not malas, sorted(set(malas))
