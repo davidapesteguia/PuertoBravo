@@ -222895,7 +222895,7 @@
 "cómo conduce el piloto del GPS: normal, con prisa, con mucha prisa o temerario": [
 "juego/mando.py"
 ],
-"cómo conduce el piloto del GPS: normal; con prisa, que corre más y para en rojo; con mucha prisa, a toda velocidad y sin parar en los semáforos, para huir de la policía; o temerario, que además no frena por el que va delante": [
+"cómo conduce el piloto del GPS: normal; con prisa, que corre más y para en rojo; con mucha prisa, a toda velocidad y sin parar en los semáforos, para huir de la policía; o temerario, que además no frena por el que va delante. De pasajero, le pides a quien te lleva que vaya sin prisa, deprisa o a toda prisa: tu modo del piloto no cuenta cuando conduce otra persona": [
 "juego/ayuda.py"
 ],
 "cómo está el servidor: puerto, cifrado, mundo, tiempo en marcha y cuánta gente hay": [
