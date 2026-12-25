@@ -87,7 +87,7 @@ AJ = Ajustes("vida_honrada", {
     "frases_turno": [tr("Turno apuntado en tu contrato: llevas {hechos} de {cupo} este periodo."), tr("{jefe} anota tu turno: {hechos} de {cupo}.")],
     "frases_falta_turnos": [tr("{jefe} te escribe: «Quedan {dias} días y te faltan {faltan} turnos. No me falles».")],
     "frases_eval_buena": [tr("{jefe}: «Así da gusto. Buen trabajo». Evaluación buena: cobras la nómina, {sueldo} euros, con una prima de {prima}."),
-                          tr("Evaluación de {jefe}: buena. «Sigue así y hablaremos de un ascenso». Nómina de {sueldo} euros y {prima} de prima.")],
+                          tr("Evaluación de {jefe}: buena. «Sigue así y hablaremos de un ascenso». Nómina de {sueldo} euros y {prima} de prima.")], "frases_eval_buena_tope": [tr("{jefe}: «Así da gusto. Buen trabajo». Evaluación buena: cobras la nómina, {sueldo} euros, con una prima de {prima}."), tr("Evaluación de {jefe}: buena. «Más arriba no hay sitio, pero mientras sigas así, el puesto es tuyo». Nómina de {sueldo} euros y {prima} de prima.")],
     "frases_eval_correcta": [tr("Evaluación de {jefe}: correcta. Cobras la nómina, {sueldo} euros."), tr("{jefe}: «Cumples. Ni más ni menos». Nómina de {sueldo} euros.")],
     "frases_eval_floja": [tr("Evaluación de {jefe}: floja. «Esto no es lo que firmamos». Te llevas un aviso, el {avisos} de {tope}, y solo {sueldo} euros de nómina."),
                           tr("{jefe} te llama al despacho: «Has faltado o lo has hecho a medias». Aviso número {avisos} de {tope}. Nómina recortada: {sueldo} euros.")],
@@ -846,7 +846,7 @@ class Honrado:
             ct["meritos"] += 1
             ct["avisos"] = max(0, ct["avisos"] - 1)
             j.stats["evaluaciones_buenas"] = j.stats.get("evaluaciones_buenas", 0) + 1
-            self._hon_nomina(sueldo + prima, AJ.frase("frases_eval_buena", sueldo=sueldo, prima=prima, **kw), buena=True)
+            self._hon_nomina(sueldo + prima, AJ.frase("frases_eval_buena" if int(ct["puesto"]) + 1 < len(c["puestos"]) else "frases_eval_buena_tope", sueldo=sueldo, prima=prima, **kw), buena=True)     # en el puesto más alto, sin prometer ascensos
             self.cambiar_ciudadania(AJ("prestigio_periodo"))
         elif nota >= AJ("nota_correcta") + duro:
             self._hon_nomina(sueldo, AJ.frase("frases_eval_correcta", sueldo=sueldo, **kw))

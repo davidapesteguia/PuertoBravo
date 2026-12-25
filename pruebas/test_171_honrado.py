@@ -2341,3 +2341,30 @@ def test_los_formularios_nuevos_del_editor_pasan_la_revision_de_teclado(wxapp):
         assert not problemas, (esq, informe(problemas))
         dlg.Destroy()
     marco.Destroy()
+
+
+def test_en_el_puesto_mas_alto_la_evaluacion_buena_no_promete_ascensos(robot, monkeypatch):
+    """Con el último puesto del contrato (jefe de taller, gerente...), «Sigue así y hablaremos de un ascenso» no tiene
+    sentido: no hay más arriba. Debajo, las frases de siempre."""
+    p = _empezar(robot)
+    j = p.j
+    p.hon_firmar(_empleo(p, "hosteleria"))
+    ct = j.contrato
+    ct["caracter"] = "justo"
+    _Fijo(monkeypatch, 0.5)
+    vistas = []
+    frase = H.AJ.frase
+    monkeypatch.setattr(H.AJ, "frase", lambda k, *a, **kw: (vistas.append(k), frase(k, *a, **kw))[1])
+
+    def periodo():
+        for _ in range(4):
+            _jornada(p, "camarero")
+            _dias(robot)
+        _dias(robot, max(0, ct["fin"] - p.dia))
+    periodo()
+    assert "frases_eval_buena" in vistas and "frases_eval_buena_tope" not in vistas
+    ct["puesto"] = len(p.hon_empleo()["puestos"]) - 1         # arriba del todo
+    vistas.clear()
+    periodo()
+    assert "frases_eval_buena_tope" in vistas and "frases_eval_buena" not in vistas
+    assert all("ascenso" not in x for x in H.AJ.lista("frases_eval_buena_tope"))

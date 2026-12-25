@@ -78843,8 +78843,15 @@
 "Evaluación buena": [
 "editor/esquema_honrado.py"
 ],
+"Evaluación buena, ya en el puesto más alto": [
+"editor/esquema_honrado.py"
+],
 "Evaluación correcta": [
 "editor/esquema_honrado.py"
+],
+"Evaluación de {jefe}: buena. «Más arriba no hay sitio, pero mientras sigas así, el puesto es tuyo». Nómina de {sueldo} euros y {prima} de prima.": [
+"juego/honrado.py",
+"data/datos/vida.json"
 ],
 "Evaluación de {jefe}: buena. «Sigue así y hablaremos de un ascenso». Nómina de {sueldo} euros y {prima} de prima.": [
 "juego/honrado.py",

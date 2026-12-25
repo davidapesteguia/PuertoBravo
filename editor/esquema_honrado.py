@@ -150,6 +150,7 @@ _FRASES = {
     "frases_turno": (tr("Turno apuntado"), tr("Frases del trabajo"), "{jefe}, {hechos}, {cupo}."),
     "frases_falta_turnos": (tr("Aviso de que te faltan turnos"), tr("Frases del trabajo"), "{jefe}, {dias}, {faltan}."),
     "frases_eval_buena": (tr("Evaluación buena"), tr("Frases del trabajo"), "{jefe}, {sueldo}, {prima}."),
+    "frases_eval_buena_tope": (tr("Evaluación buena, ya en el puesto más alto"), tr("Frases del trabajo"), "{jefe}, {sueldo}, {prima}."),
     "frases_eval_correcta": (tr("Evaluación correcta"), tr("Frases del trabajo"), "{jefe}, {sueldo}."),
     "frases_eval_floja": (tr("Evaluación floja"), tr("Frases del trabajo"), "{jefe}, {sueldo}, {avisos}, {tope}."),
     "frases_eval_mala": (tr("Evaluación muy mala"), tr("Frases del trabajo"), "{jefe}, {avisos}, {tope}."),
