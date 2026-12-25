@@ -28739,6 +28739,9 @@
 "Cobras el rescate. Ahora toca soltar al rehén. ¿Cómo lo haces?": [
 "data/datos/evolucion.json"
 ],
+"Cobras el servicio como siempre y, además, la tasa que paga su dueño al recogerlo. Todo legal.": [
+"juego/negocios_mas.py"
+],
 "Cobras el turno: {euros} euros. {detalle}": [
 "juego/trabajos_mundo.py",
 "data/datos/trabajos_mundo.json"
@@ -46785,6 +46788,9 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"Dejas el {coche} en {local}. Su dueño pasa a recogerlo y paga {euros} de tasa del depósito, que son para ti.": [
+"juego/negocios_mas.py"
+],
 "Dejas el {c} en la mesa.": [
 "juego/mesa_escoba.py"
 ],
@@ -57878,6 +57884,9 @@
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json"
 ],
+"El desguace de siempre: la paga del servicio, sin más.": [
+"juego/negocios_mas.py"
+],
 "El desguace que fue de la Peña del Cobre. Pagan por cualquier vehículo y no miran la matrícula.": [
 "data/mods/bahia_del_ocaso.json"
 ],
@@ -58157,6 +58166,9 @@
 ],
 "El dueño del chiringuito se recupera en dos días y jura que mientras viva no pagarás un pulpo en su isla.": [
 "data/datos/misiones_extra2.json"
+],
+"El dueño del {coche} ha denunciado que se lo robaron, y la policía ha encontrado los restos en {local}: multa de {euros}.": [
+"juego/negocios_mas.py"
 ],
 "El dueño dice que el fuego empezó a los pocos minutos de irse Rosa, a las diez. Pero el aviso entró a las tres y diez de la madrugada: cinco horas después.": [
 "data/datos/vida_civica.json"
@@ -68041,6 +68053,9 @@
 "En euros. La madera en tronco se paga a céntimos el kilo.": [
 "editor/esquema_bosque.py"
 ],
+"En euros. Se cobra además del servicio.": [
+"editor/esquema_evolucion.py"
+],
 "En euros. Se paga una vez, en la cooperativa del campo.": [
 "editor/esquema_bosque.py"
 ],
@@ -70994,6 +71009,9 @@
 "En {local} aún es pronto para otro evento: faltan {dias} días.": [
 "juego/afluencia.py",
 "data/datos/evolucion.json"
+],
+"En {local} despiezan el {coche} en un rato, sin preguntas: {euros} en negro por las piezas.": [
+"juego/negocios_mas.py"
 ],
 "En {local} falta dinero en la caja: {euros}. Alguien de la plantilla tiene la mano larga.": [
 "juego/negocios_vivos.py"
@@ -113357,6 +113375,9 @@
 "Llévalo a {lugar} sin destrozarlo: cuanto mejor llegue, más pagan.": [
 "juego/imperio.py"
 ],
+"Llévalo a {nombre}.": [
+"juego/negocios_mas.py"
+],
 "Llévalo al Taller Agrícola Ruedas sin golpearlo.": [
 "data/mods/valdeolmos.json"
 ],
@@ -116030,6 +116051,9 @@
 ],
 "Lo que dan de más los árboles podados y abonados, por ciento": [
 "editor/esquema_silvicultura.py"
+],
+"Lo que dan en negro las piezas de un coche mal aparcado en tu chatarrería, por ciento de su valor": [
+"editor/esquema_evolucion.py"
 ],
 "Lo que dan las faenas": [
 "editor/esquema_evolucion.py"
@@ -131942,6 +131966,9 @@
 "Multa si la encuentran": [
 "editor/esquema_carretera.py"
 ],
+"Multa si lo denuncia": [
+"editor/esquema_evolucion.py"
+],
 "Multa si no hay juicio": [
 "editor/esquema_alcaldia.py"
 ],
@@ -135460,6 +135487,9 @@
 ],
 "No cobrarle nada": [
 "data/datos/misiones.json"
+],
+"No cobras el servicio: lo despiezas y vendes las piezas en negro. Pero su dueño puede denunciar el robo, y entonces hay multa y la policía se fija en ti.": [
+"juego/negocios_mas.py"
 ],
 "No cobras nada y pueden volver a atacarte. Esa banda te coge algo de manía, pero en la calle ganas algo de fama.": [
 "juego/sistemas.py"
@@ -156923,6 +156953,9 @@
 "editor/esquema_alcaldia.py"
 ],
 "Probabilidad de que sise en un turno": [
+"editor/esquema_evolucion.py"
+],
+"Probabilidad de que su dueño denuncie el robo": [
 "editor/esquema_evolucion.py"
 ],
 "Probabilidad de que suelte el arma que lleva, por ciento": [
@@ -180760,6 +180793,9 @@
 "Sospecha con una policía desconfiada, por ciento": [
 "editor/esquema_evolucion.py"
 ],
+"Sospecha de Hacienda y la policía si lo denuncia": [
+"editor/esquema_evolucion.py"
+],
 "Sospecha de Hacienda y la policía tras una redada": [
 "editor/esquema_evolucion.py"
 ],
@@ -184205,8 +184241,14 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Tasa del depósito": [
+"juego/negocios_mas.py"
+],
 "Tasa fija del permiso de obra": [
 "editor/esquema_constructor.py"
+],
+"Tasa que paga el dueño de un coche que llevas con la grúa a tu depósito": [
+"editor/esquema_evolucion.py"
 ],
 "Tasación en {museo}": [
 "juego/menus_museo.py"
@@ -215678,6 +215720,9 @@
 ],
 "Y como mucho, en la orilla": [
 "editor/esquema_limpieza.py"
+],
+"Y como poco, en euros": [
+"editor/esquema_evolucion.py"
 ],
 "Y como tarde": [
 "editor/esquema_evolucion.py"
@@ -251527,6 +251572,12 @@
 "{nombre}, todavía sin situar": [
 "juego/online.py"
 ],
+"{nombre}, tu chatarrería: unos {euros} en negro": [
+"juego/negocios_mas.py"
+],
+"{nombre}, tu depósito: el servicio y {euros} de tasa": [
+"juego/negocios_mas.py"
+],
 "{nombre}, vale unos {valor} euros": [
 "juego/menus_trucos.py"
 ],
@@ -251930,6 +251981,9 @@
 ],
 "{nombre}: caducada el día {d}": [
 "juego/ocio.py"
+],
+"{nombre}: cobras el servicio, como siempre": [
+"juego/negocios_mas.py"
 ],
 "{nombre}: completa": [
 "juego/criptas_museo.py"
@@ -265437,6 +265491,9 @@
 ],
 "¿Adónde lleva {n} la mercancía?": [
 "juego/prestamo_vehiculos.py"
+],
+"¿Adónde llevas el coche?": [
+"juego/negocios_mas.py"
 ],
 "¿Adónde te llevas tus cosas?": [
 "juego/venta_casa.py"

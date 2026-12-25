@@ -570,6 +570,7 @@ class Trabajos:
                     menus_taller.remolque_entregado(self, t)
             elif t["fase"] == "recoger" and self.x_parado_en(l, 16):
                 o = t.get("objetivo")
+                t.update(coche=o.nombre if o is not None else "", destino="", despiece=self.sis.negocios_mas.grua_valor(o))
                 if o is not None and not o.muerto:
                     self.quitar_vehiculo(o)
                 t["objetivo"] = None
@@ -579,9 +580,11 @@ class Trabajos:
                 t.update(fase="llevar", lugar=dest, dist=self._dist(dest), texto=tr('Grúa: lleva el coche enganchado a {nombre}.').format(nombre=(dest.nombre)))
                 self.decir(tr('Coche enganchado. Llévalo a {nombre}.').format(nombre=(dest.nombre)))
                 self.gps_a_lugar(dest, auto=True)
+                self.sis.negocios_mas.grua_elegir(t)            # con un depósito o una chatarrería tuya aquí, eliges adónde
             elif t["fase"] == "llevar" and self._parado_en(l):
                 self.son("reparar", vol=0.6)
-                self._cobrar(int(self.precio("paga_grua", 110) + t["dist"] * 0.18), tr("Coche entregado en el depósito"))
+                if not self.sis.negocios_mas.grua_entregar(t):  # en tu chatarrería no hay paga del servicio: piezas en negro
+                    self._cobrar(int(self.precio("paga_grua", 110) + t["dist"] * 0.18), tr("Coche entregado en el depósito"))
                 self._servicio_nuevo()
         elif tipo == "paqueteria":
             l = t["lugar"]

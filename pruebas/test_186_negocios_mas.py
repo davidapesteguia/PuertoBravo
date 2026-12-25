@@ -193,3 +193,87 @@ def test_las_mesas_de_poquer_del_gran_casino_se_abren(robot):
     assert m is not None and m is robot.app.pila[-1]
     assert any("ciegas" in (o.texto if isinstance(o.texto, str) else o.texto()) for o in m.opciones)
     robot.app.cerrar(m)
+
+
+# ====================================================================== la grúa: el coche mal aparcado, a tu depósito o a tu chatarrería
+def _grua_enganchando(robot, p):
+    """Una grúa parada junto a un coche mal aparcado, con el servicio en marcha: el siguiente fotograma lo engancha."""
+    l = next(q for q in p.mundo.lugares.values() if q.tipo == "tienda")
+    x, y, d = p.mundo.plaza_junto_a(l)
+    o = p.crear_vehiculo("sedan", x, y, d, "aparcado", None, "grua")
+    gx, gy = p.mundo.punto_libre(l.x + 3, l.y)
+    g = p.crear_vehiculo("grua", gx, gy, 0, "aparcado")
+    p._subir(g, False, callar=True)
+    g.vel = 0.0
+    p.trabajo = {"tipo": "grua", "veh": g, "hechas": 0, "ganado": 0, "limite": None, "fase": "recoger", "lugar": l, "objetivo": o, "texto": ""}
+    robot.frames(3)
+    return p.trabajo, g
+
+
+def _llevar(robot, p, g, l):
+    g.x, g.y = p.mundo.punto_libre(l.x + 3, l.y)
+    g.vel = 0.0
+    robot.frames(3)
+
+
+def _opciones(robot):
+    m = robot.app.pila[-1]
+    return [o.texto if isinstance(o.texto, str) else o.texto() for o in m.opciones]
+
+
+def _elegir_que_empieza(robot, trozo):
+    import pygame
+    m = robot.app.pila[-1]
+    m.i = next(k for k, t in enumerate(_opciones(robot)) if t.startswith(trozo))
+    robot.tecla(pygame.K_RETURN)
+
+
+def test_sin_deposito_ni_chatarreria_tuyos_la_grua_va_al_desguace_como_siempre(robot):
+    p = _empezar(robot)
+    t, g = _grua_enganchando(robot, p)
+    assert t["fase"] == "llevar" and t["lugar"].tipo == "desguace" and robot.app.pila[-1] is p       # no pregunta nada
+    dinero = p.j.dinero
+    _llevar(robot, p, g, t["lugar"])
+    assert p.j.dinero > dinero and t["hechas"] == 1
+
+
+def test_la_grua_deja_el_coche_en_tu_deposito_y_cobras_el_servicio_y_la_tasa(robot):
+    p, dep = _mio(robot, "pb_gruas")
+    p.j.propiedades.append("pb_chatarreria")
+    t, g = _grua_enganchando(robot, p)
+    assert robot.app.pila[-1].titulo == "¿Adónde llevas el coche?"
+    ops = _opciones(robot)
+    assert any(o.startswith(dep.nombre + ", tu depósito") for o in ops) and any(o.startswith("Chatarrería Los Hierros, tu chatarrería") for o in ops)
+    _elegir_que_empieza(robot, dep.nombre + ", tu depósito")
+    assert t["lugar"] is dep and p.gps["nombre"] == dep.nombre
+    dinero = p.j.dinero
+    _llevar(robot, p, g, dep)
+    tasa = NM.AJ.entero("grua_tasa_deposito")
+    assert t["hechas"] == 1 and p.j.dinero - dinero > tasa and "tasa del depósito" in robot.dicho()
+
+
+def test_en_tu_chatarreria_lo_despiezas_en_negro_y_su_dueno_puede_denunciar(robot):
+    p, cha = _mio(robot, "pb_chatarreria")
+    NM.AJ.n["grua_denuncia_pct"] = 0
+    t, g = _grua_enganchando(robot, p)
+    _elegir_que_empieza(robot, cha.nombre + ", tu chatarrería")
+    n = t["despiece"]
+    assert n >= NM.AJ.entero("grua_despiece_min")
+    dinero, negro = p.j.dinero, p.hon().get("negro", 0.0)
+    _llevar(robot, p, g, cha)
+    assert t["hechas"] == 1 and p.j.dinero - dinero == n and p.hon().get("negro", 0.0) - negro == n       # sin paga del servicio: solo las piezas
+    assert "en negro por las piezas" in robot.dicho()
+    NM.AJ.n["grua_denuncia_pct"] = 100                       # el siguiente, lo denuncian
+    p.trabajo = None
+    t, g = _grua_enganchando(robot, p)
+    _elegir_que_empieza(robot, cha.nombre + ", tu chatarrería")
+    banco = p.j.banco
+    _llevar(robot, p, g, cha)
+    assert p.j.banco == banco - NM.AJ.entero("grua_denuncia_multa") and "ha denunciado" in " | ".join(robot.app.voz.registro)
+    NM.AJ.n["grua_denuncia_pct"] = 20
+
+
+def test_un_negocio_tuyo_de_otra_clase_no_cuenta_para_la_grua(robot):
+    p, _ = _mio(robot, "pb_lavado")
+    t, g = _grua_enganchando(robot, p)
+    assert t["lugar"].tipo == "desguace" and robot.app.pila[-1] is p

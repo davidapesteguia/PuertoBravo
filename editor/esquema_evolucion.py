@@ -626,7 +626,13 @@ _NUMEROS["negocios_mas"] = {
     "suceso_pct": (tr("Probabilidad de un suceso cada noche en cada negocio nuevo"), _PCT, 0, 100),
     "redada_multa_pct": (tr("Multa de una redada, por ciento de la de su producción"), _PCT, 0, 1000),
     "redada_sospecha": (tr("Sospecha de Hacienda y la policía tras una redada"), "", 0, 100),
-    "venta_flota_pct": (tr("Lo que te dan al vender una unidad de la flota, por ciento de lo que costó"), _PCT, 0, 100)}
+    "venta_flota_pct": (tr("Lo que te dan al vender una unidad de la flota, por ciento de lo que costó"), _PCT, 0, 100),
+    "grua_tasa_deposito": (tr("Tasa que paga el dueño de un coche que llevas con la grúa a tu depósito"), tr("En euros. Se cobra además del servicio."), 0, 100000),
+    "grua_despiece_pct": (tr("Lo que dan en negro las piezas de un coche mal aparcado en tu chatarrería, por ciento de su valor"), _PCT, 0, 1000),
+    "grua_despiece_min": (tr("Y como poco, en euros"), "", 0, 100000),
+    "grua_denuncia_pct": (tr("Probabilidad de que su dueño denuncie el robo"), _PCT, 0, 100),
+    "grua_denuncia_multa": (tr("Multa si lo denuncia"), tr("En euros."), 0, 1000000),
+    "grua_sospecha": (tr("Sospecha de Hacienda y la policía si lo denuncia"), "", 0, 100)}
 _NUMEROS["tragaperras"] = {
     "bote_inicial": (tr("Bote con el que empieza el Gran Bote"), "", 0, 10000000), "bote_pct": (tr("Parte de cada apuesta que va al bote"), _PCT, 0, 100),
     "giros_gratis": (tr("Giros gratis por tres estrellas"), "", 0, 100), "doblar_max": (tr("Veces que se puede doblar en la escalera"), "", 0, 20)}

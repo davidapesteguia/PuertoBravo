@@ -21,6 +21,10 @@ trae lo suyo, descrito en los datos (evolucion.json, sección tipos_negocio_mas)
 - blanqueo: cuánto lava más este negocio cuando hace de tapadera (honrado.py).
 - verano: lo que da de más en verano (la heladería).
 
+Con la grúa (trabajos.py), un coche mal aparcado se puede llevar a tu depósito (clase «gruas»: cobras el servicio y la tasa
+que paga su dueño) o a tu chatarrería (clase «desguace_robados»: lo despiezas en negro, y su dueño puede denunciar) en vez
+de al desguace, si son tuyos y están en la misma localidad. Los números y las frases, con los demás (grua_...).
+
 Opción «Los negocios nuevos» (Opciones, Vida, reputación y consecuencias): sí, lo de serie, o no (los sitios siguen en el
 mapa, pero solo se compran y dan lo de cualquier negocio). Solo jugando sin conexión: no entran en la huella del mundo ni
 en lo que se manda al servidor (marca «solo_sin_conexion» de cada lugar). Subsistema p.sis.negocios_mas; lo de cada
@@ -34,15 +38,21 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 from .menus import Menu, Opcion
 from .formato import euros
-from . import menus_extra, menus_lugar, ocio, ocio_poquer, taxi_alquilado, tragaperras
+from . import desguace, menus_extra, menus_lugar, ocio, ocio_poquer, taxi_alquilado, tragaperras
 
-AJ = Ajustes("negocios_mas", {"suceso_pct": 6, "redada_multa_pct": 100, "redada_sospecha": 12, "venta_flota_pct": 50}, {
+AJ = Ajustes("negocios_mas", {"suceso_pct": 6, "redada_multa_pct": 100, "redada_sospecha": 12, "venta_flota_pct": 50,
+                              "grua_tasa_deposito": 150, "grua_despiece_pct": 50, "grua_despiece_min": 200, "grua_denuncia_pct": 20,
+                              "grua_denuncia_multa": 1500, "grua_sospecha": 4}, {
     "frases_redada": [tr("La policía entra de madrugada en {local}: se lleva lo que había, para la producción y te pone una multa de {euros}.")],
     "frases_produccion": [tr("{local} deja esta noche {euros} en negro.")],
     "frases_multa": [tr("{local}: una multa de {euros} por {programa}.")],
     "frases_sin_material": [tr("{local} no produce esta noche: no queda {material}.")],
     "frases_produccion_perdida": [tr("{local} pierde esta noche {euros}: lo que se saca no llega para pagar lo que cuesta hacerlo.")],
-}, cero=("suceso_pct", "redada_multa_pct", "redada_sospecha", "venta_flota_pct"))
+    "frases_grua_deposito": [tr("Dejas el {coche} en {local}. Su dueño pasa a recogerlo y paga {euros} de tasa del depósito, que son para ti.")],
+    "frases_grua_despiece": [tr("En {local} despiezan el {coche} en un rato, sin preguntas: {euros} en negro por las piezas.")],
+    "frases_grua_denuncia": [tr("El dueño del {coche} ha denunciado que se lo robaron, y la policía ha encontrado los restos en {local}: multa de {euros}.")],
+}, cero=("suceso_pct", "redada_multa_pct", "redada_sospecha", "venta_flota_pct", "grua_tasa_deposito", "grua_despiece_pct", "grua_despiece_min",
+         "grua_denuncia_pct", "grua_denuncia_multa", "grua_sospecha"))
 
 
 def _t(**kw):
@@ -235,6 +245,81 @@ class NegociosMas(Subsistema):
     def mios(self):
         p = self.p
         return [l for l in (p.lugares.get(i) for i in p.j.propiedades) if l is not None and tipo_de(l)]
+
+    # ------------------------------------------------------------------ la grúa: el coche mal aparcado, a lo tuyo
+    def grua_destinos(self):
+        """Tu depósito de grúas y tu chatarrería en esta localidad, si los tienes: adonde puede ir un coche mal aparcado."""
+        if not self.activa():
+            return []
+        mapa = getattr(self.p.mundo, "id", None)
+        return [l for l in self.mios() if l.get("especial") in ("gruas", "desguace_robados") and getattr(l, "mapa", mapa) == mapa]
+
+    def grua_valor(self, v):
+        """Lo que darían en negro las piezas de este coche en tu chatarrería."""
+        if v is None or not getattr(v, "modelo", None):
+            return AJ.entero("grua_despiece_min")
+        return max(AJ.entero("grua_despiece_min"), int(desguace.valor(v) * AJ("grua_despiece_pct") / 100.0))
+
+    def grua_elegir(self, t):
+        """Al enganchar un coche mal aparcado con un depósito o una chatarrería tuya cerca: adónde lo llevas. Sin elegir,
+        al desguace de siempre, que es adonde ya apunta el GPS."""
+        p, app = self.p, self.p.app
+        mios = self.grua_destinos()
+        if not mios:
+            return None
+        des = t["lugar"]
+
+        def ir(l, clase):
+            def f():
+                app.cerrar(m)
+                if l is not des:
+                    t.update(lugar=l, destino=clase, dist=p._dist(l), texto=tr("Grúa: lleva el coche enganchado a {nombre}.").format(nombre=l.nombre))
+                    p.gps_a_lugar(l, auto=True)
+                p.decir(tr("Llévalo a {nombre}.").format(nombre=l.nombre), True)
+            return f
+        ops = [Opcion(tr("{nombre}: cobras el servicio, como siempre").format(nombre=des.nombre), ir(des, ""), callado=True,
+                      ayuda=tr("El desguace de siempre: la paga del servicio, sin más."))]
+        for l in mios:
+            if l.get("especial") == "gruas":
+                ops.append(Opcion(tr("{nombre}, tu depósito: el servicio y {euros} de tasa").format(nombre=l.nombre, euros=euros(AJ.entero("grua_tasa_deposito"))),
+                                  ir(l, "gruas"), callado=True, ayuda=tr("Cobras el servicio como siempre y, además, la tasa que paga su dueño al recogerlo. Todo legal.")))
+            else:
+                ops.append(Opcion(tr("{nombre}, tu chatarrería: unos {euros} en negro").format(nombre=l.nombre, euros=euros(t.get("despiece", 0))),
+                                  ir(l, "desguace_robados"), callado=True,
+                                  ayuda=tr("No cobras el servicio: lo despiezas y vendes las piezas en negro. Pero su dueño puede denunciar el robo, y entonces hay multa y la policía se fija en ti.")))
+        m = Menu(app, tr("¿Adónde llevas el coche?"), ops)
+        app.abrir(m)
+        return m
+
+    def grua_entregar(self, t, rng=random):
+        """El coche ya está en tu depósito o en tu chatarrería: la tasa, o las piezas en negro con su riesgo. Devuelve
+        True si lo cobra esto (en la chatarrería no hay paga del servicio)."""
+        p, clase = self.p, t.get("destino")
+        l, coche = t.get("lugar"), t.get("coche") or tr("coche")
+        if clase == "gruas":
+            n = AJ.entero("grua_tasa_deposito")
+            t["ganado"] += n
+            p.dar_dinero(n, tr("Tasa del depósito"))
+            p.decir(AJ.frase("frases_grua_deposito", coche=coche, local=l.nombre, euros=euros(n)))
+            return False
+        if clase != "desguace_robados":
+            return False
+        n = int(t.get("despiece", 0))
+        t["hechas"] += 1
+        t["ganado"] += n
+        p.hon_negro(n)
+        p.j.dinero += n
+        p.j.stats["dinero_ganado"] = p.j.stats.get("dinero_ganado", 0) + n
+        p.j.stats["coches_despiezados"] = p.j.stats.get("coches_despiezados", 0) + 1
+        p.son("chapa_martillo", cat="interfaz", vol=0.6)
+        p.decir(AJ.frase("frases_grua_despiece", coche=coche, local=l.nombre, euros=euros(n)))
+        if rng.random() * 100 < AJ("grua_denuncia_pct"):
+            multa = AJ.entero("grua_denuncia_multa")
+            p.j.banco -= multa
+            p.hon_sospechar(AJ("grua_sospecha"))
+            p.son("estrella_sube", cat="interfaz", vol=0.6)
+            p.decir(AJ.frase("frases_grua_denuncia", coche=coche, local=l.nombre, euros=euros(multa)))
+        return True
 
     # ------------------------------------------------------------------ lo que da
     def factor(self, l):

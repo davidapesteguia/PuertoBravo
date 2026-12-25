@@ -2435,6 +2435,12 @@
       "redada_multa_pct": 100,
       "redada_sospecha": 12,
       "venta_flota_pct": 50,
+      "grua_tasa_deposito": 150,
+      "grua_despiece_pct": 50,
+      "grua_despiece_min": 200,
+      "grua_denuncia_pct": 20,
+      "grua_denuncia_multa": 1500,
+      "grua_sospecha": 4,
       "frases_redada": [
         "La policía entra de madrugada en {local}: se lleva lo que había, para la producción y te pone una multa de {euros}."
       ],
@@ -2449,6 +2455,15 @@
       ],
       "frases_produccion_perdida": [
         "{local} pierde esta noche {euros}: lo que se saca no llega para pagar lo que cuesta hacerlo."
+      ],
+      "frases_grua_deposito": [
+        "Dejas el {coche} en {local}. Su dueño pasa a recogerlo y paga {euros} de tasa del depósito, que son para ti."
+      ],
+      "frases_grua_despiece": [
+        "En {local} despiezan el {coche} en un rato, sin preguntas: {euros} en negro por las piezas."
+      ],
+      "frases_grua_denuncia": [
+        "El dueño del {coche} ha denunciado que se lo robaron, y la policía ha encontrado los restos en {local}: multa de {euros}."
       ]
     }
   ],
