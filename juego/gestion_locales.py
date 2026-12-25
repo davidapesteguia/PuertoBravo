@@ -322,13 +322,14 @@ class Almacenes(Subsistema):
         return limpiar_al_cierre(self.p, l, limpieza, dia, coste)
 
     def cobrar_fletes(self):
-        """A medianoche (extras3.repartir_ingresos_negocios): lo que tu mensajería ha cobrado de fletes, una sola vez, por negocio."""
+        """A medianoche (extras3.repartir_ingresos_negocios): lo que tu mensajería ha cobrado de fletes (desde tus almacenes y el
+        género que encargas, clientela.reparto_propio), una sola vez, por negocio."""
         p, st = self.p, self.j.almacenes
         fletes = {lid: int(n) for lid, n in st.fletes.items() if lid in p.j.propiedades and int(n) > 0}
         st.fletes.clear()
         for lid, n in fletes.items():
             l = p.lugares.get(lid)
-            p.decir(tr("{mensajeria} factura {euros} por los repartos desde tus almacenes: va con lo que dan tus negocios.").format(
+            p.decir(tr("{mensajeria} factura {euros} por los repartos que ha hecho para tus negocios: va con lo que dan.").format(
                 mensajeria=l.nombre if l is not None else lid, euros=euros(n)))
         return fletes
 

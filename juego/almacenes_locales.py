@@ -8,7 +8,8 @@ encargado, lo que cabe en cada sección del mostrador y el reparto desde el alma
   (gestion_locales.py), su tope diario de gasto vale para todo lo que paga el encargado.
 - El almacén guarda género pagado con la caja común; se manda a un local de su localidad pagando solo el flete. Con un
   vehículo de carga tuyo asignado, el flete es más barato; con una mensajería tuya en la localidad (y la opción «Tu
-  mensajería hace los repartos»), el flete se cobra una vez y entra a medianoche como ingreso de tu mensajería.
+  mensajería hace los repartos»), el flete se cobra una vez y entra a medianoche como ingreso de tu mensajería. A veces
+  lleva también el género que encargas para un negocio (clientela.reparto_propio).
 - El género del almacén se puede vender (a una parte de lo que costó) o mandar a tus locales: nada se queda atrapado.
 
 Los números, en almacenes.json (ajuste_almacenes) y en el editor de mods. Solo sin conexión.

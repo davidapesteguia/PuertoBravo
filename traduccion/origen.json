@@ -76432,6 +76432,9 @@
 "Esta vez han venido a la cervecería. La próxima vez voy yo a su café, y le pego un tiro a don Aurelio entre la cafetera y el santo.": [
 "data/mods/new_calder.json"
 ],
+"Esta vez lo lleva tu {empresa}: el porte, {euros}, se queda en casa y entra a medianoche con lo que dan tus negocios.": [
+"juego/clientela.py"
+],
 "Esta vez no ha habido suerte: pierdes {c}.": [
 "juego/bingo.py"
 ],
@@ -115391,6 +115394,9 @@
 ],
 "Lo que cobra tu funeraria por un entierro con este ataúd": [
 "editor/esquema_funeraria.py"
+],
+"Lo que cobra tu mensajería por llevarlo, por ciento del pedido": [
+"editor/esquema_evolucion.py"
 ],
 "Lo que cobra un informante": [
 "editor/esquema_poder.py"
@@ -156410,6 +156416,9 @@
 ],
 "Probabilidad de que el furtivo se resista y te hiera": [
 "editor/esquema_caza.py"
+],
+"Probabilidad de que el género que encargas lo lleve tu mensajería, si tienes una en la localidad": [
+"editor/esquema_evolucion.py"
 ],
 "Probabilidad de que el informante sepa algo": [
 "editor/esquema_poder.py"
@@ -214949,6 +214958,9 @@
 "Vuelve a su hora y seguro. A esa hora, desde su menú, vas a recogerle, estés donde estés; si no vas, vuelve solo y enfadado.": [
 "juego/instituto.py"
 ],
+"Vuelve a ti a medianoche, con lo que dan tus negocios.": [
+"editor/esquema_evolucion.py"
+],
 "Vuelve a tu ganado. También sirve Escape.": [
 "juego/ganaderia.py"
 ],
@@ -250246,6 +250258,9 @@
 "juego/astillero.py"
 ],
 "{mensajeria} factura {euros} por los repartos desde tus almacenes: va con lo que dan tus negocios.": [
+"juego/gestion_locales.py"
+],
+"{mensajeria} factura {euros} por los repartos que ha hecho para tus negocios: va con lo que dan.": [
 "juego/gestion_locales.py"
 ],
 "{mercancia}, {euros} euros el {unidad}": [

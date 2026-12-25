@@ -1670,6 +1670,8 @@
       "urgente_min": 30,
       "urgente_max": 60,
       "urgente_pct": 40,
+      "reparto_propio_pct": 35,
+      "reparto_propio_porte_pct": 15,
       "llamada_pct": 4,
       "llamadas_dia": 2,
       "plazo_horas": 4,
@@ -1722,6 +1724,9 @@
       ],
       "frases_encargo_urgente": [
         "Encargas género urgente por {euros}. {empresa} lo trae en menos de una hora."
+      ],
+      "frases_reparto_propio": [
+        "Esta vez lo lleva tu {empresa}: el porte, {euros}, se queda en casa y entra a medianoche con lo que dan tus negocios."
       ],
       "frases_reparto_llega": [
         "Llega la furgoneta de {empresa}: descargan las cajas y los estantes de {local} quedan llenos."

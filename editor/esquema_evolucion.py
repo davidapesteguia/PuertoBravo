@@ -243,6 +243,8 @@ _NUMEROS["clientela"] = {
     "reparto_min": (tr("Minutos que tarda el repartidor, como poco"), "", 1, 2880), "reparto_max": (tr("Y como mucho"), "", 1, 2880),
     "urgente_min": (tr("Minutos que tarda el pedido urgente, como poco"), "", 1, 600), "urgente_max": (tr("Y como mucho"), "", 1, 600),
     "urgente_pct": (tr("Lo que se encarece el pedido urgente"), _PCT, 0, 300),
+    "reparto_propio_pct": (tr("Probabilidad de que el género que encargas lo lleve tu mensajería, si tienes una en la localidad"), _PCT, 0, 100),
+    "reparto_propio_porte_pct": (tr("Lo que cobra tu mensajería por llevarlo, por ciento del pedido"), tr("Vuelve a ti a medianoche, con lo que dan tus negocios."), 0, 100),
     "llamada_pct": (tr("Probabilidad de una llamada de tu plantilla cada hora, en cada negocio"), _PCT, 0, 100),
     "llamadas_dia": (tr("Llamadas de tu plantilla al día, como mucho"), "", 0, 50), "plazo_horas": (tr("Horas que tienes para decidir"), "", 1, 72),
     "llamada_desde": (tr("Hora desde la que llaman, salvo lo urgente"), "", 0, 23), "llamada_hasta": (tr("Hora hasta la que llaman"), "", 1, 24),

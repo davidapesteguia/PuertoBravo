@@ -194,6 +194,52 @@ def test_los_fletes_de_tu_mensajeria_entran_una_vez(robot, monkeypatch):
     assert p.j.banco == banco
 
 
+def _ultima_empresa(p):
+    return p.j.clientela.repartos[-1]["empresa"]
+
+
+def test_tu_mensajeria_lleva_a_veces_el_genero_que_encargas_y_el_porte_vuelve_a_ti(robot, monkeypatch):
+    from juego import clientela as C
+    p, l, e = _tienda(robot)
+    mensajeria = p.lugares.get("of_mensajeria") or next(x for x in p.lugares.values() if x.tipo == "negocio" and x.id != l.id)
+    p.j.propiedades.append(mensajeria.id)
+    monkeypatch.setattr(A, "mensajeria_propia", lambda p_, mid: mensajeria if mid == l.mapa else None)
+    sid = _sid(p, l, e)
+    C.AJ.n["reparto_propio_pct"] = 100
+    p.sis.clientela._pedir(l, {}, coste=200, sumar={sid: 1})
+    porte = int(200 * C.AJ("reparto_propio_porte_pct") / 100.0)
+    assert _ultima_empresa(p) == mensajeria.nombre and p.j.almacenes.fletes == {mensajeria.id: porte}
+    assert "se queda en casa" in robot.dicho()
+    p.j.cobro_negocios = "banco"
+    banco = p.j.banco
+    p.repartir_ingresos_negocios(0, {})
+    assert p.j.banco == banco + porte and p.j.almacenes.fletes == {}         # vuelve a ti a medianoche, una vez
+    C.AJ.n["reparto_propio_pct"] = 0                          # no siempre: las de fuera siguen trabajando
+    p.sis.clientela._pedir(l, {}, coste=200, sumar={sid: 1})
+    assert _ultima_empresa(p) in C.AJ.lista("repartidores") and p.j.almacenes.fletes == {}
+    C.AJ.n["reparto_propio_pct"] = 35
+
+
+def test_sin_mensajeria_tuya_el_genero_lo_lleva_una_empresa_de_fuera(robot):
+    from juego import clientela as C
+    p, l, e = _tienda(robot)
+    assert A.mensajeria_propia(p, l.mapa) is None
+    C.AJ.n["reparto_propio_pct"] = 100
+    p.sis.clientela._pedir(l, {}, coste=200, sumar={_sid(p, l, e): 1})
+    assert _ultima_empresa(p) in C.AJ.lista("repartidores") and p.j.almacenes.fletes == {}
+    C.AJ.n["reparto_propio_pct"] = 35
+
+
+def test_la_mensajeria_relampago_comprada_es_tu_mensajeria(robot):
+    p, l, e = _tienda(robot)
+    m = p.lugares.get("of_mensajeria")
+    if m is None:
+        import pytest
+        pytest.skip("Sin el mod Oficios y recados no está la Mensajería Relámpago")
+    p.j.propiedades.append(m.id)
+    assert A.mensajeria_propia(p, m.mapa) is m
+
+
 def test_en_un_servidor_no_hay_nada(robot):
     p, l, e = _con_politica(robot)
     p.en_servidor = True
