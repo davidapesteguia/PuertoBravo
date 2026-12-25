@@ -475,6 +475,87 @@ def test_montar_tu_una_mejora_y_reparar_tu_vehiculo(robot):
     del coste, dinero
 
 
+def _coche_en_mi_taller(robot, p):
+    l = _ir(robot, p, "taller_chispas")
+    _mi_taller(p)
+    p.j.dinero = 50000
+    x, y, d = p.mundo.plaza_junto_a(l)
+    v = p.crear_vehiculo("sedan", x, y, d, "aparcado")
+    p.hacer_mio(v, callar=True)
+    return l, v
+
+
+def _montar_lo_abierto(robot):
+    """El trabajo suelto que se acaba de abrir, hecho entero: su herramienta, sus pasos y su pieza."""
+    pant = robot.app.pila[-1]
+    assert isinstance(pant, MT.PantallaTaller), robot.dicho()
+    t, a = pant.turno, pant.turno.suelto
+    robot.frames(1)
+    t.coger_herramienta(a["herramienta"])
+    for k in range(len(a["desmontar"])):
+        t.hacer_paso(str(k))
+    t.coger_pieza(a["pieza"])
+    for k in range(len(a["montar"])):
+        t.hacer_paso(str(k))
+    robot.tecla(pygame.K_RETURN)
+    assert pant not in robot.app.pila and t.hechos == 1
+    return a
+
+
+def test_en_tu_taller_se_monta_todo_lo_que_monta_un_taller_cualquiera(robot):
+    from juego import sistemas, tuneo
+    p = _partida(robot)
+    l, v = _coche_en_mi_taller(robot, p)
+    assert {a["mejora"] for a in T.AVERIAS if a["clase"] == "tuneo"} >= set(sistemas.MEJORAS)      # cada mejora, su trabajo de tuneo
+    MT.menu_montar_mejora(p, l, v)
+    textos = _textos(robot)
+    for k in tuneo.ofrecidas(p, v.modelo):
+        assert any(t.startswith(sistemas.MEJORAS[k]["nombre"] + ",") or t.startswith(sistemas.MEJORAS[k]["nombre"] + ":") for t in textos), k
+
+
+def test_los_frenos_se_montan_con_la_pieza_de_cada_nivel(robot):
+    p = _partida(robot)
+    l, v = _coche_en_mi_taller(robot, p)
+    piezas = []
+    for n in (1, 2, 3):
+        MT.menu_montar_mejora(p, l, v)
+        _elegir(robot, f"Frenos, nivel {n} de 3")
+        piezas.append(_montar_lo_abierto(robot)["pieza"])
+        assert v.mejoras["frenos"] == n
+    assert piezas == ["discos_freno", "latiguillos_metalicos", "bomba_freno"]
+    MT.menu_montar_mejora(p, l, v)
+    assert "Frenos: ya al máximo" in _textos(robot)
+
+
+def test_el_claxon_se_elige_de_oido_y_lo_montas_tu(robot):
+    from juego import tuneo
+    p = _partida(robot)
+    l, v = _coche_en_mi_taller(robot, p)
+    assert len(tuneo.CLAXONES) >= 2
+    c = tuneo.CLAXONES[1]
+    MT.menu_montar_mejora(p, l, v)
+    _elegir(robot, "Claxon: elegirlo de oído")
+    assert robot.app.pila[-1].titulo == "Claxones"
+    _elegir(robot, c["nombre"])
+    assert _montar_lo_abierto(robot)["pieza"] == "kit_claxon"
+    assert tuneo.claxon_elegido(v) is c
+
+
+def test_en_tu_taller_vienen_a_tunear_los_de_siempre_aunque_haya_mas_trabajos(robot):
+    p = _partida(robot)
+    l = _ir(robot, p, "taller_chispas")
+    _mi_taller(p)
+    t = MT.Turno(p, l, propio=p.tal_mio(l), rng=random.Random(4))
+    T.AJ.n["tuneo_pct"] = 0
+    assert not any(t._elegir_averia()[0]["clase"] == "tuneo" for _ in range(60))
+    T.AJ.n["tuneo_pct"] = 100
+    vistas = [t._elegir_averia()[0] for _ in range(200)]
+    assert all(a["clase"] == "tuneo" for a in vistas) and len({a["id"] for a in vistas}) > 10
+    frenos = {a["pieza"] for a in vistas if a["id"] == "tuneo_frenos"}
+    assert len(frenos) > 1 and frenos <= {"discos_freno", "latiguillos_metalicos", "bomba_freno"}     # el cliente pide uno de los tres niveles
+    T.AJ.n["tuneo_pct"] = 30
+
+
 def test_restaurar_chatarra_y_venderla(robot):
     p = _partida(robot)
     l = _ir(robot, p, "taller_chispas")

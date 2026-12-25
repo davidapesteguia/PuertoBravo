@@ -20,6 +20,7 @@ import pygame
 from . import talleres as T
 from . import taller_red as TR
 from . import mecanico_mas as MM, taller_pistas as TP
+from . import sistemas, tuneo
 from .talleres import AJ, euros, paso_txt
 from .menus import Menu, Opcion
 from .taller_restaurar import chatarras_hoy, precio_chatarra, precio_restaurado, menu_restaurar, vender_restaurado, quedar_restaurado  # noqa: F401
@@ -143,7 +144,13 @@ class Turno:
             lista = [a for a in lista if a["clase"] == "tractor"] or lista
         elif self.vehiculo != "tractor":
             lista = [a for a in lista if a["clase"] != "tractor"] or lista
-        return (self.rng.choice(lista) if lista else T.AVERIAS[0]), False
+        tuneo_ = [a for a in lista if a["clase"] == "tuneo"]
+        if tuneo_ and len(tuneo_) < len(lista):                  # en tu taller, viene a tunear uno de cada tantos, haya los trabajos que haya
+            lista = tuneo_ if self.rng.random() * 100 < AJ("tuneo_pct") else [a for a in lista if a["clase"] != "tuneo"]
+        if not lista:
+            return T.AVERIAS[0], False
+        a = self.rng.choice(lista)
+        return (T.averia_nivel(a, self.rng.randint(1, len(a["niveles"]))) if a.get("niveles") else a), False
 
     def nuevo_coche(self):
         """Entra el siguiente coche y su dueño cuenta lo que le pasa. Devuelve la frase, o la de que no entra nadie más."""
@@ -1537,42 +1544,65 @@ def reparar_tu_vehiculo(p, l, v, coste):
 
 
 def menu_montar_mejora(p, l, v):
-    from . import sistemas
+    """Las mejoras que montas tú en tu taller: cada una con su trabajo de tuneo (talleres.json), y en cada nivel la pieza
+    y los pasos de ese nivel si el trabajo los trae. El claxon se elige antes de oído, como en cualquier taller."""
     app = p.app
 
-    def montar(a, mejora):
+    def montar(a, mejora, nuevo=None, coste=None, nombre=None):
         def f():
             app.cerrar(m)
             n = sistemas.nivel(v, mejora)
-            coste = int(sistemas.precio(v, mejora) * AJ("mejora_piezas_pct") / 100.0)
+            gasto = int(sistemas.precio(v, mejora) * AJ("mejora_piezas_pct") / 100.0) if coste is None else coste
             if a["requiere"] and a["requiere"] not in p.tal_maquinas(l):
                 app.son("error")
                 mq = T.maquina(a["requiere"])
                 return p.decir(tr("Para esto hace falta {m} en tu taller.").format(m=mq["nombre"].lower() if mq else a["requiere"]), True)
-            if not p.pagar_sin_fiar(coste):
+            if not p.pagar_sin_fiar(gasto):
                 return None
 
             def fin(t):
                 if not t.hechos:
                     return tr("Lo dejas a medias. Las piezas ya las habías pagado.")
                 mej = dict(getattr(v, "mejoras", {}))
-                mej[mejora] = n + 1
+                mej[mejora] = n + 1 if nuevo is None else nuevo
                 sistemas.poner(v, mej)
                 p.hacer_mio(v, callar=True)
                 v.robado = False
                 p.tal_practicar(AJ("practica_buena") / 2)
-                return AJ.frase("frases_mejora_montada", mejora=tr(sistemas.MEJORAS[mejora]["nombre"]), coche=v.nombre, euros=euros(coste))
-            trabajo_suelto(p, l, a, fin, coche=v.nombre.lower())
+                return AJ.frase("frases_mejora_montada", mejora=nombre or tr(sistemas.MEJORAS[mejora]["nombre"]), coche=v.nombre, euros=euros(gasto))
+            trabajo_suelto(p, l, T.averia_nivel(a, n + 1 if nuevo is None else 1), fin, coche=v.nombre.lower())
+        return f
+
+    def claxon(a, mejora):
+        def f():
+            def oir(c):
+                return lambda _delta=0: p.son(c["sonido"], vol=0.8, cat="interfaz")
+            actual = tuneo.claxon_elegido(v)
+            ops2 = [Opcion(tr("{nombre}: {euros} de piezas").format(nombre=c["nombre"], euros=euros(int(c["precio"] * AJ("mejora_piezas_pct") / 100.0))) if c is not actual
+                           else tr("{nombre}: ya lo llevas").format(nombre=c["nombre"]),
+                           (lambda: app.decir(tr("Ya llevas este claxon."), True)) if c is actual else
+                           (lambda n=n, c=c: (app.cerrar(m2), montar(a, mejora, n, int(c["precio"] * AJ("mejora_piezas_pct") / 100.0), c["nombre"])())),
+                           ajuste=oir(c), callado=True, ayuda=tr("Flecha derecha o izquierda lo hace sonar. Intro lo montas tú, paso a paso."))
+                    for n, c in enumerate(tuneo.CLAXONES, 1)]
+            ops2.append(Opcion(tr("Volver"), lambda: app.cerrar(m2), ayuda=tr("Vuelve atrás. También sirve Escape.")))
+            m2 = Menu(app, tr("Claxones"), ops2, intro=tr("Flecha derecha o izquierda hace sonar el claxon de cada opción, e Intro lo monta"))
+            app.abrir(m2)
         return f
 
     def ops():
         lista = []
+        valen = set(tuneo.ofrecidas(p, v.modelo))                # a lo que vuela, solo lo que vale para aeronaves; sin robos, ni alarma
         for a in T.AVERIAS:
             mejora = a["mejora"]
-            if a["clase"] != "tuneo" or mejora not in sistemas.MEJORAS:
+            if a["clase"] != "tuneo" or mejora not in sistemas.MEJORAS or mejora not in valen:
                 continue
             n, tope = sistemas.nivel(v, mejora), sistemas.niveles(mejora)
             nombre = tr(sistemas.MEJORAS[mejora]["nombre"])
+            if sistemas.MEJORAS[mejora]["efecto"] == "claxon":
+                c = tuneo.claxon_elegido(v)
+                lista.append(Opcion(tr("{m}: elegirlo de oído. Llevas: {c}").format(m=nombre, c=c["nombre"] if c else tr("el de serie")), claxon(a, mejora),
+                                    ayuda=tr(sistemas.MEJORAS[mejora].get("desc", "")) + " " + tr("Se oyen todos antes de elegir, y luego lo montas tú, paso a paso.")))
+                continue
             if n >= tope:
                 lista.append(Opcion(tr("{m}: ya al máximo").format(m=nombre), ayuda=tr("No se puede subir más.")))
                 continue

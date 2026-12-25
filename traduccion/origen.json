@@ -12820,6 +12820,9 @@
 "data/datos/talleres.json",
 "data/datos/talleres.json"
 ],
+"Amortiguadores y parachoques reforzados": [
+"data/datos/talleres.json"
+],
 "Amparo": [
 "data/datos/gente.json",
 "data/datos/ocio_mesa.json",
@@ -14100,6 +14103,9 @@
 "data/datos/talleres.json"
 ],
 "Apretar las bujías nuevas": [
+"data/datos/talleres.json"
+],
+"Apretar las cinchas": [
 "data/datos/talleres.json"
 ],
 "Apretar las tapas de biela con su par": [
@@ -18129,6 +18135,9 @@
 "Bajar el apero": [
 "data/datos/talleres.json"
 ],
+"Bajar el depósito viejo": [
+"data/datos/talleres.json"
+],
 "Bajar el escape viejo": [
 "data/datos/talleres.json"
 ],
@@ -19715,6 +19724,9 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Blindaje de la carrocería": [
+"data/datos/talleres.json"
+],
 "Blindaje del chaleco del equipo": [
 "editor/esquema_policia_equipo.py"
 ],
@@ -19729,6 +19741,9 @@
 ],
 "Blindaje: {int}": [
 "juego/menus_movil.py"
+],
+"Blindar la carrocería": [
+"data/datos/talleres.json"
 ],
 "Bloq Mayús": [
 "editor/accesibilidad/revision_teclado.py"
@@ -20041,6 +20056,12 @@
 "Bolso de tela": [
 "data/datos/vida.json",
 "data/datos/vida.json"
+],
+"Bomba de freno y repartidor de frenada": [
+"data/datos/talleres.json"
+],
+"Bomba de gasolina de alto caudal": [
+"data/datos/talleres.json"
 ],
 "Bombear a mano hasta que el gasóleo salga sin burbujas": [
 "data/datos/talleres.json"
@@ -23433,6 +23454,9 @@
 "Cambiar el alternador": [
 "data/datos/talleres.json"
 ],
+"Cambiar el claxon": [
+"data/datos/talleres.json"
+],
 "Cambiar el filtro del radar": [
 "juego/mando.py"
 ],
@@ -23635,6 +23659,9 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Cambio de claxon": [
+"data/datos/talleres.json"
+],
 "Cambio de emisora": [
 "juego/catalogo_sonidos.py"
 ],
@@ -23682,6 +23709,9 @@
 "editor/esquema_inquilinos.py"
 ],
 "Cambio del amortiguador": [
+"data/datos/talleres.json"
+],
+"Cambio del depósito de combustible": [
 "data/datos/talleres.json"
 ],
 "Cambio del embrague": [
@@ -29187,6 +29217,9 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Codificar la llave nueva": [
+"data/datos/talleres.json"
+],
 "Codo Loco": [
 "data/datos/vida.json"
 ],
@@ -29477,6 +29510,9 @@
 ],
 "Colección de las criptas": [
 "editor/esquema_criptas.py"
+],
+"Colector de admisión deportivo": [
+"data/datos/talleres.json"
 ],
 "Colegiata de la Virgen de la Roca": [
 "data/mods/rocaviva.json",
@@ -33444,6 +33480,9 @@
 "Con lo que hay no sale ninguna receta": [
 "juego/menus_cocina.py"
 ],
+"Con lo que hay por ahí, quiero una chapa que pare una bala.": [
+"data/datos/talleres.json"
+],
 "Con lo que llevas encima, sale más caro que una multa y es más difícil": [
 "juego/combate.py"
 ],
@@ -36554,6 +36593,9 @@
 "data/datos/talleres.json"
 ],
 "Conectar sus cables": [
+"data/datos/talleres.json"
+],
+"Conectarlo a la corriente": [
 "data/datos/talleres.json"
 ],
 "Conejo": [
@@ -42737,6 +42779,9 @@
 "Da de alta tus negocios y la oficina te manda gente cada día, para la plantilla o para cubrir un turno. No es gente perfecta: al tenerla trabajando verás cómo es, y decidirás.": [
 "juego/plantilla_oficina.py"
 ],
+"Da igual cuántos trabajos de tuneo haya: piden uno cualquiera.": [
+"editor/esquema_talleres.py"
+],
 "Da media vuelta: frena y pulsa U. ": [
 "juego/partida.py"
 ],
@@ -44409,6 +44454,9 @@
 ],
 "De cada cien asaltos, cuántos son de dos bandas aliadas": [
 "editor/esquema.py"
+],
+"De cada cien clientes de tu taller, cuántos vienen a tunear": [
+"editor/esquema_talleres.py"
 ],
 "De cada cien conductores temerarios, cuántos paran con la sirena": [
 "editor/esquema.py"
@@ -47637,6 +47685,9 @@
 "data/mods/bahia_del_ocaso.json",
 "data/mods/bahia_del_ocaso.json"
 ],
+"Depósito de combustible grande": [
+"data/datos/talleres.json"
+],
 "Depósito de combustible mayor": [
 "data/datos/vida.json",
 "data/datos/vida.json",
@@ -50353,6 +50404,9 @@
 "data/mods/new_calder.json",
 "data/mods/new_calder.json",
 "data/mods/new_calder.json"
+],
+"Discos de freno perforados": [
+"data/datos/talleres.json"
 ],
 "Discoteca Erasmus": [
 "data/datos/mapas/san_lucero.json",
@@ -74459,6 +74513,9 @@
 "Esconder aquí tu mercancía. Hay {n} de {tope}": [
 "juego/locales.py"
 ],
+"Esconder el localizador bajo la moqueta": [
+"data/datos/talleres.json"
+],
 "Esconder mercancía": [
 "editor/esquema_carretera.py"
 ],
@@ -76887,6 +76944,12 @@
 "Este chico tiene el brazo rápido y la lengua más rápida todavía. ¿Es de los tuyos? Pues desde hoy cobra de los Varrone. Lo quiero cerca.": [
 "data/mods/new_calder.json"
 ],
+"Este claxon parece una cabra afónica. Ponme uno que se oiga.": [
+"data/datos/talleres.json"
+],
+"Este coche se queda corto en las rectas. ¿Le sacas más caballos?": [
+"data/datos/talleres.json"
+],
 "Este componente no trae notas de sus versiones.": [
 "juego/menus_componentes.py"
 ],
@@ -77388,6 +77451,9 @@
 ],
 "Estoy enganchad{o} a una serie. No me preguntes cuál, que me da vergüenza.": [
 "juego/respuestas_datos2.py"
+],
+"Estoy harto de pinchar. Quiero neumáticos que aguanten.": [
+"data/datos/talleres.json"
 ],
 "Estoy parad{o} en el arcén, a la altura de {lugar}. ¡Ven en cuanto puedas!": [
 "data/datos/talleres.json"
@@ -81131,6 +81197,9 @@
 ],
 "Flecha derecha o izquierda lo hace sonar. Intro lo monta.": [
 "juego/tuneo.py"
+],
+"Flecha derecha o izquierda lo hace sonar. Intro lo montas tú, paso a paso.": [
+"juego/menus_taller.py"
 ],
 "Flecha izquierda": [
 "juego/ayuda.py",
@@ -87031,6 +87100,9 @@
 ],
 "Hago fotos de la ciudad cuando nadie mira. Me gustaría hacerte una.": [
 "data/datos/vida_protagonista.json"
+],
+"Hago muchos kilómetros: quiero que me quepa más combustible.": [
+"data/datos/talleres.json"
 ],
 "Halvorsen": [
 "data/mods/new_calder.json",
@@ -93589,6 +93661,9 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Inmovilizador y llave codificada": [
+"data/datos/talleres.json"
+],
 "Inscribir a tu banda, con cuota {modalidad}: {euros} ahora": [
 "juego/asociacion_bandas.py"
 ],
@@ -93679,6 +93754,18 @@
 "juego/poder.py",
 "data/datos/poder.json"
 ],
+"Instalación de la alarma antirrobo": [
+"data/datos/talleres.json"
+],
+"Instalación del detector de radares": [
+"data/datos/talleres.json"
+],
+"Instalación del inmovilizador": [
+"data/datos/talleres.json"
+],
+"Instalación del localizador GPS": [
+"data/datos/talleres.json"
+],
 "Instalan en tus frutales la protección antiheladas: ventiladores altos y aspersores que se encienden solos las noches de helada.": [
 "juego/agua_campo.py",
 "data/datos/trabajos_mundo.json"
@@ -93706,6 +93793,18 @@
 ],
 "Instalar todo lo que te interesa: {n} componentes, {tamano}": [
 "juego/menus_componentes.py"
+],
+"Instalar un detector de radares": [
+"data/datos/talleres.json"
+],
+"Instalar un inmovilizador": [
+"data/datos/talleres.json"
+],
+"Instalar un localizador GPS": [
+"data/datos/talleres.json"
+],
+"Instalar una alarma": [
+"data/datos/talleres.json"
 ],
 "Instalar {nombre}: {e}": [
 "juego/sistemas.py"
@@ -94923,6 +95022,9 @@
 ],
 "Invítame a un café si te gusta mi trabajo": [
 "juego/menus_juego.py"
+],
+"Inyectores de alto caudal": [
+"data/datos/talleres.json"
 ],
 "Inyectores sucios del tractor": [
 "data/datos/talleres.json",
@@ -107482,6 +107584,9 @@
 "data/datos/talleres.json",
 "data/datos/talleres.json"
 ],
+"Latiguillos de freno metálicos": [
+"data/datos/talleres.json"
+],
 "Latón que tintinea al rebotar en el suelo y la mano que lo barre: recoges los casquillos de tus balas, una prueba menos.": [
 "juego/catalogo_sonidos.py"
 ],
@@ -110839,6 +110944,9 @@
 ],
 "Limpiar a fondo el local: {euros}": [
 "juego/negocios_vivos.py"
+],
+"Limpiar bien los cristales": [
+"data/datos/talleres.json"
 ],
 "Limpiar el agua de voluntario": [
 "juego/limpieza.py"
@@ -115269,6 +115377,9 @@
 ],
 "Lo que cambia cómo se llevan": [
 "editor/esquema_vida_comun.py"
+],
+"Lo que cambia en cada nivel de la mejora": [
+"editor/esquema_talleres.py"
 ],
 "Lo que cambia entre vosotros": [
 "editor/esquema_calle_cielo.py"
@@ -124368,6 +124479,9 @@
 "juego/grabaciones.py",
 "data/datos/golpes_oficios.json"
 ],
+"Lámina para tintar lunas": [
+"data/datos/talleres.json"
+],
 "Lámpara de minero": [
 "data/mods/penas_altas.json",
 "data/mods/penas_altas.json",
@@ -126303,6 +126417,9 @@
 "Me dijo usted que no quería trabajar conmigo. Ya veo para quién trabaja. Esto es una destilería, aunque huela a iglesia de pueblo.": [
 "data/mods/new_calder.json"
 ],
+"Me doy golpes con todo y el coche lo nota. Refuérzamelo.": [
+"data/datos/talleres.json"
+],
 "Me duele todo, pero el médico dice que estoy como un roble.": [
 "juego/respuestas_datos1.py"
 ],
@@ -126379,6 +126496,9 @@
 "Me han cortado el suministro. Dicen que debo recibos que ya pagué.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Me han dicho que con un inmovilizador no te lo roban. ¿Me lo pones?": [
+"data/datos/talleres.json"
+],
 "Me han dicho que con un turbo esto vuela. ¿Me lo pones?": [
 "data/datos/talleres.json"
 ],
@@ -126394,6 +126514,9 @@
 "Me han hablado de este: lleva {piques} de noche, y los ha ganado. Te doy algo más.": [
 "juego/desguace.py",
 "data/datos/vida.json"
+],
+"Me han intentado robar el coche dos veces. Quiero una alarma.": [
+"data/datos/talleres.json"
 ],
 "Me han llamado de la comisaría: quieren que amplíe la declaración hoy mismo.": [
 "data/mods/nadie_salio_del_muelle.json"
@@ -126486,6 +126609,9 @@
 ],
 "Me pareció ver a {s} con {det}... aunque era de noche y no lo juraría.": [
 "juego/historia_mas.py"
+],
+"Me ponen multas por todas partes. Ponme algo que me avise.": [
+"data/datos/talleres.json"
 ],
 "Me pongo con ella. Dame {segundos} segundos.": [
 "juego/golpes.py",
@@ -130805,10 +130931,16 @@
 "Montados y listos para recoger: {n}, que valen {euros}.": [
 "juego/caza_mayor.py"
 ],
+"Montaje de frenos deportivos": [
+"data/datos/talleres.json"
+],
 "Montaje de las botellas de nitro": [
 "data/datos/talleres.json"
 ],
 "Montaje de neumáticos antibalas": [
+"data/datos/talleres.json"
+],
+"Montaje de neumáticos reforzados": [
 "data/datos/talleres.json"
 ],
 "Montaje de un compartimento oculto": [
@@ -130818,6 +130950,9 @@
 "data/datos/talleres.json"
 ],
 "Montaje del escape deportivo": [
+"data/datos/talleres.json"
+],
+"Montaje del silenciador de escape": [
 "data/datos/talleres.json"
 ],
 "Montalvo": [
@@ -130848,6 +130983,12 @@
 "Montar colmenas, catar la miel y la cera, tratar la varroa y venderlo a granel. Las colmenas sanas polinizan el huerto, los frutales y la parcela.": [
 "juego/apicultura.py"
 ],
+"Montar el claxon nuevo": [
+"data/datos/talleres.json"
+],
+"Montar el colector de admisión deportivo": [
+"data/datos/talleres.json"
+],
 "Montar el cárter": [
 "data/datos/talleres.json"
 ],
@@ -130862,6 +131003,9 @@
 ],
 "Montar el invernadero": [
 "editor/esquema_cultivos.py"
+],
+"Montar el lector junto al contacto": [
+"data/datos/talleres.json"
 ],
 "Montar el nitro": [
 "data/datos/talleres.json",
@@ -130883,6 +131027,12 @@
 "data/datos/talleres.json"
 ],
 "Montar el turbo": [
+"data/datos/talleres.json"
+],
+"Montar frenos deportivos": [
+"data/datos/talleres.json"
+],
+"Montar la bomba de freno nueva": [
 "data/datos/talleres.json"
 ],
 "Montar la caja y la tapa con cola y clavos": [
@@ -130908,10 +131058,19 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"Montar la rampa de inyección": [
+"data/datos/talleres.json"
+],
+"Montar la sirena bajo el capó": [
+"data/datos/talleres.json"
+],
 "Montar la transmisión": [
 "data/datos/talleres.json"
 ],
 "Montar las cubiertas antibalas": [
+"data/datos/talleres.json"
+],
+"Montar las cubiertas reforzadas": [
 "data/datos/talleres.json"
 ],
 "Montar las piezas nuevas": [
@@ -130926,8 +131085,17 @@
 "Montar los asientos tapizados": [
 "data/datos/talleres.json"
 ],
+"Montar los discos perforados": [
+"data/datos/talleres.json"
+],
+"Montar los parachoques reforzados": [
+"data/datos/talleres.json"
+],
 "Montar neumáticos a prueba de balas": [
 "data/datos/talleres.json",
+"data/datos/talleres.json"
+],
+"Montar neumáticos reforzados": [
 "data/datos/talleres.json"
 ],
 "Montar peleas de perros y gallos con apuestas": [
@@ -130953,6 +131121,9 @@
 "Montar un altercado en la grada": [
 "juego/menus_grada.py"
 ],
+"Montar un depósito mayor": [
+"data/datos/talleres.json"
+],
 "Montar un digestor de biogás: {euros}": [
 "juego/ganado_aprovecha.py"
 ],
@@ -130972,6 +131143,9 @@
 ],
 "Montar un puesto en {nombre}: {euros} euros el sitio": [
 "juego/menus_mundo_cuenta.py"
+],
+"Montar un silenciador": [
+"data/datos/talleres.json"
 ],
 "Montar un turbo": [
 "data/datos/talleres.json",
@@ -134292,6 +134466,9 @@
 ],
 "Necesito protección.": [
 "data/datos/misiones.json"
+],
+"Necesito que el coche aguante algo más que un golpe. Blíndamelo.": [
+"data/datos/talleres.json"
 ],
 "Necesito un hueco en el coche que no encuentre nadie. Ya me entiendes.": [
 "data/datos/talleres.json"
@@ -146569,6 +146746,9 @@
 "Pares: ": [
 "juego/mesa_reglas.py"
 ],
+"Paro a repostar cada dos por tres. ¿Me pones un depósito más grande?": [
+"data/datos/talleres.json"
+],
 "Paro en todas las paradas menos en la de las excusas.": [
 "data/datos/vida_protagonista.json"
 ],
@@ -147035,6 +147215,9 @@
 ],
 "Pasar dinero negro por las cuentas de la granja: hasta {euros} esta semana": [
 "juego/campo_crimen.py"
+],
+"Pasar el cable hasta la caja de fusibles": [
+"data/datos/talleres.json"
 ],
 "Pasar el testigo a {n} no se deshace: dejas de jugar como quien eres y sigues como {n}, con lo tuyo menos el impuesto. Quien eres ahora no será otra de tus vidas: queda en su familia, retirad[o|a]. ¿Seguir?": [
 "juego/historia_mas.py"
@@ -148395,6 +148578,12 @@
 ],
 "Pegar carteles o hacer pintadas": [
 "juego/banda_tareas.py"
+],
+"Pegar el detector en el salpicadero": [
+"data/datos/talleres.json"
+],
+"Pegar la lámina en los cristales": [
+"data/datos/talleres.json"
 ],
 "Pegar las minas a un vehículo": [
 "data/datos/trucos.json",
@@ -150727,6 +150916,9 @@
 "Planchas calientes y sin una arruga. A las seis está en todos los quioscos.": [
 "data/mods/bahia_del_ocaso.json"
 ],
+"Planchas de blindaje": [
+"data/datos/talleres.json"
+],
 "Planeas sobre la costa. Ves tu casa, chiquitita.": [
 "data/datos/suenos_noche.json"
 ],
@@ -151451,6 +151643,9 @@
 "Poner el embellecedor del faro": [
 "data/datos/talleres.json"
 ],
+"Poner el embellecedor del volante": [
+"data/datos/talleres.json"
+],
 "Poner el filtro nuevo": [
 "data/datos/talleres.json"
 ],
@@ -151484,6 +151679,9 @@
 "Poner el precio de la protección en tus barrios": [
 "juego/menus_opciones.py"
 ],
+"Poner el repartidor de frenada": [
+"data/datos/talleres.json"
+],
 "Poner el reparto recomendado": [
 "juego/portatil.py"
 ],
@@ -151498,6 +151696,9 @@
 ],
 "Poner el {_nombre}{donde}": [
 "juego/mesa.py"
+],
+"Poner la bomba de gasolina de alto caudal": [
+"data/datos/talleres.json"
 ],
 "Poner la bombilla nueva": [
 "data/datos/talleres.json",
@@ -151518,6 +151719,9 @@
 "Poner la lavadora": [
 "juego/menus_mente_vida.py"
 ],
+"Poner la lucecita en el salpicadero": [
+"data/datos/talleres.json"
+],
 "Poner la malla antigranizo": [
 "editor/esquema_cultivos.py"
 ],
@@ -151532,6 +151736,9 @@
 ],
 "Poner la protección antiheladas": [
 "editor/esquema_cultivos.py"
+],
+"Poner la rejilla del frontal": [
+"data/datos/talleres.json"
 ],
 "Poner la rueda": [
 "juego/talleres.py",
@@ -151563,10 +151770,19 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"Poner los amortiguadores reforzados": [
+"data/datos/talleres.json"
+],
 "Poner los cojinetes nuevos": [
 "data/datos/talleres.json"
 ],
+"Poner los inyectores de alto caudal": [
+"data/datos/talleres.json"
+],
 "Poner los inyectores limpios": [
+"data/datos/talleres.json"
+],
+"Poner los latiguillos metálicos": [
 "data/datos/talleres.json"
 ],
 "Poner malla antigranizo en tus frutales: {e}": [
@@ -151840,6 +152056,21 @@
 ],
 "Pongo las mejores copas de la Gran Vía. La tuya, a cuenta de la casa si me haces reír.": [
 "data/datos/vida_protagonista.json"
+],
+"Ponle unos frenos deportivos, que bajo las cuestas muy rápido.": [
+"data/datos/talleres.json"
+],
+"Ponme un buen silenciador, que hago ruido hasta parado.": [
+"data/datos/talleres.json"
+],
+"Ponme un localizador escondido, de los que avisan al móvil.": [
+"data/datos/talleres.json"
+],
+"Ponme una alarma de las que pitan, que en mi calle hay mucho listo.": [
+"data/datos/talleres.json"
+],
+"Ponme unas ruedas buenas, que con la lluvia esto patina que da miedo.": [
+"data/datos/talleres.json"
 ],
 "Ponte cerca con el móvil grabando. Y que no te vean, que en esa taberna todos se conocen.": [
 "data/datos/misiones_urna.json"
@@ -154734,6 +154965,9 @@
 "Prepara poco, pero os hacéis amigos. Con bastante amistad, te da su número.": [
 "juego/universidad.py"
 ],
+"Preparación del motor": [
+"data/datos/talleres.json"
+],
 "Preparación para el examen: {prep}. Son las {hora}.": [
 "juego/universidad.py"
 ],
@@ -154779,6 +155013,9 @@
 "Preparar el golpe escuchando: números y frases": [
 "editor/esquema_golpes_oficios.py",
 "editor/esquema_golpes_oficios.py"
+],
+"Preparar el motor": [
+"data/datos/talleres.json"
 ],
 "Preparar el terreno y los cimientos.": [
 "editor/esquema_constructor.py"
@@ -159690,6 +159927,9 @@
 "Purgar el aire del gasoil": [
 "data/datos/talleres.json"
 ],
+"Purgar el circuito de freno": [
+"data/datos/talleres.json"
+],
 "Purgar el gasóleo": [
 "data/datos/talleres.json"
 ],
@@ -160968,10 +161208,19 @@
 "Quiero ese sobre. Consigue un coche rápido, alcánzalo y páralo como sea. Embístelo o dispárale, pero que no llegue a la comisaría.": [
 "data/datos/misiones.json"
 ],
+"Quiero frenos de verdad, que este coche no para ni a la de tres.": [
+"data/datos/talleres.json"
+],
+"Quiero los cristales oscuros, que no se me vea desde fuera.": [
+"data/datos/talleres.json"
+],
 "Quiero mi caja. Cómo entras es problema tuyo. Toma munición.": [
 "data/datos/misiones.json"
 ],
 "Quiero nitro, como en las películas. Botellas en el maletero y un botón en el volante.": [
+"data/datos/talleres.json"
+],
+"Quiero que el motor tire más. Prepáramelo, que se note al pisar.": [
 "data/datos/talleres.json"
 ],
 "Quiero que mi coche corra más: móntame un turbo.": [
@@ -160982,6 +161231,21 @@
 ],
 "Quiero que sepan que el Garete no se queda quieto. Están en el Ferial, en la caseta de detrás del tiovivo. Y luego traes aquí al chaval que les lleva las cuentas, que quiero hablar con él.": [
 "data/mods/san_damian.json"
+],
+"Quiero que sin mi llave no arranque nadie este coche.": [
+"data/datos/talleres.json"
+],
+"Quiero un claxon con gracia, que se me reconozca por la calle.": [
+"data/datos/talleres.json"
+],
+"Quiero un coche que no se oiga. Cuanto menos ruido, mejor.": [
+"data/datos/talleres.json"
+],
+"Quiero un detector de radares, y que no se vea mucho.": [
+"data/datos/talleres.json"
+],
+"Quiero una suspensión dura y unos parachoques que aguanten un toque.": [
+"data/datos/talleres.json"
 ],
 "Quiero y subo: {c}": [
 "juego/mesa_truco.py"
@@ -161112,6 +161376,9 @@
 "data/datos/vida.json",
 "data/datos/vida.json"
 ],
+"Quitar el claxon viejo": [
+"data/datos/talleres.json"
+],
 "Quitar el colector de admisión": [
 "data/datos/talleres.json"
 ],
@@ -161172,6 +161439,9 @@
 "Quitar la maleza seca. Durante un año, un incendio es mucho menos probable.": [
 "juego/bosque.py"
 ],
+"Quitar la rejilla del frontal": [
+"data/datos/talleres.json"
+],
 "Quitar la rueda": [
 "juego/talleres.py",
 "data/datos/talleres.json",
@@ -161226,6 +161496,9 @@
 ],
 "Quitar los límites de precio": [
 "juego/menus_mercado.py"
+],
+"Quitar los parachoques": [
+"data/datos/talleres.json"
 ],
 "Quitar plantas invasoras de la ribera": [
 "data/datos/evolucion.json",
@@ -164172,6 +164445,9 @@
 "Reforzar la puerta: {e} euros": [
 "juego/sedes_banda.py"
 ],
+"Reforzar la suspensión": [
+"data/datos/talleres.json"
+],
 "Reforzar un barrio que tiene una banda la aprieta en la unidad contra las bandas.": [
 "data/datos/estilos.json"
 ],
@@ -164235,6 +164511,9 @@
 "Refrigerada: hay que llegar a tiempo o se estropea.": [
 "data/datos/carreteras.json",
 "data/datos/carreteras.json"
+],
+"Refuerzo de la suspensión y los parachoques": [
+"data/datos/talleres.json"
 ],
 "Refuerzos": [
 "editor/esquema.py",
@@ -164820,6 +165099,9 @@
 "editor/esquema_poder.py"
 ],
 "Rellenar el aceite hidráulico": [
+"data/datos/talleres.json"
+],
+"Rellenar el depósito": [
 "data/datos/talleres.json"
 ],
 "Rellenar el refrigerante y sacarle el aire": [
@@ -167721,6 +168003,9 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"Sacar los amortiguadores de serie": [
+"data/datos/talleres.json"
+],
 "Sacar los cojinetes gastados": [
 "data/datos/talleres.json"
 ],
@@ -167782,6 +168067,9 @@
 ],
 "Sacarle información": [
 "juego/suplantacion.py"
+],
+"Sacarle las burbujas con la espátula": [
+"data/datos/talleres.json"
 ],
 "Sacarlo del barro": [
 "data/datos/talleres.json"
@@ -172337,6 +172625,9 @@
 "juego/conspiraciones.py",
 "data/datos/crimen_memoria.json"
 ],
+"Se oyen todos antes de elegir, y luego lo montas tú, paso a paso.": [
+"juego/menus_taller.py"
+],
 "Se oyen trabajando de taxista o de repartidor, y te los cuenta el pescadero si te tiene confianza.": [
 "juego/charla_pasajeros.py"
 ],
@@ -176596,6 +176887,9 @@
 "Si me hubieran fichado a mí, otro gallo cantaría.": [
 "juego/respuestas_datos1.py"
 ],
+"Si me roban el coche, quiero saber dónde está.": [
+"data/datos/talleres.json"
+],
 "Si nadie decide en una crisis": [
 "editor/esquema_alcaldia.py"
 ],
@@ -178457,6 +178751,9 @@
 "data/datos/familia_vida.json",
 "data/datos/familia_vida.json"
 ],
+"Sin pasos, los del trabajo.": [
+"editor/esquema_talleres.py"
+],
 "Sin patrón, cuántas notas o silencios tiene.": [
 "editor/esquema_ocio_mesa.py"
 ],
@@ -178688,6 +178985,9 @@
 "Sin valor, la de los números.": [
 "editor/esquema_trabajos_mundo.py",
 "editor/esquema_trabajos_mundo.py"
+],
+"Sin valor, la del trabajo.": [
+"editor/esquema_talleres.py"
 ],
 "Sin valor, la herramienta.": [
 "editor/esquema_talleres.py"
@@ -179235,6 +179535,9 @@
 "Soldar la chapa nueva": [
 "data/datos/talleres.json"
 ],
+"Soldar las planchas de blindaje": [
+"data/datos/talleres.json"
+],
 "Sole": [
 "data/datos/adultos.json",
 "data/datos/adultos.json",
@@ -179631,6 +179934,9 @@
 ],
 "Solo en los tablones de estos sitios": [
 "editor/esquema.py"
+],
+"Solo en los trabajos de tuneo, y si quieres: el primero es el nivel 1. Lo que no digas, como arriba.": [
+"editor/esquema_talleres.py"
 ],
 "Solo en los trabajos de tuneo: el identificador de una mejora, como nitro o turbo.": [
 "editor/esquema_talleres.py"
@@ -180149,6 +180455,12 @@
 "Soltar el volante y seguir como un viaje": [
 "juego/carretera_viaje.py"
 ],
+"Soltar la bomba de freno": [
+"data/datos/talleres.json"
+],
+"Soltar la bomba de gasolina de serie": [
+"data/datos/talleres.json"
+],
 "Soltar la eslinga": [
 "data/datos/talleres.json"
 ],
@@ -180159,7 +180471,13 @@
 "juego/talleres.py",
 "data/datos/talleres.json"
 ],
+"Soltar la rampa de inyección": [
+"data/datos/talleres.json"
+],
 "Soltar la transmisión": [
+"data/datos/talleres.json"
+],
+"Soltar las cinchas del depósito": [
 "data/datos/talleres.json"
 ],
 "Soltar las gomas del escape": [
@@ -180169,6 +180487,9 @@
 "data/datos/talleres.json"
 ],
 "Soltar los cables del motor de arranque": [
+"data/datos/talleres.json"
+],
+"Soltar los latiguillos de goma": [
 "data/datos/talleres.json"
 ],
 "Soltar los tornillos y sacar el alternador": [
@@ -181785,7 +182106,13 @@
 "Subir el alquiler un {p} por ciento": [
 "juego/inquilinos_trato.py"
 ],
+"Subir el depósito nuevo": [
+"data/datos/talleres.json"
+],
 "Subir el escape deportivo": [
+"data/datos/talleres.json"
+],
+"Subir el silenciador": [
 "data/datos/talleres.json"
 ],
 "Subir el sueldo a {n} para que se quede: {e}": [
@@ -190878,6 +191205,12 @@
 "data/datos/vida_protagonista.json",
 "data/datos/vida_protagonista.json"
 ],
+"Tintado de lunas": [
+"data/datos/talleres.json"
+],
+"Tintar las lunas": [
+"data/datos/talleres.json"
+],
 "Tinto de verano": [
 "data/mods/san_damian.json",
 "data/mods/san_damian.json"
@@ -197119,6 +197452,9 @@
 "Tía, ¿desde cuándo planeas atracos?": [
 "data/datos/misiones.json"
 ],
+"Tíntame las lunas. Lo más oscuro que tengas.": [
+"data/datos/talleres.json"
+],
 "Título": [
 "editor/esquema.py",
 "editor/esquema.py",
@@ -200805,6 +201141,9 @@
 ],
 "Un nivel de precio de la protección": [
 "editor/esquema_foro_banda.py"
+],
+"Un nivel de una mejora de tuneo": [
+"editor/esquema_talleres.py"
 ],
 "Un niño de seis años llora porque le tienes que poner una vacuna. La madre no sabe qué hacer. ¿Cómo lo haces?": [
 "data/datos/evolucion.json"
@@ -209721,6 +210060,12 @@
 "Vaciar el buzón": [
 "juego/movil_vivo.py"
 ],
+"Vaciar el depósito": [
+"data/datos/talleres.json"
+],
+"Vaciar el líquido de frenos": [
+"data/datos/talleres.json"
+],
 "Vaciar el maletero": [
 "data/datos/talleres.json"
 ],
@@ -214321,6 +214666,9 @@
 ],
 "Volver a oír el último capítulo": [
 "juego/tragaperras_historia.py"
+],
+"Volver a poner los asientos": [
+"data/datos/talleres.json"
 ],
 "Volver a ponerlo todo en los dos aparatos": [
 "juego/portatil.py"
@@ -250358,6 +250706,9 @@
 "{m}: coger una para ti": [
 "juego/taller_modelos.py"
 ],
+"{m}: elegirlo de oído. Llevas: {c}": [
+"juego/menus_taller.py"
+],
 "{m}: hay {n}. Pasar una al armero de tu banda": [
 "juego/taller_modelos.py"
 ],
@@ -252093,6 +252444,9 @@
 "{nombre}: ya llevas una igual.": [
 "juego/calle.py"
 ],
+"{nombre}: ya lo llevas": [
+"juego/menus_taller.py"
+],
 "{nombre}: ya lo tienes en la nave": [
 "juego/menus_imperio.py"
 ],
@@ -252129,6 +252483,9 @@
 ],
 "{nombre}: {euros} con el envío": [
 "juego/ciudad_mas.py"
+],
+"{nombre}: {euros} de piezas": [
+"juego/menus_taller.py"
 ],
 "{nombre}: {euros} euros cada noche": [
 "juego/proteccion_barrios.py"

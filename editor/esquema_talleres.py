@@ -71,6 +71,7 @@ _NUMEROS = {
     "mecanico_pct": (tr("Parte de lo que factura que te queda, por ciento"), _G_PROPIO, "", 0, 100),
     "mejora_piezas_pct": (tr("Lo que cuesta una mejora que montas tú, por ciento de su precio en el taller"), _G_PROPIO, "", 0, 100),
     "propio_piezas_pct": (tr("Lo que cuesta reparar tú tu vehículo, por ciento de lo que te cobran"), _G_PROPIO, "", 0, 100),
+    "tuneo_pct": (tr("De cada cien clientes de tu taller, cuántos vienen a tunear"), _G_PROPIO, tr("Da igual cuántos trabajos de tuneo haya: piden uno cualquiera."), 0, 100),
     "grua_averia_pct": (tr("Probabilidad de que la grúa vaya a un coche averiado, por ciento"), _G_GRUA, tr("Si no, retira uno mal aparcado, como siempre."), 0, 100),
     "paga_auxilio": (tr("Paga por arreglar un coche en la carretera"), _G_GRUA, "", 0, 10000), "prima_auxilio": (tr("Prima por arreglarlo allí"), _G_GRUA, "", 0, 10000),
     "paga_remolque": (tr("Paga por remolcarlo al taller"), _G_GRUA, "", 0, 10000), "remolque_tuyo": (tr("Extra si lo remolcas a tu taller"), _G_GRUA, "", 0, 10000),
@@ -180,7 +181,13 @@ ESQUEMAS = {
         c("precio", tr("Precio para el cliente"), "entero", minimo=0, maximo=1000000, defecto=100, grupo=_G_REPARAR),
         c("minutos", tr("Minutos que lleva"), "entero", minimo=5, maximo=2000, defecto=30, grupo=_G_REPARAR),
         c("requiere", tr("Máquina que hace falta"), "opcion", tr("Sin valor, ninguna."), ops=MAQUINAS, grupo=_G_REPARAR),
-        c("mejora", tr("Mejora del taller que monta"), ayuda=tr("Solo en los trabajos de tuneo: el identificador de una mejora, como nitro o turbo."), grupo=_G_REPARAR)]},
+        c("mejora", tr("Mejora del taller que monta"), ayuda=tr("Solo en los trabajos de tuneo: el identificador de una mejora, como nitro o turbo."), grupo=_G_REPARAR),
+        c("niveles", tr("Lo que cambia en cada nivel de la mejora"), "lista", tr("Solo en los trabajos de tuneo, y si quieres: el primero es el nivel 1. Lo que no digas, como arriba."),
+          sub="nivel_tuneo", grupo=_G_REPARAR)]},
+    "nivel_tuneo": {"titulo": tr("Un nivel de una mejora de tuneo"), "resumen": lambda d: str(d.get("pieza") or "?"), "campos": [
+        c("pieza", tr("Pieza nueva"), "ref", ref="pieza_taller"), c("herramienta", tr("Herramienta buena"), "ref", tr("Sin valor, la del trabajo."), ref="herramienta_taller"),
+        c("desmontar", tr("Pasos para desmontar, en orden"), "lista", tr("Sin pasos, los del trabajo."), sub="paso_taller"),
+        c("montar", tr("Pasos para montar, en orden"), "lista", tr("Sin pasos, los del trabajo."), sub="paso_taller")]},
     "paso_taller": {"titulo": tr("Paso de una reparación"), "resumen": lambda d: str(d.get("texto", "?")), "campos": [
         c("texto", tr("Qué se hace"), req=True), c("sonido", tr("Lo que suena"), "ref", tr("Sin valor, la herramienta."), ref="sonido")]},
     "herramienta_taller": {"titulo": tr("Herramienta del taller"), "resumen": lambda d: str(d.get("nombre", "?")), "campos": [
