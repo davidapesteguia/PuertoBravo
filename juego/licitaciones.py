@@ -5,7 +5,10 @@ vecinos), de vez en cuando sale a concurso un contrato grande: el hospital, una 
 varias empresas de la ciudad (empresas_rivales): unas juegan limpio, otras bajan precios, sobornan o presentan papeles
 falsos. Tú eliges el precio (ajustado gana más fácil y deja menos margen) y cómo juegas: limpio, sobornando a quien decide
 o consiguiendo las ofertas de los demás. Lo sucio da puntos, pero si te pillan te quedas sin la empresa: te precintan el
-negocio, multa, antecedentes y unos meses sin poder presentarte. Un dato oído trabajando (charla_pasajeros.py) sirve para
+negocio, multa, antecedentes y unos meses sin poder presentarte. Con varios negocios asentados eliges cuál se presenta, y
+puedes meter más de uno en el mismo concurso (hasta max_candidaturas): solo uno va por las buenas, los demás sobornando.
+Cada soborno tiene su riesgo, y si pillan uno caen todos: pierdes los que sobornaron y el que fue limpio queda precintado
+unos días (precinto_dias), sin dar dinero, con su multa. Un dato oído trabajando (charla_pasajeros.py) sirve para
 denunciar la trampa de un rival o para afinar tu oferta. Si ganas, hay que hacer las entregas a tiempo, una al día, en el
 negocio o mandando a tu plantilla: el plazo es estricto y romperlo cuesta una penalización.
 
@@ -27,12 +30,14 @@ AJ = Ajustes("ajuste_licitaciones", {
     "espiar_precio_pct": 4, "espiar_puntos": 12, "espiar_pillado_pct": 15, "duras_mult": 1.6, "multa_pct": 50, "inhabilitado_dias": 60,
     "prestigio_pillado": 25, "denunciar_prestigio": 5, "rival_pillado_pct": 15, "pista_puntos": 8, "penal_pct": 20, "penal_rep": 15,
     "ganar_rep": 10, "ganar_prestigio": 4, "entrega_horas": 4, "entrega_plantilla_coste": 80, "aviso_dias": 1, "historial_max": 10,
+    "max_candidaturas": 3, "precinto_dias": 15,
 }, {
     "frases_anuncio": [tr("Sale a concurso {concurso}, para {cliente}: {euros}. Tienes hasta el día {dia} para presentar tu oferta, en el móvil, Vida honrada, Licitaciones.")],
     "frases_presentada": [tr("Presentas la oferta de {lugar} para {concurso}. El sobre queda sellado; se abre el día {dia}.")],
     "frases_ganas": [tr("¡{concurso} es tuyo! {lugar} se queda el contrato: {entregas} entregas en {plazo} días, por {euros}. El plazo es estricto.")],
     "frases_pierdes": [tr("{concurso} se lo lleva {rival}. {motivo}")],
     "frases_pillado": [tr("Ha saltado todo: se sabe lo que hiciste para {concurso}. Te precintan {lugar}, te quedas sin la empresa, te multan con {euros} y no podrás presentarte a nada en {dias} días.")],
+    "frases_precinto": [tr("{lugar} se presentó por las buenas, pero va en el mismo saco: lo precintan {dias} días, sin abrir ni dar dinero hasta el día {dia}, y te multan con {euros}.")],
     "frases_rival_cae": [tr("Escándalo: a {rival} le han pillado haciendo trampas en {concurso}. Queda fuera.")],
     "frases_denuncias": [tr("Llevas lo que sabes a quien corresponde. Investigan a {rival} y queda fuera del concurso. Se habla bien de ti.")],
     "frases_afinas": [tr("Con lo que sabes afinas la oferta: esta vez los rivales juegan limpio, y tú sabes lo que se valora.")],
@@ -44,7 +49,7 @@ AJ = Ajustes("ajuste_licitaciones", {
     "frases_sin_empresa": [tr("Para presentarte a un concurso hace falta una empresa asentada: un negocio de nivel {nivel} o más, con buen nombre entre la clientela, y que los vecinos te aprecien.")],
     "frases_inhabilitado": [tr("No puedes presentarte a ningún concurso hasta el día {dia}.")],
 }, cero=("anuncio_pct", "soborno_pillado_pct", "espiar_pillado_pct", "rival_pillado_pct", "denunciar_prestigio", "pista_puntos", "penal_pct", "penal_rep",
-         "ganar_rep", "ganar_prestigio", "entrega_plantilla_coste", "aviso_dias", "puntos_prestigio", "prestigio_pillado", "multa_pct", "inhabilitado_dias"),
+         "ganar_rep", "ganar_prestigio", "entrega_plantilla_coste", "aviso_dias", "puntos_prestigio", "prestigio_pillado", "multa_pct", "inhabilitado_dias", "precinto_dias"),
    negativos=("alto_puntos", "ajustado_puntos"))
 
 PRECIOS = ("ajustado", "normal", "alto")
@@ -72,10 +77,32 @@ class Licitaciones(Subsistema):
 
     # ------------------------------------------------------------------ la empresa
     def empresas(self):
-        """Tus negocios asentados, el mejor primero."""
+        """Tus negocios asentados, el mejor primero. Uno precintado no cuenta."""
         p = self.p
-        ok = [l for l in p.negocios_tuyos() if int(p.hon_emp(l)["nivel"]) >= AJ("nivel_min") and float(p.hon_emp(l)["rep"]) >= AJ("rep_min")]
+        ok = [l for l in p.negocios_tuyos() if int(p.hon_emp(l)["nivel"]) >= AJ("nivel_min") and float(p.hon_emp(l)["rep"]) >= AJ("rep_min") and not self.precintado(l)]
         return sorted(ok, key=lambda l: (-int(p.hon_emp(l)["nivel"]), -float(p.hon_emp(l)["rep"])))
+
+    def precintado(self, l):
+        """El día hasta el que está precintado un negocio tuyo, o 0 si no lo está: ese tiempo no abre ni da dinero (honrado.py)."""
+        fin = int(self.st.precintos.get(l.id, -1)) if isinstance(self.st.precintos, dict) else -1
+        return fin if fin >= self.p.dia else 0
+
+    def ofertas(self, a=None):
+        """Las candidaturas presentadas al concurso abierto. Una partida de antes guardaba una sola, en «oferta»."""
+        a = (self.st.abierta if a is None else a) or {}
+        return list(a.get("ofertas") or ([a["oferta"]] if a.get("oferta") else []))
+
+    def libres(self):
+        """Tus negocios asentados que aún no se han presentado al concurso abierto."""
+        dentro = {o.get("lid") for o in self.ofertas()}
+        return [l for l in self.empresas() if l.id not in dentro]
+
+    def puede_limpia(self):
+        """Solo una candidatura va por las buenas (limpia o con las ofertas rivales); las demás, sobornando."""
+        return all(o.get("juego") == "soborno" for o in self.ofertas())
+
+    def puede_otra(self):
+        return bool(self.concurso() and not self.motivo() and len(self.ofertas()) < max(1, AJ.entero("max_candidaturas")) and self.libres())
 
     def motivo(self):
         p = self.p
@@ -105,7 +132,7 @@ class Licitaciones(Subsistema):
         c = rng.choice(ops)
         trampa_pct = {"limpias": 0.0, "duras": 60.0 * AJ("duras_mult")}.get(nivel(p), 60.0)
         elegidos = rng.sample(rivales, min(AJ.entero("rivales"), len(rivales)))
-        self.st.abierta = {"id": c["id"], "cierre": p.dia + AJ.entero("plazo_oferta"), "oferta": {}, "denunciado": "", "pista": False,
+        self.st.abierta = {"id": c["id"], "cierre": p.dia + AJ.entero("plazo_oferta"), "ofertas": [], "denunciado": "", "pista": False,
                            "rivales": [{"id": r["id"], "trampa": r.get("estilo") in TRAMPOSOS and rng.random() * 100 < trampa_pct} for r in elegidos]}
         p.son("notificacion", cat="interfaz")
         texto = AJ.frase("frases_anuncio", concurso=c.get("nombre", ""), cliente=c.get("cliente", ""), euros=euros(int(VH.num(c, "valor"))), dia=self.st.abierta["cierre"])
@@ -127,15 +154,20 @@ class Licitaciones(Subsistema):
         if motivo:
             p.app.son("error")
             return p.app.decir(motivo, True)
+        if not self.puede_otra() or l not in self.libres() or (juego != "soborno" and not self.puede_limpia()):
+            p.app.son("error")
+            return None
         coste = self.coste(juego)
         if coste and not p.pagar(coste):
             return None
-        a["oferta"] = {"lid": l.id, "precio": precio, "juego": juego}
+        oferta = {"lid": l.id, "precio": precio, "juego": juego}
+        a["ofertas"] = self.ofertas() + [oferta]
+        a.pop("oferta", None)
         p.son("sello_documentos", cat="interfaz")
         texto = AJ.frase("frases_presentada", lugar=l.nombre, concurso=c.get("nombre", ""), dia=a["cierre"])
         self._apuntar(texto)
         p.app.decir(texto, True)
-        return a["oferta"]
+        return oferta
 
     def usar_pista(self, ident):
         """Lo que oíste trabajando: si un rival hace trampas, lo denuncias y queda fuera; si no, afinas tu oferta."""
@@ -187,15 +219,15 @@ class Licitaciones(Subsistema):
                     continue
                 pts += AJ("soborno_puntos")
             rivales.append((pts, rv))
-        of = a.get("oferta") or {}
-        l = p.lugares.get(of.get("lid"))
-        if not of or l is None or l.id not in self.j.propiedades:
+        mias = [(p.lugares.get(o.get("lid")), o) for o in self.ofertas(a)]
+        mias = [(l, o) for l, o in mias if l is not None and l.id in self.j.propiedades]
+        if not mias:
             return None
-        if of.get("juego") != "limpio":
-            pillado = AJ("soborno_pillado_pct" if of["juego"] == "soborno" else "espiar_pillado_pct") * (AJ("duras_mult") if nivel(p) == "duras" else 1.0)
-            if rng.random() * 100 < pillado:
-                return self.pillado(l, c)
-        mio = self.puntos(l, of, rng)
+        mult = AJ("duras_mult") if nivel(p) == "duras" else 1.0
+        for l, o in mias:                                        # cada candidatura sucia, su tirada; si cae una, caen todas
+            if o.get("juego") != "limpio" and rng.random() * 100 < AJ("soborno_pillado_pct" if o["juego"] == "soborno" else "espiar_pillado_pct") * mult:
+                return self.pillado(mias, c)
+        mio, l, of = max(((self.puntos(l, o, rng), l, o) for l, o in mias), key=lambda x: x[0])
         mejor = max(rivales, key=lambda x: x[0], default=None)
         if mejor is not None and mejor[0] >= mio:
             self.st.perdidas += 1
@@ -212,21 +244,39 @@ class Licitaciones(Subsistema):
         p.decir(texto)
         return texto
 
-    def pillado(self, l, c):
-        """Te pillan jugando sucio: te quedas sin la empresa."""
-        p, j = self.p, self.j
-        multa = int(VH.num(c, "valor") * AJ("multa_pct") / 100.0)
+    def _multar(self, multa):
+        j = self.j
         de_mano = min(j.dinero, multa)
         j.dinero -= de_mano
         j.banco = max(0, j.banco - (multa - de_mano))
-        if l.id in j.propiedades:
-            j.propiedades.remove(l.id)
-        j.empresa.pop(l.id, None)
+
+    def pillado(self, mias, c):
+        """Te pillan jugando sucio: cada candidatura paga su multa, pierdes los negocios que hicieron trampa y el que fue
+        por las buenas queda precintado unos días."""
+        p, j = self.p, self.j
+        multa = int(VH.num(c, "valor") * AJ("multa_pct") / 100.0)
+        sucios = [l for l, o in mias if o.get("juego") != "limpio"]
+        limpios = [l for l, o in mias if o.get("juego") == "limpio"]
+        for l in sucios:
+            self._multar(multa)
+            if l.id in j.propiedades:
+                j.propiedades.remove(l.id)
+            j.empresa.pop(l.id, None)
         self.st.inhabilitado = p.dia + AJ.entero("inhabilitado_dias")
         self.st.contrato = {}
         p.cambiar_ciudadania(-AJ("prestigio_pillado"))
         p.son("multa", cat="interfaz")
-        texto = AJ.frase("frases_pillado", concurso=c.get("nombre", ""), lugar=l.nombre, euros=euros(multa), dias=AJ.entero("inhabilitado_dias"))
+        nombres = [l.nombre for l in sucios]
+        lugar = tr(" y ").join([", ".join(nombres[:-1]), nombres[-1]]) if len(nombres) > 1 else nombres[0]
+        textos = [AJ.frase("frases_pillado", concurso=c.get("nombre", ""), lugar=lugar, euros=euros(multa * len(sucios)), dias=AJ.entero("inhabilitado_dias"))]
+        dias = AJ.entero("precinto_dias")
+        for l in limpios:
+            self._multar(multa)
+            if dias > 0:
+                self.st.precintos = {k: v for k, v in dict(self.st.precintos or {}).items() if int(v) >= p.dia}
+                self.st.precintos[l.id] = p.dia + dias - 1
+                textos.append(AJ.frase("frases_precinto", lugar=l.nombre, dias=dias, dia=p.dia + dias, euros=euros(multa)))
+        texto = " ".join(textos)
         self._apuntar(texto)
         p.decir(texto)
         p.hon_antecedente(3, tr("amañar un concurso público"))
@@ -299,11 +349,13 @@ class Licitaciones(Subsistema):
         p, st = self.p, self.st
         c = self.concurso()
         if c:
-            of = st.abierta.get("oferta") or {}
+            mias = [p.lugares.get(o.get("lid")) for o in self.ofertas()]
             rivales = ", ".join(self._rival(r)["nombre"] for r in st.abierta.get("rivales", []))
             t = tr("A concurso: {c}, para {cl}, por {e}. Se abre el día {d}. Compiten: {r}.").format(
                 c=c.get("nombre", ""), cl=c.get("cliente", ""), e=euros(int(VH.num(c, "valor"))), d=st.abierta.get("cierre"), r=rivales)
-            return t + (" " + tr("Ya has presentado tu oferta.") if of else " " + tr("Aún no has presentado oferta."))
+            if not mias:
+                return t + " " + tr("Aún no has presentado oferta.")
+            return t + " " + tr("Te presentas con: {l}.").format(l=", ".join(l.nombre for l in mias if l is not None))
         if st.contrato:
             ct = st.contrato
             cc = VH.ficha("concursos", ct.get("id")) or {}
@@ -314,40 +366,68 @@ class Licitaciones(Subsistema):
                      "alto": tr("Cuesta más ganar, pero si ganas cobras más.")}
 
     def menu_oferta(self, refrescar):
+        """Con qué negocio (si hay más de uno libre), el precio y cómo juegas. Si ya hay una candidatura por las buenas, la
+        siguiente solo puede ir sobornando."""
         p, app = self.p, self.p.app
-        empresas = self.empresas()
-        if not empresas:
-            return app.decir(self.motivo(), True)
-        l = empresas[0]
+        libres = self.libres()
+        if not libres or not self.puede_otra():
+            return app.decir(self.motivo() or tr("No puedes presentar más candidaturas a este concurso."), True)
+        abiertos = []
 
-        def juego(precio):
+        def cerrar_todo():
+            for m in reversed(abiertos):
+                app.cerrar(m)
+
+        def juego(l, precio):
             def abrir():
                 def hacer(j_):
                     def f():
-                        app.cerrar(m2)
-                        app.cerrar(m1)
+                        cerrar_todo()
                         self.presentar(l, precio, j_)
                         refrescar()
                     return f
-                ops = [Opcion(tr("Jugar limpio"), hacer("limpio"), callado=True, ayuda=tr("Tu oferta y tu nombre, nada más. Sin riesgo.")),
-                       Opcion(tr("Sobornar a quien decide: {e}").format(e=euros(self.coste("soborno"))), hacer("soborno"), callado=True,
-                              ayuda=tr("Muchos puntos más, pero si te pillan te quedas sin la empresa: te precintan el negocio, multa, antecedentes y meses sin concursos.")),
-                       Opcion(tr("Conseguir las ofertas de los rivales: {e}").format(e=euros(self.coste("espiar"))), hacer("espiar"), callado=True,
-                              ayuda=tr("Algunos puntos más y algo menos de riesgo que el soborno, pero si te pillan pasa lo mismo: pierdes la empresa.")),
-                       Opcion(tr("Volver"), lambda: app.cerrar(m2), ayuda=tr("Elegir otro precio."))]
+                ops = []
+                if self.puede_limpia():
+                    ops.append(Opcion(tr("Jugar limpio"), hacer("limpio"), callado=True, ayuda=tr("Tu oferta y tu nombre, nada más. Sin riesgo.")))
+                ops.append(Opcion(tr("Sobornar a quien decide: {e}").format(e=euros(self.coste("soborno"))), hacer("soborno"), callado=True,
+                                  ayuda=tr("Muchos puntos más, pero si te pillan te quedas sin la empresa: te precintan el negocio, multa, antecedentes y meses sin concursos.")))
+                if self.puede_limpia():
+                    ops.append(Opcion(tr("Conseguir las ofertas de los rivales: {e}").format(e=euros(self.coste("espiar"))), hacer("espiar"), callado=True,
+                                      ayuda=tr("Algunos puntos más y algo menos de riesgo que el soborno, pero si te pillan pasa lo mismo: pierdes la empresa.")))
+                ops.append(Opcion(tr("Volver"), lambda: (app.cerrar(m2), abiertos.remove(m2)), ayuda=tr("Elegir otro precio.")))
                 m2 = Menu(app, tr("Cómo juegas"), ops)
+                abiertos.append(m2)
                 app.abrir(m2)
             return abrir
-        ops = [Opcion({"ajustado": tr("Precio ajustado"), "normal": tr("Precio normal"), "alto": tr("Precio alto")}[x], juego(x), ayuda=self._AYUDA_PRECIO[x]) for x in PRECIOS]
-        ops.append(Opcion(tr("Volver"), lambda: app.cerrar(m1), ayuda=tr("Sin presentar nada.")))
-        m1 = Menu(app, tr("Oferta de {l}: el precio").format(l=l.nombre), ops)
-        app.abrir(m1)
+
+        def precio(l):
+            def abrir():
+                ops = [Opcion({"ajustado": tr("Precio ajustado"), "normal": tr("Precio normal"), "alto": tr("Precio alto")}[x], juego(l, x), ayuda=self._AYUDA_PRECIO[x]) for x in PRECIOS]
+                ops.append(Opcion(tr("Volver"), lambda: (app.cerrar(m1), abiertos.remove(m1)), ayuda=tr("Sin presentar nada.")))
+                m1 = Menu(app, tr("Oferta de {l}: el precio").format(l=l.nombre), ops)
+                abiertos.append(m1)
+                app.abrir(m1)
+            return abrir
+        if len(libres) == 1:
+            return precio(libres[0])()
+        ops = [Opcion(tr("{l}: {n}, nombre {r} de 100").format(l=l.nombre, n=p.hon_nivel_txt(int(p.hon_emp(l)["nivel"])), r=int(float(p.hon_emp(l)["rep"]))), precio(l),
+                      ayuda=tr("Cuanto más nivel y mejor nombre tenga el negocio, más puntos tiene su oferta.")) for l in libres]
+        ops.append(Opcion(tr("Volver"), lambda: (app.cerrar(m0), abiertos.remove(m0)), ayuda=tr("Sin presentar nada.")))
+        m0 = Menu(app, tr("Con qué negocio te presentas"), ops)
+        abiertos.append(m0)
+        app.abrir(m0)
 
     def opciones_concurso(self, refrescar, en_lugar=None):
         p, st = self.p, self.st
         out = [Opcion(self.estado_txt, ayuda=tr("Cómo va lo de tu empresa con los concursos."))]
-        if self.concurso() and not st.abierta.get("oferta") and not self.motivo():
-            out.append(Opcion(tr("Presentar la oferta"), lambda: self.menu_oferta(refrescar), ayuda=tr("Eliges el precio y cómo juegas. Presenta tu negocio más asentado.")))
+        if self.puede_otra():
+            n, tope = len(self.ofertas()), max(1, AJ.entero("max_candidaturas"))
+            if not n:
+                out.append(Opcion(tr("Presentar la oferta"), lambda: self.menu_oferta(refrescar),
+                                  ayuda=tr("Eliges con qué negocio te presentas, el precio y cómo juegas.")))
+            else:
+                out.append(Opcion(tr("Presentar otro negocio: candidatura {n} de {t}").format(n=n + 1, t=tope), lambda: self.menu_oferta(refrescar),
+                                  ayuda=tr("Solo una candidatura puede ir por las buenas; las demás, sobornando. Cada soborno puede salir mal, y si pillan uno caen todos: pierdes los que sobornaron y el otro queda precintado unos días.")))
         if self.concurso():
             for pista in p.sis.charla_pasajeros.pistas("licitacion"):
                 out.append(Opcion(tr("Usar lo que oíste: {r}").format(r=pista.get("resumen", "")), (lambda i=pista["id"]: (self.usar_pista(i), refrescar())), callado=True,
@@ -377,6 +457,9 @@ class Licitaciones(Subsistema):
         p, st = self.p, self.st
         if not self.activo() or l.tipo != "negocio" or l.id not in p.j.propiedades:
             return []
+        if self.precintado(l):
+            return [Opcion(tr("Precintado hasta el día {d}: no abre ni da dinero").format(d=self.precintado(l) + 1),
+                           ayuda=tr("Lo precintaron cuando te pillaron amañando un concurso con otro negocio tuyo."))]
         if not (st.contrato.get("lid") == l.id or (self.concurso() and l in self.empresas())):
             return []
         return [Opcion(lambda: tr("Licitaciones: ") + self.estado_txt(), lambda: self.menu(l), ayuda=tr("El concurso abierto, tu oferta y las entregas del contrato que hace este negocio."))]

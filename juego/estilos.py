@@ -932,7 +932,7 @@ class Estilos(Subsistema):
             lic = p.sis.licitaciones
             a = lic.st.abierta
             c = lic.concurso() if a else None
-            if (c and not a.get("oferta") and st.amano.get("c") != c["id"] and not any(x.get("tipo") == "amano" for x in st.pendientes)
+            if (c and not lic.ofertas() and st.amano.get("c") != c["id"] and not any(x.get("tipo") == "amano" for x in st.pendientes)
                     and self.azar.random() * 100 < AJ("amano_pct")):
                 n = int(_num(c.get("valor")) * AJ("amano_precio_pct") / 100.0)
                 st.amano = {"c": c["id"], "puntos": 0}           # ya te lo han ofrecido para este concurso

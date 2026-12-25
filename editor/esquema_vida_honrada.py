@@ -65,11 +65,15 @@ _NUM_LIC = {
     "ganar_rep": (tr("Nombre que gana el negocio al cumplir"), "", 0, 100), "ganar_prestigio": (tr("Prestigio al cumplir"), "", 0, 100),
     "entrega_horas": (tr("Horas de una entrega hecha por ti"), "", 1, 24), "entrega_plantilla_coste": (tr("Lo que cuesta mandar a tu plantilla a una entrega"), tr("En euros."), 0, 100000),
     "aviso_dias": (tr("Días antes del fin del plazo en que se avisa"), "", 0, 30), "historial_max": (tr("Cosas que se recuerdan"), "", 1, 100),
+    "max_candidaturas": (tr("Candidaturas que puedes presentar a un mismo concurso, cada una con un negocio tuyo"),
+                         tr("Solo una va por las buenas; las demás, sobornando. Con 1, un solo negocio por concurso."), 1, 10),
+    "precinto_dias": (tr("Días que precintan el negocio que fue por las buenas si pillan a los otros"), tr("Ese tiempo no da dinero. Con 0, no se precinta."), 0, 3650),
 }
 _FRASES_LIC = {
     "frases_anuncio": (tr("Sale un concurso"), "{concurso}, {cliente}, {euros}, {dia}"), "frases_presentada": (tr("Presentas la oferta"), "{lugar}, {concurso}, {dia}"),
     "frases_ganas": (tr("Ganas"), "{concurso}, {lugar}, {entregas}, {plazo}, {euros}"), "frases_pierdes": (tr("Pierdes"), "{concurso}, {rival}, {motivo}"),
-    "frases_pillado": (tr("Te pillan jugando sucio"), "{concurso}, {lugar}, {euros}, {dias}"), "frases_rival_cae": (tr("Pillan a un rival"), "{rival}, {concurso}"),
+    "frases_pillado": (tr("Te pillan jugando sucio"), "{concurso}, {lugar}, {euros}, {dias}"), "frases_precinto": (tr("Precintan el que fue por las buenas"), "{lugar}, {dias}, {dia}, {euros}"),
+    "frases_rival_cae": (tr("Pillan a un rival"), "{rival}, {concurso}"),
     "frases_denuncias": (tr("Denuncias a un rival"), "{rival}"), "frases_afinas": (tr("Afinas la oferta con un dato"), ""),
     "frases_entrega": (tr("Haces una entrega"), "{n}, {entregas}, {cliente}"), "frases_entrega_ya": (tr("Si hoy ya hiciste una"), ""),
     "frases_completado": (tr("Cumples el contrato"), "{cliente}, {lugar}, {euros}"), "frases_plazo_aviso": (tr("Aviso del plazo"), "{cliente}, {faltan}"),

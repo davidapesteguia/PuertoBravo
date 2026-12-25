@@ -20,9 +20,10 @@ class EstadoPlantillaOficina(Estado):
 
 class EstadoLicitaciones(Estado):
     """j.licitaciones (licitaciones.py): el concurso abierto, tu oferta, el contrato en marcha y cómo te ha ido."""
-    CAMPOS = (("abierta", "lic_abierta", {}),             # {"id", "cierre", "rivales": [{"id", "trampa"}], "oferta": {...}}
+    CAMPOS = (("abierta", "lic_abierta", {}),             # {"id", "cierre", "rivales": [{"id", "trampa"}], "ofertas": [{"lid", "precio", "juego"}]}
               ("contrato", "lic_contrato", {}),           # {"id", "lid", "hechas", "entregas", "fin", "valor", "ultima"}
               ("inhabilitado", "lic_inhabilitado", -1),   # el día hasta el que no puedes presentarte
+              ("precintos", "lic_precintos", {}),         # {negocio: el día hasta el que está precintado}
               ("ganadas", "lic_ganadas", 0),
               ("perdidas", "lic_perdidas", 0),
               ("historial", "lic_historial", []))

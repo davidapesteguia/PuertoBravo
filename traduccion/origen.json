@@ -24168,6 +24168,9 @@
 "Candidatura: {n}": [
 "juego/menus_alcaldia_red.py"
 ],
+"Candidaturas que puedes presentar a un mismo concurso, cada una con un negocio tuyo": [
+"editor/esquema_vida_honrada.py"
+],
 "Canela": [
 "juego/deportes.py",
 "juego/ganaderia.py",
@@ -34047,6 +34050,9 @@
 "Con qué le echas una mano": [
 "editor/esquema_relaciones.py"
 ],
+"Con qué negocio te presentas": [
+"juego/licitaciones.py"
+],
 "Con qué negocios encaja": [
 "editor/esquema_evolucion.py"
 ],
@@ -39449,6 +39455,9 @@
 ],
 "Cuanto más lo niegas, más se habla de ello.": [
 "data/datos/crimen_memoria.json"
+],
+"Cuanto más nivel y mejor nombre tenga el negocio, más puntos tiene su oferta.": [
+"juego/licitaciones.py"
 ],
 "Cuanto más pagas a los agentes de la pista, menos riesgo. El avión sale en cuanto elijas": [
 "juego/menus_contrabando.py"
@@ -53034,6 +53043,9 @@
 "Días que pesa perder una revisión": [
 "editor/esquema_vida_civica.py"
 ],
+"Días que precintan el negocio que fue por las buenas si pillan a los otros": [
+"editor/esquema_vida_honrada.py"
+],
 "Días que protege el tratamiento": [
 "editor/esquema_silvicultura.py"
 ],
@@ -65143,6 +65155,9 @@
 "Eliges con quién: quien te espera ya está, y a los demás les puedes llamar ahora. Luego la noche se vive por partes, con su sonido, hasta los fuegos. Una vez por noche.": [
 "juego/nochevieja.py"
 ],
+"Eliges con qué negocio te presentas, el precio y cómo juegas.": [
+"juego/licitaciones.py"
+],
 "Eliges con qué personaje juegas y empiezas la historia desde el principio. Tus partidas guardadas no se tocan.": [
 "juego/menus_juego.py"
 ],
@@ -75272,6 +75287,9 @@
 ],
 "Ese taxi ya no existe: la fianza se pierde.": [
 "juego/taxi_alquilado.py"
+],
+"Ese tiempo no da dinero. Con 0, no se precinta.": [
+"editor/esquema_vida_honrada.py"
 ],
 "Ese turno ya ha empezado hace rato y el siguiente es muy tarde. Elige otro.": [
 "juego/trabajos_mundo.py"
@@ -114994,6 +115012,9 @@
 "Lo precintan una temporada. Sube tu prestigio y te dan una recompensa pequeña, pero los del ring pueden enterarse.": [
 "juego/ring_calle.py"
 ],
+"Lo precintaron cuando te pillaron amañando un concurso con otro negocio tuyo.": [
+"juego/licitaciones.py"
+],
 "Lo primero que haré será ir a escucharles": [
 "data/datos/alcaldia.json"
 ],
@@ -137690,6 +137711,9 @@
 "juego/conduccion.py",
 "juego/vuelo.py"
 ],
+"No puedes presentar más candidaturas a este concurso.": [
+"juego/licitaciones.py"
+],
 "No puedes presentarte a ningún concurso hasta el día {dia}.": [
 "juego/licitaciones.py",
 "data/datos/vida_honrada.json"
@@ -153567,8 +153591,14 @@
 "Precintada: legalízala o unta al inspector en la oficina de urbanismo": [
 "juego/menus_constructor.py"
 ],
+"Precintado hasta el día {d}: no abre ni da dinero": [
+"juego/licitaciones.py"
+],
 "Precintan el contenedor con {n} coches y lo cargan en el barco de medianoche.": [
 "data/datos/vida.json"
+],
+"Precintan el que fue por las buenas": [
+"editor/esquema_vida_honrada.py"
 ],
 "Precio": [
 "editor/esquema.py",
@@ -154861,6 +154891,9 @@
 ],
 "Presentar lo que ganabas antes de la boda": [
 "juego/menus_contrato.py"
+],
+"Presentar otro negocio: candidatura {n} de {t}": [
+"juego/licitaciones.py"
 ],
 "Presentarle a tu gente de la calle": [
 "data/datos/familia_vida.json",
@@ -180092,6 +180125,12 @@
 "Solo un puente o un túnel.": [
 "editor/esquema_carretera.py"
 ],
+"Solo una candidatura puede ir por las buenas; las demás, sobornando. Cada soborno puede salir mal, y si pillan uno caen todos: pierdes los que sobornaron y el otro queda precintado unos días.": [
+"juego/licitaciones.py"
+],
+"Solo una va por las buenas; las demás, sobornando. Con 1, un solo negocio por concurso.": [
+"editor/esquema_vida_honrada.py"
+],
 "Solo una vez por partida": [
 "editor/esquema_evolucion.py",
 "editor/esquema_reglas.py"
@@ -187964,6 +188003,9 @@
 ],
 "Te presentas a {nombre}. {desc}": [
 "juego/menus_adultos.py"
+],
+"Te presentas con: {l}.": [
+"juego/licitaciones.py"
 ],
 "Te presentas en el juzgado con la historia aprendida. El dinero ya está en tu cuenta.": [
 "juego/bajos_fondos.py"
@@ -250087,6 +250129,10 @@
 "juego/negocios_vida.py",
 "data/datos/evolucion.json"
 ],
+"{lugar} se presentó por las buenas, pero va en el mismo saco: lo precintan {dias} días, sin abrir ni dar dinero hasta el día {dia}, y te multan con {euros}.": [
+"juego/licitaciones.py",
+"data/datos/vida_honrada.json"
+],
 "{lugar} sigue con {tuya}, la música que elegiste; esta semana se lleva {musica}. Tu música no cambia: solo te pierdes el público extra de la moda.": [
 "juego/imperio.py",
 "data/datos/vida.json"
@@ -250146,6 +250192,9 @@
 ],
 "{l}: {n} para {q}": [
 "juego/mesa_reglas.py"
+],
+"{l}: {n}, nombre {r} de 100": [
+"juego/licitaciones.py"
 ],
 "{l}: {s}": [
 "juego/plantilla_oficina.py"

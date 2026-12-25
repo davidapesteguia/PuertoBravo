@@ -959,7 +959,7 @@ class Honrado:
 
     def ingreso_negocio(self, l, detalle=False):
         """Lo que da un negocio tuyo al día: la base de los datos por sus mejoras, su gente, su nombre y tus decisiones."""
-        base = int(l.get("ingresos", 0))
+        base = 0 if self.sis.licitaciones.precintado(l) else int(l.get("ingresos", 0))     # precintado tras un concurso amañado (licitaciones.py)
         if self.en_servidor or l.id not in self.j.empresa:
             return (base, 0) if detalle else base
         e = self.hon_emp(l)

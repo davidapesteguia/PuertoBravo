@@ -268,7 +268,7 @@ def test_ganar_limpio_y_cumplir_las_entregas_a_tiempo(robot, datos_de_serie):
     c = p.sis.licitaciones.concurso()
     assert "Sale a concurso" in robot.dicho()
     _ofertar(robot, p)
-    assert p.j.licitaciones.abierta["oferta"]["juego"] == "limpio" and "sobre queda sellado" in robot.dicho()
+    assert [o["juego"] for o in p.j.licitaciones.abierta["ofertas"]] == ["limpio"] and "sobre queda sellado" in robot.dicho()
     al_juego(robot)
     while p.j.licitaciones.abierta:
         _medianoche(p)
@@ -329,6 +329,89 @@ def test_si_se_pasa_el_plazo_rompen_el_contrato(robot, datos_de_serie):
         _medianoche(p)
     assert p.dia > ct["fin"] and p.j.licitaciones.perdidas == 1 and p.hon_emp(l)["rep"] < rep
     assert "Rompen el contrato" in _todo(robot)
+
+
+OTRO = "bar_puerto"
+
+
+def _textos(robot):
+    return [str(o.texto() if callable(o.texto) else o.texto) for o in _cima(robot).opciones]
+
+
+def _dos_empresas(robot, p):
+    l = _empresa(robot, p)
+    otro = p.lug(OTRO)
+    p.j.propiedades.append(otro.id)
+    e = p.hon_emp(otro)
+    e["nivel"], e["rep"] = 2, 70.0
+    return l, otro
+
+
+def test_con_dos_negocios_eliges_cual_se_presenta_y_el_segundo_solo_sobornando(robot, datos_de_serie):
+    p = _p(robot, dinero=50000)
+    l, otro = _dos_empresas(robot, p)
+    menus_movil.movil(p)
+    elegir(robot, "Vida honrada")
+    elegir(robot, "Licitaciones: A concurso")
+    elegir(robot, "Presentar la oferta")
+    assert _cima(robot).titulo.startswith("Con qué negocio")
+    elegir(robot, otro.nombre)                                    # no el más asentado: el que eliges tú
+    elegir(robot, "Precio normal")
+    elegir(robot, "Jugar limpio")
+    assert [o["lid"] for o in p.j.licitaciones.abierta["ofertas"]] == [otro.id]
+    elegir(robot, "Presentar otro negocio: candidatura 2 de 3")   # queda uno: ni se pregunta cuál
+    elegir(robot, "Precio normal")
+    ops = _textos(robot)
+    assert not any(t.startswith(("Jugar limpio", "Conseguir las ofertas")) for t in ops) and any(t.startswith("Sobornar") for t in ops)
+    elegir(robot, "Sobornar a quien decide")
+    assert [(o["lid"], o["juego"]) for o in p.j.licitaciones.abierta["ofertas"]] == [(otro.id, "limpio"), (l.id, "soborno")]
+    assert "Presentar otro negocio" not in " ".join(_textos(robot))       # no te quedan negocios asentados
+
+
+def test_si_pillan_un_soborno_caen_todas_las_candidaturas(robot, datos_de_serie):
+    p = _p(robot, dinero=50000)
+    l, otro = _dos_empresas(robot, p)
+    LI.AJ.n["soborno_pillado_pct"] = 100
+    lic = p.sis.licitaciones
+    lic.presentar(otro, "normal", "limpio")
+    lic.presentar(l, "normal", "soborno")
+    assert lic.presentar(l, "normal", "soborno") is None                  # cada negocio, una vez
+    dinero = p.j.dinero + p.j.banco
+    multa = int(VH.num(lic.concurso(), "valor") * LI.AJ("multa_pct") / 100.0)
+    lic.resolver(random.Random(1))
+    assert l.id not in p.j.propiedades and otro.id in p.j.propiedades     # el sobornado se pierde; el limpio, no
+    assert p.j.dinero + p.j.banco == dinero - 2 * multa                   # una multa por candidatura
+    assert lic.precintado(otro) and p.ingreso_negocio(otro) == 0 and otro not in lic.empresas()
+    assert "va en el mismo saco" in _todo(robot)
+    _entrar(robot, p, OTRO)
+    assert any(t.startswith("Precintado hasta el día") for t in _textos(robot))
+    al_juego(robot)
+    for _ in range(LI.AJ.entero("precinto_dias")):
+        _medianoche(p)
+    assert not lic.precintado(otro) and p.ingreso_negocio(otro) > 0
+
+
+def test_el_tope_de_candidaturas_sale_de_los_datos(robot, datos_de_serie):
+    p = _p(robot, dinero=50000)
+    l, otro = _dos_empresas(robot, p)
+    LI.AJ.n["max_candidaturas"] = 1
+    lic = p.sis.licitaciones
+    lic.presentar(l, "normal", "soborno")
+    assert not lic.puede_otra() and lic.presentar(otro, "normal", "soborno") is None
+    assert len(lic.ofertas()) == 1
+
+
+def test_una_partida_de_antes_con_una_sola_oferta_se_sigue_resolviendo(robot, datos_de_serie):
+    p = _p(robot)
+    l = _empresa(robot, p)
+    a = p.j.licitaciones.abierta
+    a.pop("ofertas")
+    a["oferta"] = {"lid": l.id, "precio": "normal", "juego": "limpio"}
+    assert [o["lid"] for o in p.sis.licitaciones.ofertas()] == [l.id] and not p.sis.licitaciones.puede_otra()
+    al_juego(robot)
+    while p.j.licitaciones.abierta:
+        _medianoche(p)
+    assert p.j.licitaciones.contrato["lid"] == l.id
 
 
 # ====================================================================== lo que se oye trabajando
