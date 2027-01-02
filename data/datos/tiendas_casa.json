@@ -362,6 +362,87 @@
       ]
     }
   ],
+  "establo_obra": [
+    {
+      "id": "general",
+      "manos_precio": 1600,
+      "manos_jornadas": 4,
+      "manos_horas": 4,
+      "sencillo_precio": 2800,
+      "sencillo_dias": 3,
+      "bueno_precio": 3800,
+      "bueno_dias": 4,
+      "mejor_precio": 5500,
+      "mejor_dias": 5,
+      "sencillo_descuido": 100,
+      "bueno_descuido": 75,
+      "mejor_descuido": 50,
+      "dejar_pct": 40,
+      "bebedero_precio": 150,
+      "bebedero_mejora": 3,
+      "ordenadora_precio": 600,
+      "ordenadora_horas": 0.1,
+      "ordenadora_leche": 1,
+      "ventanas_precio": 200,
+      "ventanas_descuido": 5,
+      "pasto_precio": 180,
+      "pasto_bocas": 1,
+      "casas_sin_sitio": [
+        "atico"
+      ],
+      "sonidos_manos": [
+        "ladrillo_paleta"
+      ],
+      "sonidos_cuadrilla": [
+        "lugar_obra"
+      ],
+      "sonidos_acabado": [
+        "martillo"
+      ],
+      "sonidos_bebedero": [
+        "agua_limpia"
+      ],
+      "sonidos_ordenadora": [
+        "ordenar_vaca"
+      ],
+      "sonidos_ventanas": [
+        "martillo"
+      ],
+      "sonidos_pasto": [
+        "paso_hierba0"
+      ],
+      "frases_manos": [
+        "Descargan detrás de tu casa los ladrillos, los sacos de cemento y las tejas. Te esperan unas jornadas de trabajo: {n}."
+      ],
+      "frases_cuadrilla": [
+        "La cuadrilla marca el suelo detrás de la casa y empieza con los cimientos. Días de obra: {n}."
+      ],
+      "frases_jornada": [
+        "Mezclas cemento y subes una hilada de ladrillos tras otra. Jornadas que quedan: {n}."
+      ],
+      "frases_acabado": [
+        "Colocas la última teja y das un paso atrás. El establo está en pie. Ya puedes traer animales."
+      ],
+      "frases_cuadrilla_acaba": [
+        "La cuadrilla ha terminado el establo de {casa}. Ya puedes traer animales."
+      ],
+      "frases_dejar": [
+        "Dejas la obra y devuelves el material que queda. Te dan {euros}."
+      ],
+      "frases_bebedero": [
+        "Pones un bebedero que se llena solo. Las vacas beben agua limpia siempre que quieren."
+      ],
+      "frases_ordenadora": [
+        "Instalas la ordeñadora, con su motor y sus tubos. Ordeñar es ahora cosa de minutos."
+      ],
+      "frases_ventanas": [
+        "Abres ventanas en las paredes y entra aire fresco. Se respira mucho mejor."
+      ],
+      "frases_pasto": [
+        "Siembras hierba junto al establo. Cada día da de comer a los animales."
+      ]
+    }
+  ],
   "establo_casa": [
     {
       "id": "general",

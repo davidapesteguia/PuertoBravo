@@ -1538,6 +1538,16 @@
    "prueba": "pruebas/test_establo_casa.py"
   },
   {
+   "id": "establo_obra",
+   "nombre": "El establo en casas de ciudad",
+   "modulo": "establo_obra",
+   "motivo": "la obra lleva jornadas y días, y en un servidor el reloj es de todos. Se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.12",
+   "entrada": "En el menú de una casa tuya de ciudad, con la opción Establo en casas de ciudad",
+   "prueba": "pruebas/test_establo_obra.py"
+  },
+  {
    "id": "casa_limpia",
    "nombre": "Limpiar la casa",
    "modulo": "casa_limpia",

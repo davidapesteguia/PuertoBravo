@@ -785,6 +785,7 @@ POR_DEFECTO = {
     "patio_cria": "normal",        # que haya pollitos en el patio: no | facil | normal (patio_casa.py)
     "patio_gallo": "normal",       # el canto de tu gallo: no | sin_quejas | normal (patio_casa.py)
     "establo_casa": "normal",      # el establo de tus casas con terreno: no | facil | normal (establo_casa.py)
+    "establo_ciudad": "normal",    # el establo en casas de ciudad y las mejoras: no | facil | normal (establo_obra.py)
     "limpieza_convive": "normal",  # que limpien también quienes viven contigo: no | normal | mucho (casa_limpia.py)
     "persecucion_agua": "normal",  # que la policía te siga si te tiras al agua: no | suave | normal (huida_agua.py)
     "asaltos_locales": "normales", # los asaltos a casas y comercios: nunca | pocos | normales | muchos (asaltos.py)
@@ -1100,6 +1101,7 @@ OPCIONES = {
     "patio_cria": ["no", "facil", "normal"],
     "patio_gallo": ["no", "sin_quejas", "normal"],
     "establo_casa": ["no", "facil", "normal"],
+    "establo_ciudad": ["no", "facil", "normal"],
     "limpieza_convive": ["no", "normal", "mucho"],
     "locales_bandas": ["como_ahora", "plazo", "no"],
     "recuperar_locales": ["normal", "facil", "dificil", "no"],

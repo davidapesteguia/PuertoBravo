@@ -234,7 +234,7 @@ class Deportes(Subsistema):
         suyos = self.caballos()
         if len(suyos) >= p.sis.establo_casa.max_caballos():
             return tr("Ya tienes a {n}.").format(n=tr(" y a ").join(c["n"] for c in suyos)) + (
-                " " + tr("Para tener otro hace falta un establo en una casa tuya con terreno.") if len(suyos) == 1 and p.sis.establo_casa.activa() else "")
+                " " + tr("Para tener otro hace falta un establo en una casa tuya.") if len(suyos) == 1 and p.sis.establo_casa.activa() else "")
         if int(st.equitacion) < 3:
             return tr("Antes de tener un caballo, unas clases: llevas {n} de 3.").format(n=st.equitacion)
         if not p.pagar(AJ.entero("caballo_precio")):

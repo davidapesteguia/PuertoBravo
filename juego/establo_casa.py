@@ -2,7 +2,7 @@
 
 Solo en casas con terreno: las que dicen los datos («casas_terreno»), las de un barrio o un lugar de naturaleza, las que
 llevan «terreno_animales» y las que has construido en suelo de campo. Si la casa construida ya tiene cuadra en su plano, se
-aprovecha y cuesta menos. El ganado en grande está en la granja (ganaderia.py).
+aprovecha y cuesta menos. En una casa de ciudad se levanta con una obra (establo_obra.py), que lleva también las mejoras. El ganado en grande está en la granja (ganaderia.py).
 
 - Las vacas comen de la paja, igual que los caballos, y cada día dan leche. Al ordeñarlas, va a la nevera de la casa. Con
   hambre o sin ordeñar dan menos, y al cuidarlas se recuperan. No se mueren.
@@ -163,15 +163,19 @@ class EstabloCasa(Subsistema):
             return self._error(tr("La nevera de esta casa está llena. Haz sitio antes de ordeñar."))
         p._meter(p.despensa(l), p._lote_de(prod, n))
         e["leche"] = max(0.0, float(e["leche"]) - n)
-        p.pasar_horas(AJ("ordenar_horas"))
+        p.pasar_horas(p.sis.establo_obra.horas_ordenar(l, AJ("ordenar_horas")))
         self._decir(AJ.frase("frases_ordenar", n=n) + (" " + AJ.frase("frases_queda_leche", n=hay - n) if hay > n else ""), AJ.sonido("sonidos_ordenar"))
 
     # ------------------------------------------------------------------ la comida
     def bocas(self, l):
         return self.vacas(l) + len(self.caballos_en(l))
 
+    def bocas_de_pagar(self, l):
+        """Las que comen de la paja: las del pasto, si lo hay, no la gastan."""
+        return max(0, self.bocas(l) - self.p.sis.establo_obra.bocas_del_pasto(l))
+
     def dias_de_comida(self, l):
-        return int(self.establo(l).get("comida", 0) or 0) // max(1, self.bocas(l))
+        return int(self.establo(l).get("comida", 0) or 0) // max(1, self.bocas_de_pagar(l))
 
     def echar_comida(self, l):
         if self.p.pagar(AJ.entero("saco_precio")):
@@ -226,14 +230,14 @@ class EstabloCasa(Subsistema):
         if not abierto:
             return
         vacas, bocas = self.vacas(l), self.bocas(l)
-        comen = bocas if facil else min(bocas, int(e.get("comida", 0) or 0))
-        if not facil:
-            e["comida"] = int(e.get("comida", 0) or 0) - comen
+        obra, paja = p.sis.establo_obra, 0 if facil else min(self.bocas_de_pagar(l), int(e.get("comida", 0) or 0))
+        comen = bocas if facil else bocas - self.bocas_de_pagar(l) + paja
+        e["comida"] = int(e.get("comida", 0) or 0) - paja
         tope = vacas * AJ("leche_max")
         bien = comen >= vacas and float(e.get("leche", 0) or 0) < max(tope, 0.1)      # comidas y ordeñadas
-        cuidado = float(e.get("cuidado", 100) or 0) + (AJ("mejora") if bien or facil else -AJ("descuido"))
+        cuidado = float(e.get("cuidado", 100) or 0) + (AJ("mejora") + obra.mejora_de_mas(l) if bien or facil else -obra.descuido(l, AJ("descuido")))
         e["cuidado"] = max(0.0, min(100.0, cuidado))
-        nueva = min(vacas, comen) * AJ("leche_dia") * e["cuidado"] / 100.0
+        nueva = min(vacas, comen) * (AJ("leche_dia") + obra.leche_de_mas(l)) * e["cuidado"] / 100.0
         e["leche"] = round(max(float(e.get("leche", 0) or 0), min(tope, float(e.get("leche", 0) or 0) + nueva)), 2)
         if comen < bocas and not e.get("sin_comida_dicho"):
             e["sin_comida_dicho"] = True
@@ -264,6 +268,9 @@ class EstabloCasa(Subsistema):
         if self.establo(l) is not None:
             return [Opcion(lambda: tr("El establo: vacas, {v}; caballos, {c}").format(v=self.vacas(l), c=len(self.caballos_en(l))), lambda: self.menu(l),
                            ayuda=tr("Ordeñar las vacas, dar de comer, cepillar y montar a tus caballos, traer más animales o desmontarlo."))]
+        ciudad = self.p.sis.establo_obra.opciones_casa(l)
+        if ciudad:
+            return ciudad
         if not self.con_terreno(l):
             return [Opcion(tr("Construir un establo: esta casa no tiene terreno"), lambda: self._error(tr("Aquí no hay sitio para vacas ni caballos. Hace falta una casa de campo o con terreno.")),
                            callado=True, ayuda=tr("El establo necesita una casa con terreno, como la Granja Los Olivos de Villaseca, la Cabaña del bosque de Fuentefría, "
@@ -299,9 +306,10 @@ class EstabloCasa(Subsistema):
                     lista.append(Opcion(tr("Cómo tener otro caballo"), lambda: app.decir(
                         tr("Los caballos se compran en el hipódromo, con tres clases de equitación dadas. Luego te lo traes desde aquí."), True), callado=True,
                         ayuda=tr("Con un establo puedes tener hasta {n} caballos.").format(n=self.max_caballos())))
-            if self.bocas(l) and self.modo() != "facil":
+            if self.bocas_de_pagar(l) and self.modo() != "facil":
                 lista.append(Opcion(tr("Echar comida: {e}. Les queda para {d} días").format(e=euros(AJ.entero("saco_precio")), d=self.dias_de_comida(l)), hacer(lambda: self.echar_comida(l)), callado=True,
                                     ayuda=tr("Paja y pienso, para las vacas y los caballos. Sin comida, las vacas dan menos leche y los caballos pierden forma, pero no se mueren.")))
+            lista += self.p.sis.establo_obra.op_mejoras(l)
             lista.append(Opcion(tr("Desmontar el establo: te dan {e}").format(e=euros(self.valor(l))),
                                 lambda: self._confirmar(tr("¿Desmontas el establo? Las vacas se venden, y los caballos vuelven al hipódromo"), tr("Sí, desmontarlo"), fuera),
                                 ayuda=tr("Recuperas una parte de lo que costó y lo que valen las vacas. Antes te pide que lo confirmes.")))

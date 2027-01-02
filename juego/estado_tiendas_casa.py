@@ -33,4 +33,8 @@ class EstadoVentaPatio(Estado):
 
 
 class EstadoEstabloCasa(Estado):
-    CAMPOS = (("casas", "establos_casas", {}),)   # {id de la casa: {"vacas", "leche", "comida", "cuidado", "costo"}}; los caballos, en j.deportes
+    CAMPOS = (
+        ("casas", "establos_casas", {}),          # {id de la casa: {"vacas", "leche", "comida", "cuidado", "costo"}}; los caballos, en j.deportes.
+                                                  # Desde la 1.8.12, también "calidad" y "mejoras", que pueden faltar (establo_obra.py)
+        ("obras", "establos_obras", {}),          # {id de la casa: {"como", "costo", "quedan", "ultimo"}}
+    )

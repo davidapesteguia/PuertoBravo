@@ -61,7 +61,7 @@ def test_se_construye_y_la_leche_va_a_la_nevera(robot, genero):
 
 
 def test_sin_terreno_no_se_puede_y_se_dice(robot):
-    p, casa, es = _casa(robot)
+    p, casa, es = _casa(robot, establo_ciudad="no")
     casa.d.pop("terreno_animales")
     assert not es.con_terreno(casa)
     menus_juego.lugar(p, casa)

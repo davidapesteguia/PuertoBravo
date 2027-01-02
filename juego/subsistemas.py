@@ -54,7 +54,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "asientos",      # en qué asiento subes al vehículo de otro jugador
            "encargos_red",      # los encargos con depósito entre jugadores de un servidor
            "huida_agua", "asaltos", "aviso_112", "mascaras", "cara_tapada", "calabozo", "turno_comisaria", "captura",      # huir a nado, los asaltos a casas y comercios, taparse la cara y que te secuestre una banda
-           "cesta_ropa", "casa_limpia", "patio_casa", "venta_patio", "establo_casa", "puerta_sucio", "ventanilla_comida",      # la cesta de la ropa, limpiar la casa, su patio, ir con mala pinta y la comida desde el coche
+           "cesta_ropa", "casa_limpia", "patio_casa", "venta_patio", "establo_casa", "establo_obra", "puerta_sucio", "ventanilla_comida",      # la cesta de la ropa, limpiar la casa, su patio, ir con mala pinta y la comida desde el coche
            "fin_cita", "vida_en_casa", "prision_fuera",      # cómo acaba una cita, la vida en casa con los hijos y lo tuyo mientras estás en la cárcel
            "ninera_fija", "nietos", "abuelos_cuidan", "herencia_eleccion",      # quien cuida de tus hijos, tus nietos y con qué te quedas al heredar
            "armas_en_casa", "pareja_dia",      # entrar armado en casa; lo que has vivido hoy con tu pareja, sus mensajes y vuestras charlas

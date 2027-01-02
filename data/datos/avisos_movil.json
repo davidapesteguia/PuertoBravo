@@ -65,7 +65,8 @@
         "casa_limpia",
         "patio_casa",
         "venta_patio",
-        "establo_casa"
+        "establo_casa",
+        "establo_obra"
       ],
       "funciones": []
     },

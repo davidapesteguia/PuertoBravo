@@ -1,8 +1,8 @@
 """Esquema del editor para las tiendas y la casa (tiendas_casa.json): la cesta de las tiendas de ropa (cesta_ropa.py), el
-calzado que se gasta (ropa_usada.py), cocinar por pasos (cocina_pasos.py), limpiar la casa (casa_limpia.py), su patio (patio_casa.py), vender lo que da (venta_patio.py), su establo (establo_casa.py), los sitios que
+calzado que se gasta (ropa_usada.py), cocinar por pasos (cocina_pasos.py), limpiar la casa (casa_limpia.py), su patio (patio_casa.py), vender lo que da (venta_patio.py), su establo (establo_casa.py y establo_obra.py), los sitios que
 no te dejan entrar con mala pinta (puerta_sucio.py) y la comida por la ventanilla del coche (ventanilla_comida.py)."""
 from juego.i18n import tr
-from juego import casa_limpia, cesta_ropa, cocina_pasos, establo_casa, patio_casa, puerta_sucio, ropa_usada, venta_patio, ventanilla_comida
+from juego import casa_limpia, cesta_ropa, cocina_pasos, establo_casa, establo_obra, patio_casa, puerta_sucio, ropa_usada, venta_patio, ventanilla_comida
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -107,6 +107,30 @@ _NUM = {
         "animo_flores": (tr("Ánimo de más con flores"), "", 0, 100),
         "desmontar_pct": (tr("Lo que te dan al desmontarlo, por ciento de lo que costó"), _PCT, 0, 100),
     },
+    "establo_obra": {
+        "manos_precio": (tr("Los materiales, si lo haces tú"), tr("En euros."), 0, 1000000),
+        "manos_jornadas": (tr("Jornadas que lleva hacerlo tú"), tr("Una al día."), 1, 100),
+        "manos_horas": (tr("Horas de cada jornada"), "", 0, 24),
+        "sencillo_precio": (tr("Cuadrilla, establo sencillo: lo que cobra"), tr("En euros."), 0, 1000000),
+        "sencillo_dias": (tr("Cuadrilla, establo sencillo: días de obra"), "", 1, 365),
+        "sencillo_descuido": (tr("Establo sencillo: lo que se resienten las vacas un mal día"), tr("Por ciento de lo normal."), 0, 100),
+        "bueno_precio": (tr("Cuadrilla, establo bueno: lo que cobra"), tr("En euros."), 0, 1000000),
+        "bueno_dias": (tr("Cuadrilla, establo bueno: días de obra"), "", 1, 365),
+        "bueno_descuido": (tr("Establo bueno: lo que se resienten las vacas un mal día"), tr("Por ciento de lo normal."), 0, 100),
+        "mejor_precio": (tr("Cuadrilla, establo el mejor: lo que cobra"), tr("En euros."), 0, 1000000),
+        "mejor_dias": (tr("Cuadrilla, establo el mejor: días de obra"), "", 1, 365),
+        "mejor_descuido": (tr("Establo el mejor: lo que se resienten las vacas un mal día"), tr("Por ciento de lo normal."), 0, 100),
+        "dejar_pct": (tr("Lo que te dan al dejar la obra, por ciento de lo pagado"), _PCT, 0, 100),
+        "bebedero_precio": (tr("Poner el bebedero"), tr("En euros."), 0, 1000000),
+        "bebedero_mejora": (tr("Cuidado de más que ganan las vacas un día bueno, con bebedero"), _PCT, 0, 100),
+        "ordenadora_precio": (tr("Poner la ordeñadora"), tr("En euros."), 0, 1000000),
+        "ordenadora_horas": (tr("Horas que lleva ordeñar con ordeñadora"), "", 0, 24),
+        "ordenadora_leche": (tr("Litros de más por vaca al día, con ordeñadora"), "", 0, 100),
+        "ventanas_precio": (tr("Abrir las ventanas"), tr("En euros."), 0, 1000000),
+        "ventanas_descuido": (tr("Cuidado que dejan de perder las vacas un mal día, con ventanas"), _PCT, 0, 100),
+        "pasto_precio": (tr("Sembrar el pasto"), tr("En euros."), 0, 1000000),
+        "pasto_bocas": (tr("Animales que comen del pasto cada día"), "", 0, 20),
+    },
     "establo_casa": {
         "precio": (tr("Construir el establo"), tr("En euros."), 0, 1000000),
         "precio_cuadra": (tr("Arreglar la cuadra de una casa que ya la tiene"), tr("En euros."), 0, 1000000),
@@ -207,6 +231,18 @@ _FRASES = {
         "frases_descanso_flores": (tr("Al sentarte entre las flores"), ""),
         "frases_desmontar": (tr("Al desmontar el patio"), "{euros}"),
     },
+    "establo_obra": {
+        "frases_manos": (tr("Al empezar la obra con tus manos"), "{n}"),
+        "frases_cuadrilla": (tr("Al encargarla a una cuadrilla"), "{n}"),
+        "frases_jornada": (tr("Al trabajar una jornada"), "{n}"),
+        "frases_acabado": (tr("Al acabar tú el establo"), ""),
+        "frases_cuadrilla_acaba": (tr("Aviso: la cuadrilla ha terminado"), "{casa}"),
+        "frases_dejar": (tr("Al dejar la obra"), "{euros}"),
+        "frases_bebedero": (tr("Al poner el bebedero"), ""),
+        "frases_ordenadora": (tr("Al poner la ordeñadora"), ""),
+        "frases_ventanas": (tr("Al abrir las ventanas"), ""),
+        "frases_pasto": (tr("Al sembrar el pasto"), ""),
+    },
     "establo_casa": {
         "frases_construir": (tr("Al construir el establo"), ""),
         "frases_cuadra": (tr("Al arreglar la cuadra"), ""),
@@ -256,6 +292,14 @@ _LISTAS = {
     "sonidos_cepillar": (tr("Cómo suena cepillar a un caballo"), "refs", "", "sonido"),
     "sonidos_paja": (tr("Cómo suena echar paja"), "refs", "", "sonido"),
     "sonidos_montar": (tr("Cómo suena salir a montar"), "refs", "", "sonido"),
+    "casas_sin_sitio": (tr("Casas de ciudad donde no cabe un establo"), "textos", tr("Uno por línea, con su identificador. Escribe ninguno si no hay."), None),
+    "sonidos_manos": (tr("Cómo suena trabajar en la obra"), "refs", "", "sonido"),
+    "sonidos_cuadrilla": (tr("Cómo suena la cuadrilla al empezar"), "refs", "", "sonido"),
+    "sonidos_acabado": (tr("Cómo suena acabar la obra o dejarla"), "refs", "", "sonido"),
+    "sonidos_bebedero": (tr("Cómo suena poner el bebedero"), "refs", "", "sonido"),
+    "sonidos_ordenadora": (tr("Cómo suena poner la ordeñadora"), "refs", "", "sonido"),
+    "sonidos_ventanas": (tr("Cómo suena abrir las ventanas"), "refs", "", "sonido"),
+    "sonidos_pasto": (tr("Cómo suena sembrar el pasto"), "refs", "", "sonido"),
     "sonidos_sal": (tr("Cómo suena echar sal"), "refs", "", "sonido"),
     "sonidos_punto": (tr("Cómo suena cuando está en su punto"), "refs", "", "sonido"),
     "sonidos_abrir": (tr("Cómo suena abrirse la ventanilla"), "refs", "", "sonido"),
@@ -303,6 +347,7 @@ _MODULOS = (("cesta_ropa", cesta_ropa.AJ, tr("La cesta de las tiendas de ropa: f
             ("patio_casa", patio_casa.AJ, tr("El patio de tus casas: números y frases")),
             ("venta_patio", venta_patio.AJ, tr("Vender lo que da tu casa: números, sitios y frases")),
             ("establo_casa", establo_casa.AJ, tr("El establo de tus casas: números y frases")),
+            ("establo_obra", establo_obra.AJ, tr("El establo en casas de ciudad y las mejoras: números y frases")),
             ("puerta_sucio", puerta_sucio.AJ, tr("Los sitios que no te dejan entrar con mala pinta")),
             ("ventanilla_comida", ventanilla_comida.AJ, tr("La comida desde el coche: números y frases")))
 
