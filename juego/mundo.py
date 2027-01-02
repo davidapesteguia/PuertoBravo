@@ -232,7 +232,7 @@ SECCIONES_ALCALDIA = ("alcaldia", "localidades_alcaldia", "grupos_alcaldia", "pr
                       "crisis_alcaldia", "asuntos_alcaldia", "corrupcion_alcaldia", "delitos_alcaldia", "preguntas_alcaldia", "escenarios_alcaldia")
 # La policía en los golpes (policia_golpes.json, 1.8.4, issue 90): el cerco, el negociador, los medios para detenerte, cuándo
 # disparan a matar y el castigo (policia_golpes.py)
-SECCIONES_POLICIA_GOLPES = ("policia_golpes", "suplantacion", "alarma_golpes")    # y el disfraz de policía y la placa de un agente muerto (suplantacion.py, 1.8.4, foro)
+SECCIONES_POLICIA_GOLPES = ("policia_golpes", "suplantacion", "alarma_golpes", "mal_aparcado")    # y el disfraz de policía y la placa de un agente muerto (suplantacion.py, 1.8.4, foro)
 # El arte de crear caos (caos.json, 1.8.4, issue 92): los números y las frases de golpear y destrozar vehículos y atacar a
 # la gente de la calle, con sus consecuencias (caos.py)
 SECCIONES_CAOS = ("caos",)

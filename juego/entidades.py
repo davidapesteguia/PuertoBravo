@@ -48,6 +48,7 @@ from .estado_vida_honrada import EstadoCharlaPasajeros, EstadoLicitaciones, Esta
 from .estado_evolucion import (EstadoApagones, EstadoCasaHijos, EstadoBandaNegocios, EstadoBandaViva, EstadoBandaEncargos, EstadoProteccionVecinos, EstadoSaludVida, EstadoMovilVivo, EstadoFiestasMas, EstadoCarnes, EstadoOficiosJugados, EstadoDeportes, EstadoMetas, EstadoAlquiler, EstadoFamiliaProta, EstadoReglasMundo, EstadoRoboCasas, EstadoBajosFondos, EstadoHeridas, EstadoNegociosVivos, EstadoPescaMas, EstadoCiudadMas, EstadoVidaMas, EstadoMundoVida, EstadoSonidoMas, EstadoHistoriaMas, EstadoAdultosCiudad, EstadoClientela, EstadoNegociosMas, EstadoArsenal, EstadoAscensos, EstadoAvisos, EstadoIntereses, EstadoPlazosFijos, EstadoRiesgoBanco, EstadoNumerosArmas, EstadoBolsasCompra, EstadoDesgaste, EstadoJoyas, EstadoMascotasMas, EstadoMercado, EstadoLlamarEncargado, EstadoMercadoPrecios,
                                EstadoMundoAbierto, EstadoNegocios, EstadoSedes, EstadoSeguridad, EstadoTalentos, EstadoTallerArmas, EstadoTratosHampa)
 from .alarma_golpes import EstadoAlarmaGolpes
+from .mal_aparcado import EstadoMalAparcado
 from .localidades_mods import EstadoLocalidades
 from .aspecto_vehiculos import EstadoAspecto
 from .estado_acuicultura import EstadoAcuicultura
@@ -124,6 +125,7 @@ class Jugador:
         self.mercado_vivo = EstadoMercado()  # lo que has vendido estos días (mercado_vivo.py)
         self.aspecto_vehiculos = EstadoAspecto()   # tus descripciones de los vehículos que tienes en la calle de un servidor (aspecto_vehiculos.py)
         self.alarma_golpes = EstadoAlarmaGolpes()  # la policía que aún no sabe de tu atraco y lo que cuesta despistarla (alarma_golpes.py)
+        self.mal_aparcado = EstadoMalAparcado()   # tus multas por dejar el vehículo en la calzada y lo que tienes en el depósito municipal (mal_aparcado.py)
         self.patio_casa = EstadoPatioCasa()       # el patio de cada casa tuya (patio_casa.py)
         self.venta_patio = EstadoVentaPatio()     # lo que vendes de tu casa en los mercados y las tiendas (venta_patio.py)
         self.establo_casa = EstadoEstabloCasa()   # el establo de tus casas con terreno (establo_casa.py)

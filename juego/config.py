@@ -432,6 +432,7 @@ POR_DEFECTO = {
     "gps_tras_desvio": "seguir",   # al acabar un desvío, el GPS: seguir | pausa | esperar a la G
     "viaje_gps": "preguntar",      # a otra localidad: preguntar | carretera | transporte | como_antes (viaje_gps.py)
     "aparcar_acera": "maniobra",   # Mayúsculas F al volante aparca junto a la acera: maniobra (unos segundos) | momento | no (aparcado.py)
+    "multas_aparcar": True,        # una patrulla te multa si dejas tu vehículo en mitad de la calzada y, si reincides, la grúa se lo lleva al depósito (mal_aparcado.py)
     "registro_maletero": True,     # la policía mira el maletero al pararte (vehiculos_mas.py)
     "fondear": True,               # el ancla y la marea (vehiculos_mas.py)
     "palmares_valor": True,        # las carreras que ha ganado un vehículo suben lo que paga el desguace (palmares.py, issue 158)

@@ -70,7 +70,7 @@ MODULOS = ("loteria", "presente_pausa", "ventanillas", "desarme", "votar", "bano
            "aspecto_vehiculos",      # cómo son los vehículos por fuera, y tu descripción de los tuyos
            "cocina_negocios", "encargos_comida",      # el género por ingredientes de tus negocios de comida, y cocinar para otros
            "pesca_capturas", "mar_abierto", "piratas",      # qué has pescado, con sus récords; alta mar, con su tiempo y cómo volver; y las tripulaciones piratas
-           "aparcado",      # aparcar junto a la acera con su maniobra
+           "aparcado", "mal_aparcado",      # aparcar junto a la acera con su maniobra, y las multas y la grúa si lo dejas en la calzada
            "rodeos",      # rodear lo que estorba, cruzar sin que te atropellen y el GPS tras un desvío
            "viaje_gps",      # cómo te lleva el GPS a otra localidad
            "alarma_golpes",      # cuánto tarda la policía en un atraco y cuánto botín hay

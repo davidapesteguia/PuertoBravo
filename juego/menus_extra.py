@@ -237,6 +237,7 @@ def servicios(p):
     app.abrir(Menu(app, lambda: tr('Servicios por teléfono. Tienes {dinero} euros').format(dinero=(j.dinero)), [
         Opcion(tr('Que te traigan un vehículo de tus garajes: {precio} euros').format(precio=(p.precio('traer_vehiculo', 150))), vehiculos,
                ayuda=tr("Eliges uno de los vehículos que guardas en tus garajes, de cualquier localidad, y tu mecánico te lo deja en la calle, a tu lado.")),
+        *p.sis.mal_aparcado.opciones_movil(Menu, Opcion, lambda: _volver_al_juego(p)),      # lo que se llevó la grúa por dejarlo en la calzada (mal_aparcado.py)
         Opcion(tr('Mandar tu vehículo a uno de tus garajes: {precio} euros').format(precio=(p.precio('mandar_vehiculo', 100))), al_garaje,
                ayuda=tr("Tu mecánico se lleva el vehículo que llevas, o el que acabas de dejar aparcado cerca, al garaje de la casa que elijas. Vale para casas de cualquier localidad.")),
         Opcion(lambda: tr("Chófer de tu banda") + (f": {p.chofer['nombre']}" if p.chofer else tr(': {precio} euros').format(precio=(p.precio('chofer', 80)))),

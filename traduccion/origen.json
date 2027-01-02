@@ -23905,6 +23905,9 @@
 "Cada cuánto se mira si hay algo nuevo que contestar": [
 "editor/esquema_avisos_movil.py"
 ],
+"Cada cuánto se mira si pasa una patrulla": [
+"editor/esquema_mal_aparcado.py"
+],
 "Cada cuánto se puede hacer": [
 "editor/esquema_reglas.py"
 ],
@@ -24068,6 +24071,9 @@
 "data/datos/mente_vida.json",
 "data/datos/mente_vida.json",
 "data/datos/mente_vida.json"
+],
+"Cada día en el depósito municipal, en euros": [
+"editor/esquema_mal_aparcado.py"
 ],
 "Cada día gasta una tanda de material, que se compra a un proveedor, y deja la mercancía en el armario de esa casa. Puede salir mal.": [
 "juego/golpes.py"
@@ -24721,6 +24727,9 @@
 ],
 "Cada vez que lo da.": [
 "editor/esquema_ganaderia.py"
+],
+"Cada vez que se mira.": [
+"editor/esquema_mal_aparcado.py"
 ],
 "Cada vez que se saca. Con cero, ningún riesgo.": [
 "editor/esquema_litoral.py"
@@ -35602,6 +35611,9 @@
 "Con cuidado: {n} {unidades} en {h} horas, {coste} euros de material": [
 "juego/tactica.py"
 ],
+"Con cuántas multas en pocos días viene la grúa": [
+"editor/esquema_mal_aparcado.py"
+],
 "Con cuántas plazas se empieza": [
 "editor/esquema_grupo_golpes.py"
 ],
@@ -39565,6 +39577,9 @@
 "Con sí, que es lo de serie, si cobras un precio abusivo y la lealtad del barrio cae muy baja, el barrio se rebela: no paga ese día, tu fama baja y el barrio puede acabar en manos de quien lo quiera. Con no, no hay revueltas, aunque sigue habiendo quejas y cierres.": [
 "juego/menus_opciones.py"
 ],
+"Con sí, que es lo de serie, si dejas un vehículo tuyo en mitad de la calzada, sin aparcarlo junto a la acera con Mayúsculas F, una patrulla puede multarte. Si reincides, con el mismo vehículo unas horas después o con varias multas en pocos días, la grúa se lo lleva al depósito municipal: cada día allí cuesta, contando el primero, hasta que pides que te lo traigan desde el móvil, en Servicios, o lo recoges en una comisaría. Con no, nadie te multa por eso.": [
+"juego/mal_aparcado.py"
+],
 "Con sí, que es lo de serie, si el juego se cierra por un error, al volver a abrirlo te pregunta una vez si preparas el informe de aquel fallo. Con no, no pregunta: lo preparas cuando quieras desde aquí. Se cambia con las flechas izquierda y derecha.": [
 "juego/menus_registro.py"
 ],
@@ -41731,6 +41746,9 @@
 ],
 "Contando el día en que se pide.": [
 "editor/esquema_criptas.py"
+],
+"Contando la de ese momento.": [
+"editor/esquema_mal_aparcado.py"
 ],
 "Contando la de quien conduce. Solo para los vehículos que no dicen sus plazas en su ficha.": [
 "editor/esquema_aliento_motos.py"
@@ -45468,6 +45486,9 @@
 ],
 "Cuándo tiembla": [
 "editor/esquema_fuego_temblores.py"
+],
+"Cuándo viene la grúa": [
+"editor/esquema_mal_aparcado.py"
 ],
 "Cuándo vuelven": [
 "editor/esquema_crimen_memoria.py"
@@ -65379,6 +65400,9 @@
 "juego/vuelo.py",
 "juego/vuelo.py"
 ],
+"El depósito municipal": [
+"juego/mal_aparcado.py"
+],
 "El depósito pasa a quien lo ha hecho. No se puede deshacer.": [
 "juego/encargos_red.py"
 ],
@@ -78542,6 +78566,9 @@
 "En milisegundos.": [
 "editor/esquema_avisos_movil.py",
 "editor/esquema_avisos_movil.py"
+],
+"En minutos de la partida.": [
+"editor/esquema_mal_aparcado.py"
 ],
 "En minutos del juego.": [
 "editor/esquema_almacenes.py",
@@ -113337,6 +113364,12 @@
 "La grúa se lleva dos coches entre protestas, pero la entrada queda libre.": [
 "data/datos/evolucion.json"
 ],
+"La grúa se lleva {vehiculo} al depósito municipal: no es la primera vez que dejas un vehículo en mitad de la calzada. Son {euros} por cada día allí, contando hoy. Pide que te lo traigan desde el móvil, en Servicios, o recógelo en cualquier comisaría.": [
+"juego/mal_aparcado.py"
+],
+"La grúa se lo lleva al depósito": [
+"editor/esquema_mal_aparcado.py"
+],
 "La grúa sin jugadores: tarda media hora y te deja el vehículo al 100 por ciento allí mismo. Cuesta lo de un taller y un recargo por venir.": [
 "juego/taller_red.py"
 ],
@@ -114736,6 +114769,9 @@
 "La multa por dejar el vehículo": [
 "editor/esquema_carretera.py"
 ],
+"La multa y el depósito": [
+"editor/esquema_mal_aparcado.py"
+],
 "La multa, en euros": [
 "editor/esquema_social_foro.py"
 ],
@@ -115342,6 +115378,9 @@
 "La patrulla más cercana está a {metros}, {direccion}, {movimiento}.": [
 "juego/tactica.py",
 "data/datos/tactica.json"
+],
+"La patrulla que pasa": [
+"editor/esquema_mal_aparcado.py"
 ],
 "La patrulla tarda más en su barrio": [
 "editor/esquema_banda_ajena.py"
@@ -133051,6 +133090,9 @@
 "Lo que publicas en la red": [
 "editor/esquema_vida_civica.py"
 ],
+"Lo que puede estar en la calzada sin multa": [
+"editor/esquema_mal_aparcado.py"
+],
 "Lo que puede hacer el jugador": [
 "editor/esquema.py",
 "editor/esquema.py"
@@ -137729,6 +137771,9 @@
 "Los días que aún no has gastado vuelven a tu cuenta y los turnos vuelven a contar.": [
 "juego/vacaciones.py"
 ],
+"Los días que cuentan para esas multas": [
+"editor/esquema_mal_aparcado.py"
+],
 "Los días que ganas": [
 "editor/esquema_cursos_vacaciones.py"
 ],
@@ -139799,6 +139844,9 @@
 "Los vehículos en la calle: números y frases": [
 "editor/esquema_vehiculos_calle.py",
 "editor/esquema_vehiculos_calle.py"
+],
+"Los vehículos que se llevó la grúa por dejarlos en mitad de la calzada. Cada día allí cuesta {euros}, contando el primero.": [
+"juego/mal_aparcado.py"
 ],
 "Los vehículos que tienes cerca. Con Intro sobre uno: subirte, traerlo a tu lado, hacerlo tuyo, repararlo, hacerlo explotar o quitarlo.": [
 "data/datos/trucos.json"
@@ -145006,6 +145054,9 @@
 "Metros del cargamento a los que se puede interceptar": [
 "editor/esquema_servidor_social.py"
 ],
+"Metros del centro de la calle que son calzada": [
+"editor/esquema_mal_aparcado.py"
+],
 "Metros del coche": [
 "editor/esquema_evolucion.py"
 ],
@@ -148738,6 +148789,9 @@
 "Multa de una redada, por ciento de la de su producción": [
 "editor/esquema_evolucion.py"
 ],
+"Multa de {euros} por dejar {vehiculo} en mitad de la calzada, en {donde}. La próxima vez, aparca junto a la acera con Mayúsculas F.": [
+"juego/mal_aparcado.py"
+],
 "Multa de {multa}.": [
 "juego/contrabando_pesado.py",
 "juego/contrabando_pesado.py"
@@ -148948,6 +149002,12 @@
 ],
 "Multas más baratas": [
 "editor/esquema_golpes_oficios.py"
+],
+"Multas por dejar el vehículo en la calzada": [
+"juego/mal_aparcado.py"
+],
+"Multas por dejar el vehículo en la calzada: números y frases": [
+"editor/esquema_mal_aparcado.py"
 ],
 "Multicines Brisamar": [
 "data/datos/ciudad.json",
@@ -154853,6 +154913,9 @@
 ],
 "No llevas suficiente dinero encima. Cuesta {n} euros y llevas {dinero}.{extra}": [
 "juego/partida.py"
+],
+"No llevas suficiente dinero encima: el depósito son {deposito} y traerlo, {traer}. Llevas {dinero}.": [
+"juego/mal_aparcado.py"
 ],
 "No llevas suficiente dinero: hacen falta {e} euros.": [
 "juego/inquilinos_trato.py"
@@ -176741,6 +176804,9 @@
 "Probabilidad de que pase algo por el camino": [
 "editor/esquema_familia_vida.py"
 ],
+"Probabilidad de que pase una patrulla y lo vea, por ciento": [
+"editor/esquema_mal_aparcado.py"
+],
 "Probabilidad de que petardee el escape deportivo al soltar, por ciento": [
 "editor/esquema_vehiculos.py"
 ],
@@ -180563,6 +180629,9 @@
 ],
 "Que te traigan un vehículo de tus garajes: {precio} euros": [
 "juego/menus_extra.py"
+],
+"Que te traigan un vehículo del depósito municipal: tienes {n}": [
+"juego/mal_aparcado.py"
 ],
 "Que te vuelvan a abrir los locales que atracaste": [
 "data/datos/trucos.json",
@@ -184413,6 +184482,9 @@
 ],
 "Recoger {producto}: hoy unos {kg} kilos, con el perro trufero por {euros}": [
 "juego/silvicultura.py"
+],
+"Recoger {v} del depósito municipal: {precio}": [
+"juego/mal_aparcado.py"
 ],
 "Recoger {v} del depósito: {precio}": [
 "juego/policia_golpes.py"
@@ -192705,6 +192777,9 @@
 "Se cobra en una administración de lotería, o en una tienda, un bar o una taberna": [
 "juego/loteria.py"
 ],
+"Se cobra también el primer día.": [
+"editor/esquema_mal_aparcado.py"
+],
 "Se cogen de {n} en {n} y van a la bolsa de la compra. En la cocina los guardas y los cocinas.": [
 "juego/patio_casa.py"
 ],
@@ -193887,6 +193962,12 @@
 ],
 "Se lo llevo al Hospital de la Misericordia. No sé cómo sabían lo de esa puerta. Y no voy a preguntártelo esta noche.": [
 "data/mods/new_calder.json"
+],
+"Se lo llevó la grúa por dejarlo en mitad de la calzada. Pagas los días de depósito y te lo dejan delante de esta comisaría.": [
+"juego/mal_aparcado.py"
+],
+"Se lo llevó la grúa por dejarlo en mitad de la calzada. Pagas los días de depósito y tu mecánico te lo deja en la calle, a tu lado.": [
+"juego/mal_aparcado.py"
 ],
 "Se lo mandas ahora y lo pagas al momento.": [
 "juego/nietos.py"
@@ -218052,6 +218133,9 @@
 "Tras un tratamiento, lo que dan se tira y no se pueden llevar al matadero hasta que pase la retirada.": [
 "juego/ganaderia.py"
 ],
+"Tras una multa, cuánto puede seguir ahí el mismo vehículo antes de la grúa": [
+"editor/esquema_mal_aparcado.py"
+],
 "Tras una pared o un vehículo parado. A cubierto te alcanzan mucho menos; si te mueves, sales.": [
 "juego/mando.py"
 ],
@@ -228368,6 +228452,9 @@
 "Un vehículo": [
 "editor/esquema_social_foro.py"
 ],
+"Un vehículo a menos de esto del centro de la calle está en mitad de la calzada. Junto al bordillo se aparca a 6,7.": [
+"editor/esquema_mal_aparcado.py"
+],
 "Un vehículo barato": [
 "editor/esquema_foro_banda.py"
 ],
@@ -232002,6 +232089,9 @@
 ],
 "Una patrulla ha visto la furgoneta. Despístala antes de llegar a la lonja.": [
 "data/mods/san_damian.json"
+],
+"Una patrulla ha visto {vehiculo} en mitad de la calzada, en {donde}: {euros} de multa.": [
+"juego/mal_aparcado.py"
 ],
 "Una patrulla pasa por {local} y los de {banda} se esfuman.": [
 "juego/clientela.py",
@@ -296228,6 +296318,9 @@
 ],
 "{v}: ya lo tienes. {v2}": [
 "juego/sistemas.py"
+],
+"{v}: {deposito} de depósito y {traer} por traerlo": [
+"juego/mal_aparcado.py"
 ],
 "{v}: {e} euros": [
 "juego/mudanza.py"

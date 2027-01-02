@@ -1893,6 +1893,8 @@ from . import esquema_suplantacion  # noqa: E402  (1.8.4, foro: el disfraz de po
 esquema_suplantacion.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_alarma_golpes  # noqa: E402  (la alarma y el botín de los atracos)
 esquema_alarma_golpes.aplicar(ESQUEMAS, SECCIONES)
+from . import esquema_mal_aparcado  # noqa: E402  (las multas por dejar el vehículo en la calzada y el depósito municipal)
+esquema_mal_aparcado.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_caos  # noqa: E402  (1.8.4, issue 92: el caos: destrozar vehículos y atacar a la gente, con sus consecuencias)
 esquema_caos.aplicar(ESQUEMAS, SECCIONES)
 from . import esquema_portatil  # noqa: E402  (1.8.4: el ordenador portátil: números, frases, reparto de las aplicaciones, modelos y tiendas)

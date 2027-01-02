@@ -78,7 +78,7 @@ GRUPOS = [
         (tr("Testigos, pruebas y rumores"), "testigos_corren pruebas_crimen sucesos_crimen rumores_calle vigilancia_fondo grupos_ciudad* investigacion_grabaciones grabaciones_capas casos_detective"),
     ]),
     (tr("Policía y justicia"), [
-        (tr("La policía que te persigue"), "policia_niveles persecuciones policia_persecucion persecucion_agua policia_dureza helicoptero_ataque cazarrecompensas buscados"),
+        (tr("La policía que te persigue"), "policia_niveles persecuciones policia_persecucion persecucion_agua policia_dureza helicoptero_ataque cazarrecompensas buscados mal_aparcado"),
         (tr("Ser policía"), "comisaria_* "
             "policia_oficio policia_equipo policia_academia policia_bandas avisos_policia aviso_pendientes avisos_progreso reserva_policia encargos_especiales"),
         (tr("Juicios y cárcel"), "justicia cargos_justicia abogados jueces juzgados presos *_carcel planes_fuga prision_fuera"),

@@ -484,5 +484,26 @@
         "ya te estaban buscando"
       ]
     }
+  ],
+  "mal_aparcado": [
+    {
+      "id": "general",
+      "multa": 70,
+      "dia_deposito": 100,
+      "calzada_metros": 5.0,
+      "cada_minutos": 30,
+      "gracia_minutos": 60,
+      "patrulla_pct": 20,
+      "reincide_minutos": 180,
+      "reincide_multas": 3,
+      "reincide_dias": 7,
+      "frases_multa": [
+        "Multa de {euros} por dejar {vehiculo} en mitad de la calzada, en {donde}. La próxima vez, aparca junto a la acera con Mayúsculas F.",
+        "Una patrulla ha visto {vehiculo} en mitad de la calzada, en {donde}: {euros} de multa."
+      ],
+      "frases_grua": [
+        "La grúa se lleva {vehiculo} al depósito municipal: no es la primera vez que dejas un vehículo en mitad de la calzada. Son {euros} por cada día allí, contando hoy. Pide que te lo traigan desde el móvil, en Servicios, o recógelo en cualquier comisaría."
+      ]
+    }
   ]
 }

@@ -1029,7 +1029,8 @@ def _comisaria(p, l):
                     + __import__("juego.grabaciones", fromlist=["x"]).opciones_comisaria(p, l, Opcion)      # la licencia de detective y las grabaciones del oficio de policía (1.8.3)
                     + __import__("juego.reserva_policia", fromlist=["x"]).opciones_comisaria(p, l, Menu, Opcion, lambda: m.refrescar(False))      # agente especial de reserva (1.8.3)
                     + __import__("juego.foro_banda", fromlist=["x"]).opciones_comisaria(p, Opcion)      # tus vehículos robados y la unidad contra las bandas (1.8.4)
-                    + __import__("juego.policia_golpes", fromlist=["x"]).opciones_comisaria(p, l, Opcion, lambda: m.refrescar(False)))      # tu vehículo en el depósito tras un golpe (1.8.4, issue 90)
+                    + __import__("juego.policia_golpes", fromlist=["x"]).opciones_comisaria(p, l, Opcion, lambda: m.refrescar(False))      # tu vehículo en el depósito tras un golpe (1.8.4, issue 90)
+                    + p.sis.mal_aparcado.opciones_comisaria(l, Opcion, lambda: m.refrescar(False)))      # lo que se llevó la grúa por dejarlo en la calzada (mal_aparcado.py)
 
 
 def _taller(p, l):
