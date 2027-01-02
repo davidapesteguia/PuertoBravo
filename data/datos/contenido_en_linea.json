@@ -1518,6 +1518,16 @@
    "prueba": "pruebas/test_patio_casa.py"
   },
   {
+   "id": "venta_patio",
+   "nombre": "Vender lo que da tu casa",
+   "modulo": "venta_patio",
+   "motivo": "lo que se vende sale del patio de tus casas, que se juega en tu partida, sin conexión.",
+   "estado": "offline_by_design",
+   "version": "1.8.12",
+   "entrada": "En los mercados y las tiendas de alimentación, con la opción Vender lo que da tu casa",
+   "prueba": "pruebas/test_venta_patio.py"
+  },
+  {
    "id": "establo_casa",
    "nombre": "El establo de tus casas",
    "modulo": "establo_casa",

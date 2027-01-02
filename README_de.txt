@@ -1,5 +1,5 @@
 PUERTO BRAVO: GESETZ DES ASPHALTS
-Ein Audiospiel mit offener Welt, auf Deutsch, Spanisch, Englisch, Vietnamesisch, brasilianischem Portugiesisch, Russisch, Polnisch und vereinfachtem Chinesisch, und vollständig barrierefrei. Version 1.8.11.
+Ein Audiospiel mit offener Welt, auf Deutsch, Spanisch, Englisch, Vietnamesisch, brasilianischem Portugiesisch, Russisch, Polnisch und vereinfachtem Chinesisch, und vollständig barrierefrei. Version 1.8.12.
 Gespielt wird nach Gehör, mit der Tastatur oder mit einem Xbox- oder PlayStation-Controller.
 
 SPIELEN

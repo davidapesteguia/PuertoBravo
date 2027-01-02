@@ -6648,6 +6648,14 @@
 "Abres la boca y no sale nada.": [
 "data/datos/suenos_noche.json"
 ],
+"Abres la caja en el patio y salen corriendo cada cual por su lado.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
+],
+"Abres la caja y todo el puesto se asoma. Se quedan con {detalle} y te pagan {euros}.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
+],
 "Abres la exposición": [
 "editor/esquema_locales.py"
 ],
@@ -7537,6 +7545,9 @@
 ],
 "Aceptar un encargo de sabotaje": [
 "juego/campo_crimen.py"
+],
+"Aceptar un encargo: {que}. Pagan {e}": [
+"juego/venta_patio.py"
 ],
 "Aceptar un soborno para perder un caso puede salir a la luz durante un mes: te inhabilitan para la sala unos días, pierdes mucho prestigio y queda en tus antecedentes.": [
 "data/datos/estilos.json"
@@ -9419,6 +9430,9 @@
 "Ahora no te busca la policía: guárdalo para cuando haga falta.": [
 "juego/poder.py"
 ],
+"Ahora no te compran nada más.": [
+"juego/venta_patio.py"
+],
 "Ahora no te hace falta.": [
 "juego/compra.py"
 ],
@@ -10002,6 +10016,9 @@
 ],
 "Al aceptar un caso": [
 "editor/esquema_golpes_oficios.py"
+],
+"Al aceptar un encargo": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Al aceptar uno": [
 "editor/esquema_servidor_social.py"
@@ -10849,8 +10866,14 @@
 "Al entregar las pruebas en la comisaría": [
 "editor/esquema_policia_equipo.py"
 ],
+"Al entregar un encargo de pollitos": [
+"editor/esquema_tiendas_casa.py"
+],
 "Al entregar un lote": [
 "editor/esquema_golpes_oficios.py"
+],
+"Al entregar una caja de fruta y verdura": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Al entregar una prueba": [
 "editor/esquema_vida_civica.py"
@@ -11195,6 +11218,12 @@
 ],
 "Al menos no insistes, pero el cambio queda raro. Una pausa habría bastado.": [
 "data/datos/evolucion.json"
+],
+"Al meter los pollitos en la caja": [
+"editor/esquema_tiendas_casa.py"
+],
+"Al meter una gallina en la caja": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Al meterte en el mar, la suciedad baja hasta esto": [
 "editor/esquema.py"
@@ -11809,6 +11838,9 @@
 "Al soltar la vista, cuesta mucho volver a verlo. Lo encuentras, pero tarde.": [
 "data/datos/evolucion.json"
 ],
+"Al soltarlas en el patio": [
+"editor/esquema_tiendas_casa.py"
+],
 "Al sonreír, se te cae un diente. Luego otro.": [
 "data/datos/suenos_noche.json"
 ],
@@ -11955,8 +11987,14 @@
 "Al vender": [
 "editor/esquema_constructor.py"
 ],
+"Al vender huevos, fruta o verdura": [
+"editor/esquema_tiendas_casa.py"
+],
 "Al vender la casa y al quitar uno.": [
 "editor/esquema_vida_cotidiana.py"
+],
+"Al vender las aves de la caja": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Al vender una joya robada al perista": [
 "editor/esquema_joyeria.py"
@@ -18671,6 +18709,9 @@
 "Aves que caben en el gallinero recién montado": [
 "editor/esquema_tiendas_casa.py"
 ],
+"Aves que caben en la caja": [
+"editor/esquema_tiendas_casa.py"
+],
 "Aviones de pasajeros a las otras ciudades, avionetas de línea a los pueblos, helicópteros a las islas, y avionetas y helicópteros de alquiler": [
 "juego/menus_lugares.py"
 ],
@@ -19052,6 +19093,9 @@
 "juego/mundo_vida.py"
 ],
 "Aviso: nacen pollitos": [
+"editor/esquema_tiendas_casa.py"
+],
+"Aviso: no llegaste a tiempo": [
 "editor/esquema_tiendas_casa.py"
 ],
 "Aviso: no se ha podido abrir la tarjeta de sonido. El juego funcionará sin audio.": [
@@ -23057,6 +23101,9 @@
 ],
 "Buscados en el tablón de cada localidad, cada día": [
 "editor/esquema_policia.py"
+],
+"Buscan pollitos para quien quiere empezar un corral. Nacen en el patio de tu casa, si tienes un gallo y alguna gallina.": [
+"juego/venta_patio.py"
 ],
 "Buscan trabajo esta semana": [
 "juego/ninera_fija.py"
@@ -37208,6 +37255,9 @@
 "data/datos/pareja_dia.json",
 "data/datos/pareja_dia.json"
 ],
+"Con lo de serie, en los mercados y en las tiendas de alimentación puedes vender los huevos, la fruta y la verdura que llevas en la bolsa, y en los mercados, los pollitos y las gallinas del patio de tu casa. Cada sitio te va teniendo confianza y paga mejor, y a veces te hacen un encargo. Puedes quitar los encargos, o todo. Solo sin conexión.": [
+"juego/venta_patio.py"
+],
 "Con lo de serie, tu gallo canta de madrugada si estás cerca de su casa, y de vez en cuando se queja un vecino, que te baja un poco el ánimo. Puedes dejar solo el canto, o quitar las dos cosas.": [
 "juego/patio_casa.py"
 ],
@@ -41003,6 +41053,9 @@
 "Confianza del pescadero para que te guarde género": [
 "editor/esquema_vida_honrada.py"
 ],
+"Confianza desde la que te dan conversación": [
+"editor/esquema_tiendas_casa.py"
+],
 "Confianza desde la que vigila poco": [
 "editor/esquema_vida_cotidiana.py"
 ],
@@ -41105,8 +41158,14 @@
 "Confianza que baja si te pilla de mal humor": [
 "editor/esquema_social_foro.py"
 ],
+"Confianza que da cada venta": [
+"editor/esquema_tiendas_casa.py"
+],
 "Confianza que da la respuesta": [
 "editor/esquema_mente_vida.py"
+],
+"Confianza que da un encargo entregado": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Confianza que gana con cada sesión": [
 "editor/esquema_vida_protagonista.py"
@@ -41176,6 +41235,9 @@
 ],
 "Confianza que pierdes con los del patio al llamarle": [
 "editor/esquema_justicia.py"
+],
+"Confianza que quita un encargo fallado": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Confianza que recupera al pagarle la deuda": [
 "editor/esquema_carretera.py"
@@ -50373,6 +50435,9 @@
 "De lo que has oído, te dice qué es verdad y qué no. Gratis.": [
 "juego/marli_menus.py"
 ],
+"De lo que llevas en la bolsa de la compra. Aquí te compran {t} unidades al día, y con confianza pagan mejor.": [
+"juego/venta_patio.py"
+],
 "De lo que llevas encima y, si no llega, del banco.": [
 "juego/ninera_fija.py"
 ],
@@ -51430,6 +51495,9 @@
 ],
 "Decir que no has hecho nada malo": [
 "juego/menus_iglesia.py"
+],
+"Decir que no puedes con el encargo": [
+"juego/venta_patio.py"
 ],
 "Decir que no puedes ir al cumpleaños": [
 "editor/esquema_avisos_movil.py"
@@ -52716,6 +52784,10 @@
 ],
 "Dejas en el armero {pieza}.": [
 "juego/arsenal_banda.py"
+],
+"Dejas en el mostrador {detalle}. Te pagan {euros}.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
 ],
 "Dejas en el suelo {nombre}.": [
 "juego/mochila.py"
@@ -56350,6 +56422,9 @@
 "Dices mus.": [
 "juego/ocio_mesa.py"
 ],
+"Dices que al final no puedes. No les hace gracia, pero lo entienden.": [
+"juego/venta_patio.py"
+],
 "Dices que es una copia antigua de un discípulo del pintor": [
 "data/datos/evolucion.json"
 ],
@@ -59088,6 +59163,9 @@
 "Días entre un detalle y otro": [
 "editor/esquema_familia_mas.py"
 ],
+"Días entre un encargo y el siguiente": [
+"editor/esquema_tiendas_casa.py"
+],
 "Días entre un encargo y el siguiente de un contacto": [
 "editor/esquema_justicia.py"
 ],
@@ -59410,6 +59488,9 @@
 ],
 "Días para legalizar tras el precinto": [
 "editor/esquema_constructor.py"
+],
+"Días para llevar un encargo": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Días para pagar con el abogado exigente": [
 "editor/esquema_evolucion.py"
@@ -59809,6 +59890,9 @@
 ],
 "Días que queda tocado quien manda tras una buena denuncia": [
 "editor/esquema_vida_civica.py"
+],
+"Días que quedan: {n}. Los pollitos se llevan en la caja, y la fruta y la verdura, en la bolsa de la compra.": [
+"juego/venta_patio.py"
 ],
 "Días que quita pedir perdón si te escucha": [
 "editor/esquema.py"
@@ -75595,7 +75679,8 @@
 "data/datos/comisaria.json"
 ],
 "En el gallinero no caben más aves.": [
-"juego/patio_casa.py"
+"juego/patio_casa.py",
+"juego/venta_patio.py"
 ],
 "En el gallinero no caben más gallinas.": [
 "juego/patio_casa.py"
@@ -76673,6 +76758,10 @@
 "editor/esquema_tiendas_casa.py",
 "editor/esquema_tiendas_casa.py",
 "editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py",
 "editor/esquema_turnos.py",
 "editor/esquema_vida_comun.py",
 "editor/esquema_vida_honrada.py",
@@ -76719,6 +76808,9 @@
 ],
 "En euros. Los bebés no pagan.": [
 "editor/esquema_cursos_vacaciones.py"
+],
+"En euros. Nunca más de lo que cuesta comprarla.": [
+"editor/esquema_tiendas_casa.py"
 ],
 "En euros. Pasa a la caja de tu banda.": [
 "editor/esquema_banda_ajena.py"
@@ -76994,6 +77086,10 @@
 ],
 "En la caja hay, como poco": [
 "editor/esquema.py"
+],
+"En la caja no caben más aves.": [
+"juego/venta_patio.py",
+"juego/venta_patio.py"
 ],
 "En la caja que llevaba hay un sobre con la fecha del juicio y tres nombres de jueces.": [
 "data/mods/nadie_salio_del_muelle.json"
@@ -78079,6 +78175,9 @@
 ],
 "En los menús: cruceta o palanca izquierda para moverte": [
 "juego/mando.py"
+],
+"En los mercados y las tiendas de alimentación, con la opción Vender lo que da tu casa": [
+"data/datos/contenido_en_linea.json"
 ],
 "En los montes de Monteferro corre la voz: alguien ha visto brillar oro en la mina vieja, la que cerraron hace cuarenta años. Coges un pico, una lámpara y te unes a la cuadrilla de Asun la Barrenera.": [
 "data/datos/evolucion.json"
@@ -79750,6 +79849,10 @@
 "En unidades, repartidas al azar entre las sustancias. No puedes llevar más de cien en total.": [
 "editor/esquema.py"
 ],
+"En unidades.": [
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py"
+],
 "En uno humilde": [
 "editor/esquema_evolucion.py"
 ],
@@ -80148,6 +80251,10 @@
 ],
 "En {lugar} les esperan con mantas y caldo. El patrón del pesquero no puede hablar: te aprieta la mano, y ya está.": [
 "data/datos/vida.json"
+],
+"En {lugar} miran lo que traes y se lo quedan: {detalle}. Te pagan {euros}.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
 ],
 "En {lugar} no cabe nadie más: mejora el negocio para tener más plantilla.": [
 "juego/plantilla_oficina.py",
@@ -82228,6 +82335,9 @@
 "Entregar el encargo: {a} de {b} raciones de {plato}": [
 "juego/encargos_comida.py"
 ],
+"Entregar el encargo: {que}. Llevas {a}. Pagan {e}": [
+"juego/venta_patio.py"
+],
 "Entregar ese vehículo en un lugar": [
 "editor/esquema.py"
 ],
@@ -82346,6 +82456,10 @@
 ],
 "Entregas la placa. Ya no eres agente. Si cambias de idea, puedes volver a presentarte.": [
 "juego/agente.py"
+],
+"Entregas los pollitos en {lugar}. Ya tienen quien los críe. Te pagan {euros}.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
 ],
 "Entregas que hay que hacer": [
 "editor/esquema_vida_honrada.py"
@@ -92671,6 +92785,12 @@
 "juego/captura.py",
 "data/datos/calle_cielo.json"
 ],
+"Fruta y verdura de un encargo, como mucho": [
+"editor/esquema_tiendas_casa.py"
+],
+"Fruta y verdura de un encargo, como poco": [
+"editor/esquema_tiendas_casa.py"
+],
 "Frutal, olivo o viña de la granja": [
 "editor/esquema_cultivos.py"
 ],
@@ -101672,6 +101792,9 @@
 "Horas que lleva una jornada de recogida": [
 "editor/esquema_silvicultura.py"
 ],
+"Horas que lleva vender": [
+"editor/esquema_tiendas_casa.py"
+],
 "Horas que lleva vender en el puesto": [
 "editor/esquema_cultivos.py"
 ],
@@ -103066,6 +103189,9 @@
 ],
 "Hoy ya no queda nada que romper aquí.": [
 "juego/imperio.py"
+],
+"Hoy ya no te compran más huevos, fruta ni verdura": [
+"juego/venta_patio.py"
 ],
 "Hoy ya se han gastado %d euros, y el tope de cada día es %d.": [
 "servidor/alcaldia.py"
@@ -113766,6 +113892,9 @@
 "La lleva el servidor: te la paga al acabar el partido, aunque no estés.": [
 "juego/estadio.py"
 ],
+"La llevas contigo y la vendes en un mercado. Cada vez, una.": [
+"juego/venta_patio.py"
+],
 "La llevas del brazo sin preguntar y vas más deprisa": [
 "data/datos/evolucion.json"
 ],
@@ -120316,6 +120445,9 @@
 ],
 "Las vendes al precio de hoy y te dice si con ellas ganas o pierdes respecto a lo que te costaron. Si tienes menos de diez, vendes las que tengas.": [
 "juego/menus_extra.py"
+],
+"Las vendes todas. Si tienes un encargo de pollitos, entrégalo antes.": [
+"juego/venta_patio.py"
 ],
 "Las ventanillas": [
 "editor/esquema_carretera.py"
@@ -132081,6 +132213,9 @@
 "Lo que paga un huésped por noche y habitación": [
 "editor/esquema_ganaderia.py"
 ],
+"Lo que paga un mercado": [
+"editor/esquema_tiendas_casa.py"
+],
 "Lo que paga un niño o adolescente": [
 "editor/esquema_cursos_vacaciones.py"
 ],
@@ -132099,6 +132234,9 @@
 "Lo que paga una historia acabada": [
 "editor/esquema_evolucion.py"
 ],
+"Lo que paga una tienda": [
+"editor/esquema_tiendas_casa.py"
+],
 "Lo que paga, como mucho": [
 "editor/esquema_grupo_golpes.py"
 ],
@@ -132108,11 +132246,17 @@
 "Lo que pagan": [
 "editor/esquema_evolucion.py"
 ],
+"Lo que pagan además por cualquier encargo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Lo que pagan allí por los trofeos": [
 "editor/esquema_caza.py"
 ],
 "Lo que pagan aunque esté malo": [
 "editor/esquema_cocina.py"
+],
+"Lo que pagan de más con toda la confianza": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Lo que pagan de más por lo que pide el menú del día": [
 "editor/esquema_cultivos.py"
@@ -132141,8 +132285,14 @@
 "Lo que pagan por cada día": [
 "editor/esquema_evolucion.py"
 ],
+"Lo que pagan por cada pollito de un encargo": [
+"editor/esquema_tiendas_casa.py"
+],
 "Lo que pagan por cada una, en euros": [
 "editor/esquema_imperio.py"
+],
+"Lo que pagan por cada unidad de un encargo": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Lo que pagan por el kilo de carne sin inspeccionar": [
 "editor/esquema_caza.py"
@@ -132165,8 +132315,14 @@
 "Lo que pagan por un coche corriente, por ciento de su valor": [
 "editor/esquema_imperio.py"
 ],
+"Lo que pagan por un pollito": [
+"editor/esquema_tiendas_casa.py"
+],
 "Lo que pagan por un remolque de estiércol": [
 "editor/esquema_ganaderia.py"
+],
+"Lo que pagan por una gallina": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Lo que pagan por una jornada de obra": [
 "editor/esquema_evolucion.py"
@@ -134720,6 +134876,9 @@
 ],
 "Lo que te cuenta cuando te lo confiesa": [
 "editor/esquema_relaciones.py"
+],
+"Lo que te cuentan cuando hay confianza": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Lo que te cuentan días después": [
 "editor/esquema_comisaria.py"
@@ -137850,6 +138009,9 @@
 "Los llevas a una sala tranquila, te sientas y lo dices claro, sin rodeos ni palabras técnicas": [
 "data/datos/evolucion.json"
 ],
+"Los llevas contigo y los vendes en un mercado, o los entregas si te los han encargado. En la caja no crecen.": [
+"juego/venta_patio.py"
+],
 "Los locales a los que va género.": [
 "juego/menus_gestion_locales.py"
 ],
@@ -139245,6 +139407,9 @@
 "Los tuyos reciben en los tiroteos: noqueados y bajas": [
 "editor/esquema_evolucion.py"
 ],
+"Los tuyos recuperan la salud": [
+"juego/banda_heridos.py"
+],
 "Los tuyos se impacientan: con el código no se gana lo que se ganaba, y hace días que no les das un trabajo grande contra otra banda.": [
 "juego/estilos.py",
 "data/datos/estilos.json"
@@ -139259,6 +139424,10 @@
 ],
 "Los tuyos se tapan también": [
 "editor/esquema_calle_cielo.py"
+],
+"Los tuyos también han descansado, y se les nota: {detalle}.": [
+"juego/banda_heridos.py",
+"data/datos/evolucion.json"
 ],
 "Los tuyos tienen con qué taparse: les aguanta {n} veces más": [
 "juego/mascaras.py"
@@ -143255,6 +143424,9 @@
 "juego/mercado_precios.py",
 "data/datos/evolucion.json"
 ],
+"Mercados donde vender, también las aves": [
+"editor/esquema_tiendas_casa.py"
+],
 "Mercancía de las bandas": [
 "juego/menus_contrabando.py",
 "juego/menus_contrabando.py"
@@ -143564,6 +143736,9 @@
 "Meter los pistones nuevos": [
 "data/datos/talleres.json"
 ],
+"Meter los pollitos en una caja para venderlos": [
+"juego/venta_patio.py"
+],
 "Meter todo lo que llevas encima": [
 "juego/menus_banda.py"
 ],
@@ -143571,6 +143746,9 @@
 "juego/menus_trucos.py",
 "data/datos/trucos.json",
 "data/datos/trucos.json"
+],
+"Meter una gallina en una caja para venderla": [
+"juego/venta_patio.py"
 ],
 "Meter {nombre} en el garaje": [
 "juego/menus_lugar.py"
@@ -143640,11 +143818,19 @@
 "juego/contrabando_pesado.py",
 "data/datos/carreteras.json"
 ],
+"Metes los pollitos en una caja con paja: {n}. Ya puedes llevarlos al mercado.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
+],
 "Metes un coche en la nave": [
 "editor/esquema_imperio.py"
 ],
 "Metes un tema puente de ritmo intermedio y vas subiendo": [
 "data/datos/evolucion.json"
+],
+"Metes una gallina en la caja, con protestas. Ya puedes llevarla al mercado.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
 ],
 "Metes varias en el buzón que te pilla más a mano": [
 "data/datos/evolucion.json"
@@ -154219,6 +154405,10 @@
 "No llegaste": [
 "editor/esquema_cocina.py"
 ],
+"No llegaste a tiempo con el encargo de {lugar}: {que}. Han tenido que buscarlo en otro sitio.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
+],
 "No llegaste a tiempo: {n} ha dado a luz sin ti. Te espera para que conozcas al bebé y le pongáis nombre.": [
 "juego/familia.py",
 "data/datos/familia.json"
@@ -160665,6 +160855,10 @@
 ],
 "Os quedáis abrazados. {n} espera contigo hasta que te apetece hablar.": [
 "juego/escenas_privadas.py"
+],
+"Os quedáis charlando un rato de gallinas, de lluvia y de lo caro que está todo.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
 ],
 "Os quedáis dentro, a oscuras, hablando bajito. {n} te cuenta un secreto y te hace jurar que no lo dirás.": [
 "data/datos/familia.json"
@@ -168484,6 +168678,9 @@
 "Pierdes": [
 "editor/esquema_vida_honrada.py"
 ],
+"Pierdes algo de confianza aquí.": [
+"juego/venta_patio.py"
+],
 "Pierdes dinero, pero te quitas peso de encima.": [
 "data/datos/evolucion.json"
 ],
@@ -170065,6 +170262,12 @@
 "Pollitos": [
 "juego/catalogo_sonidos.py"
 ],
+"Pollitos de un encargo, como mucho": [
+"editor/esquema_tiendas_casa.py"
+],
+"Pollitos de un encargo, como poco": [
+"editor/esquema_tiendas_casa.py"
+],
 "Pollitos en el patio": [
 "juego/patio_casa.py"
 ],
@@ -170973,6 +171176,10 @@
 ],
 "Por ciento de lo que cuesta comprarlo, de 1 a 100.": [
 "editor/esquema_almacenes.py"
+],
+"Por ciento de lo que cuesta comprarlo.": [
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py"
 ],
 "Por ciento de lo que cuesta hacerlo a mano.": [
 "editor/esquema_negocios_ampliar.py"
@@ -181010,6 +181217,9 @@
 "Quieren recuperar el que fue su barrio.": [
 "juego/reconquista.py"
 ],
+"Quieren una caja de género fresco. Vale cualquier fruta o verdura de tu patio, de tu huerto o de tus frutales.": [
+"juego/venta_patio.py"
+],
 "Quieren vaciar la sierra y venderla a trozos. Si algún día decides de qué lado estás, aquí hay sitio.": [
 "data/mods/rocaviva.json"
 ],
@@ -190882,6 +191092,12 @@
 ],
 "Salud que recupera el ganado con el veterinario": [
 "editor/esquema_ganaderia.py"
+],
+"Salud que recuperan los tuyos cada hora que duermes, por ciento": [
+"editor/esquema_evolucion.py"
+],
+"Salud que recuperan los tuyos cada hora, por ciento": [
+"editor/esquema_evolucion.py"
 ],
 "Salud que recuperas durmiendo bien": [
 "editor/esquema_social_foro.py"
@@ -202559,6 +202775,9 @@
 "Soltar el volante y seguir como un viaje": [
 "juego/carretera_viaje.py"
 ],
+"Soltar en el patio lo que llevas en la caja: {que}": [
+"juego/venta_patio.py"
+],
 "Soltar la bomba de freno": [
 "data/datos/talleres.json"
 ],
@@ -207808,6 +208027,10 @@
 "Te compras una grabadora de mano.": [
 "juego/sonido_mas.py"
 ],
+"Te comprometes a llevar a {lugar} {que}. Tienes {dias} días.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
+],
 "Te comprometes a un número de turnos cada {entero} días. Cobras cada turno como siempre y, al acabar el periodo, la nómina según tu evaluación. Faltar o hacerlo mal trae avisos, y con {entero2} avisos te despiden.": [
 "juego/menus_honrado.py"
 ],
@@ -207944,6 +208167,10 @@
 ],
 "Te cuentan cómo acabó un caso": [
 "editor/esquema_comisaria.py"
+],
+"Te cuentan cómo va el día y quién ha preguntado por tus huevos.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
 ],
 "Te cuentan lo mismo con palabras distintas: los que salieron perdiendo con lo que hiciste han mandado gente al Bar La Gaviota. Y los que salieron ganando han venido a avisarte.": [
 "data/datos/misiones_extra2.json"
@@ -213763,6 +213990,9 @@
 "Tienda que vende portátiles": [
 "editor/esquema_portatil.py"
 ],
+"Tiendas de alimentación donde vender": [
+"editor/esquema_tiendas_casa.py"
+],
 "Tiendas de comida que lo tienen": [
 "editor/esquema_locales.py"
 ],
@@ -214462,6 +214692,9 @@
 ],
 "Tienes {n} de {t} pistas.": [
 "juego/grabaciones.py"
+],
+"Tienes {n} días. Cuando se acerca la fecha, sale en la agenda del móvil.": [
+"juego/venta_patio.py"
 ],
 "Tienes {n} en préstamo: {lista}": [
 "juego/biblioteca.py"
@@ -215605,6 +215838,9 @@
 ],
 "Todavía no hay récord de la semana: nadie aparece en las tablas.": [
 "juego/clasificaciones.py"
+],
+"Todavía no lo llevas todo: tienes {a} de {b}.": [
+"juego/venta_patio.py"
 ],
 "Todavía no puedes sacrificar a tus {animales}: llevan el medicamento y el matadero no los admite hasta dentro de {dias} días.": [
 "juego/ganaderia.py",
@@ -221089,6 +221325,9 @@
 ],
 "Tus fichas: {f}. Has comprado {e}": [
 "juego/ocio_poquer.py"
+],
+"Tus guardaespaldas y los de tu banda se curan solos. Con lo de serie, recuperan casi toda la salud cuando duermes, en casa, en un hotel o donde sea, y un poco cada hora. Con solo al dormir, el resto del día no suben. Con no, hay que curarles con botiquines. Quien esté en el suelo tiene que levantarse antes.": [
+"juego/banda_heridos.py"
 ],
 "Tus guardaespaldas y los de tu banda también pueden recibir disparos de los enemigos: a veces van a por ellos en lugar de a por ti, más si están más cerca. Pierden salud y, sin salud, caen noqueados un rato; se levantan solos con poca salud, o al momento si les curas con un botiquín. Con noqueados, que es lo de serie, nunca mueren por esto; con realista, si les vuelven a dar en el suelo, mueren y es una baja de tu banda; con no, como antes: los enemigos solo te disparan a ti.": [
 "juego/banda_heridos.py"
@@ -234111,6 +234350,9 @@
 "Unidades que se venden de una vez en la calle": [
 "editor/esquema_tactica.py"
 ],
+"Unidades que te compra cada sitio al día": [
+"editor/esquema_tiendas_casa.py"
+],
 "Unidades que te llevas como mucho en un robo": [
 "editor/esquema_constructor.py"
 ],
@@ -234556,6 +234798,10 @@
 ],
 "Uno por línea, con su artículo: una pareja joven con un bebé.": [
 "editor/esquema.py"
+],
+"Uno por línea, con su identificador.": [
+"editor/esquema_tiendas_casa.py",
+"editor/esquema_tiendas_casa.py"
 ],
 "Uno por línea, con su identificador. Escribe ninguno si no hay.": [
 "editor/esquema_tiendas_casa.py",
@@ -235842,6 +236088,10 @@
 ],
 "Vacías el bidón en el depósito de {nombre}.{combustible_txt}": [
 "juego/combustible.py"
+],
+"Vacías la caja en {lugar}, y huele a campo. Te pagan {euros}.": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
 ],
 "Vacías la cesta: cada cosa, a su sitio.": [
 "juego/cesta_ropa.py"
@@ -238308,6 +238558,9 @@
 "juego/menus_almacenes_locales.py",
 "juego/menus_almacenes_locales.py"
 ],
+"Vender huevos, fruta y verdura: {n} unidades, {e}. Confianza {c} de 100": [
+"juego/venta_patio.py"
+],
 "Vender la carne y la piel: una pieza por {v}": [
 "juego/ocio.py"
 ],
@@ -238322,6 +238575,9 @@
 ],
 "Vender la cosecha": [
 "editor/esquema_trabajos_mundo.py"
+],
+"Vender las aves de la caja: {que}. {e}": [
+"juego/venta_patio.py"
 ],
 "Vender las grabaciones nuevas a Radio Puerto Bravo": [
 "juego/sonido_mas.py"
@@ -238346,6 +238602,14 @@
 ],
 "Vender lo elaborado a la cooperativa, al por mayor": [
 "juego/agroindustria.py"
+],
+"Vender lo que da tu casa": [
+"juego/venta_patio.py",
+"data/datos/contenido_en_linea.json",
+"data/datos/contenido_en_linea.json"
+],
+"Vender lo que da tu casa: números, sitios y frases": [
+"editor/esquema_tiendas_casa.py"
 ],
 "Vender los despojos: {euros}": [
 "juego/ganaderia.py"
@@ -241799,6 +242063,9 @@
 "Vuelve la historia «El secreto de los niños desaparecidos», que dejaste para otro momento.": [
 "juego/marli_menus.py"
 ],
+"Vuelve mañana, o prueba en otro sitio.": [
+"juego/venta_patio.py"
+],
 "Vuelve mañana.": [
 "juego/menus_mente_vida.py"
 ],
@@ -241844,6 +242111,9 @@
 ],
 "Vuelven a tiempo, de milagro. No era un día para salir.": [
 "data/datos/evolucion.json"
+],
+"Vuelven al gallinero, si hay sitio.": [
+"juego/venta_patio.py"
 ],
 "Vuelven de {a} a {b} días después": [
 "editor/esquema_crimen_memoria.py"
@@ -246211,6 +246481,9 @@
 ],
 "al cumplir cada año": [
 "juego/plazos_fijos.py"
+],
+"al dormir y con el tiempo": [
+"juego/banda_heridos.py"
 ],
 "al día siguiente": [
 "juego/menus_opciones.py",
@@ -257541,6 +257814,9 @@
 "data/datos/carreteras.json",
 "data/datos/carreteras.json"
 ],
+"fruta o verdura, {n} unidades": [
+"juego/venta_patio.py"
+],
 "frutales: no": [
 "data/datos/avisos_movil.json"
 ],
@@ -257680,6 +257956,9 @@
 ],
 "gallinas": [
 "data/datos/evolucion.json"
+],
+"gallinas, {n}": [
+"juego/venta_patio.py"
 ],
 "gana el {equipo}": [
 "juego/estadio.py",
@@ -263615,6 +263894,9 @@
 "data/datos/cursos_vacaciones.json",
 "data/datos/cursos_vacaciones.json"
 ],
+"lo que se vende sale del patio de tus casas, que se juega en tu partida, sin conexión.": [
+"data/datos/contenido_en_linea.json"
+],
 "lo que sospechan de tu infiltrado en la comisaría": [
 "juego/estilos.py"
 ],
@@ -265975,6 +266257,7 @@
 "juego/ataudes_distancia.py",
 "juego/banda_ajena_menus.py",
 "juego/banda_heridos.py",
+"juego/banda_heridos.py",
 "juego/banda_negocios.py",
 "juego/banda_viva.py",
 "juego/bano.py",
@@ -266137,6 +266420,7 @@
 "juego/tratos_hampa.py",
 "juego/turno_comisaria.py",
 "juego/vacaciones.py",
+"juego/venta_patio.py",
 "juego/viaje_familia.py",
 "juego/vida_en_casa.py",
 "juego/vida_en_casa.py",
@@ -268376,6 +268660,10 @@
 ],
 "policías": [
 "juego/trucos.py"
+],
+"pollitos, {n}": [
+"juego/venta_patio.py",
+"juego/venta_patio.py"
 ],
 "pone": [
 "juego/sistemas.py"
@@ -271397,6 +271685,9 @@
 "data/datos/avisos_movil.json",
 "data/datos/avisos_movil.json"
 ],
+"solo al dormir": [
+"juego/banda_heridos.py"
+],
 "solo al fijarlo": [
 "juego/menus_opciones.py"
 ],
@@ -272136,6 +272427,9 @@
 "sí, con el eco del sitio": [
 "juego/disparos_estereo.py"
 ],
+"sí, con encargos": [
+"juego/venta_patio.py"
+],
 "sí, con mucha paciencia": [
 "juego/aviso_pendientes.py"
 ],
@@ -272237,6 +272531,9 @@
 ],
 "sí, sin desgaste": [
 "juego/proteccion_piezas.py"
+],
+"sí, sin encargos": [
+"juego/venta_patio.py"
 ],
 "sí, sin prisa": [
 "juego/llevar_conocido.py"
@@ -280653,7 +280950,8 @@
 "data/datos/vida.json"
 ],
 "{cosa} ({n})": [
-"juego/despensa_campo.py"
+"juego/despensa_campo.py",
+"juego/venta_patio.py"
 ],
 "{cosa} aún aguanta: lo vuelves a colocar.": [
 "juego/dependiente.py"
@@ -291225,6 +291523,9 @@
 "{n}, al {pct} por ciento": [
 "juego/mecanico_mas.py"
 ],
+"{n}, al {s} por ciento": [
+"juego/banda_heridos.py"
+],
 "{n}, antes de acabar el día: «{dice}»": [
 "juego/pareja_dia.py",
 "data/datos/pareja_dia.json"
@@ -299147,6 +299448,10 @@
 "juego/afluencia.py",
 "data/datos/evolucion.json"
 ],
+"«Lo de casa se nota», te dicen. «Trae más cuando tengas».": [
+"juego/venta_patio.py",
+"data/datos/tiendas_casa.json"
+],
 "«Lo de {dato}, {hace}, fue un desastre. Y aun así, mira: aquí seguimos.»": [
 "data/datos/pareja_dia.json",
 "data/datos/pareja_dia.json"
@@ -304394,6 +304699,9 @@
 ],
 "Último día para entregar a {n}": [
 "juego/agenda.py"
+],
+"Último día para llevar a {lugar} {que}": [
+"juego/venta_patio.py"
 ],
 "Último mensaje. ": [
 "juego/voz.py",

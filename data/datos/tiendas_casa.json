@@ -287,6 +287,81 @@
       ]
     }
   ],
+  "venta_patio": [
+    {
+      "id": "general",
+      "tienda_pct": 65,
+      "mercado_pct": 80,
+      "confianza_pct": 15,
+      "tope_dia": 12,
+      "vender_horas": 0.25,
+      "pollito_precio": 5,
+      "gallina_precio": 11,
+      "caja_max": 12,
+      "confianza_venta": 2,
+      "confianza_encargo": 10,
+      "confianza_falla": 8,
+      "charla_desde": 20,
+      "encargo_dias": 12,
+      "encargo_cada": 3,
+      "pollitos_min": 2,
+      "pollitos_max": 4,
+      "pollitos_pago": 15,
+      "verdura_min": 6,
+      "verdura_max": 12,
+      "verdura_pago": 4,
+      "encargo_extra": 20,
+      "mercados": [
+        "mercado_pb",
+        "sl_mercado"
+      ],
+      "tiendas": [
+        "tienda_paco",
+        "horno_santelmo",
+        "tienda_centro",
+        "tienda_playa"
+      ],
+      "sonidos_pollitos": [
+        "pollitos"
+      ],
+      "sonidos_gallinas": [
+        "gallina"
+      ],
+      "frases_vender": [
+        "En {lugar} miran lo que traes y se lo quedan: {detalle}. Te pagan {euros}.",
+        "Dejas en el mostrador {detalle}. Te pagan {euros}."
+      ],
+      "frases_aves": [
+        "Abres la caja y todo el puesto se asoma. Se quedan con {detalle} y te pagan {euros}."
+      ],
+      "frases_charla": [
+        "«Lo de casa se nota», te dicen. «Trae más cuando tengas».",
+        "Te cuentan cómo va el día y quién ha preguntado por tus huevos.",
+        "Os quedáis charlando un rato de gallinas, de lluvia y de lo caro que está todo."
+      ],
+      "frases_caja_pollitos": [
+        "Metes los pollitos en una caja con paja: {n}. Ya puedes llevarlos al mercado."
+      ],
+      "frases_caja_gallina": [
+        "Metes una gallina en la caja, con protestas. Ya puedes llevarla al mercado."
+      ],
+      "frases_soltar": [
+        "Abres la caja en el patio y salen corriendo cada cual por su lado."
+      ],
+      "frases_aceptar": [
+        "Te comprometes a llevar a {lugar} {que}. Tienes {dias} días."
+      ],
+      "frases_entrega_pollitos": [
+        "Entregas los pollitos en {lugar}. Ya tienen quien los críe. Te pagan {euros}."
+      ],
+      "frases_entrega_verdura": [
+        "Vacías la caja en {lugar}, y huele a campo. Te pagan {euros}."
+      ],
+      "frases_falla": [
+        "No llegaste a tiempo con el encargo de {lugar}: {que}. Han tenido que buscarlo en otro sitio."
+      ]
+    }
+  ],
   "establo_casa": [
     {
       "id": "general",

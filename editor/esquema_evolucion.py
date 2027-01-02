@@ -246,7 +246,9 @@ _NUMEROS["banda_heridos"] = {
     "blanco_pct": (tr("Probabilidad de que un enemigo apunte a uno de los tuyos"), _PCT, 0, 100),
     "mas_cerca_pct": (tr("Y de más si está más cerca del enemigo que tú"), _PCT, 0, 100),
     "dano_pct": (tr("Daño que reciben, por ciento del arma"), _PCT, 0, 100), "noqueado_seg": (tr("Segundos en el suelo, noqueado"), "", 1, 600),
-    "levanta_pct": (tr("Salud con la que se levantan, por ciento"), _PCT, 1, 100), "herido_pct": (tr("Salud por debajo de la que se dice que está herido, por ciento"), _PCT, 0, 100)}
+    "levanta_pct": (tr("Salud con la que se levantan, por ciento"), _PCT, 1, 100), "herido_pct": (tr("Salud por debajo de la que se dice que está herido, por ciento"), _PCT, 0, 100),
+    "recupera_hora_pct": (tr("Salud que recuperan los tuyos cada hora, por ciento"), _PCT, 0, 100),
+    "dormir_hora_pct": (tr("Salud que recuperan los tuyos cada hora que duermes, por ciento"), _PCT, 0, 100)}
 _NUMEROS["ninera"] = {
     "ninera_precio": (tr("Precio de la niñera por día"), "", 0, 100000), "guarderia_precio": (tr("Precio de la guardería por día"), "", 0, 100000),
     "desde": (tr("Hora desde la que hace falta alguien"), "", 0, 23), "hasta": (tr("Hora de la tarde en que se mira si alguien se ha ocupado"), "", 1, 23),

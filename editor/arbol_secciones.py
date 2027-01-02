@@ -101,7 +101,7 @@ GRUPOS = [
             "ajuste_almacenes produccion_legal"),
         (tr("Comprar y vender casas y negocios"), "venta_casa venta_lugares mercado_vivo mercado_precios eventos_mercado distritos_mercado"),
         (tr("Alquileres e inquilinos"), "alquiler alquileres *inquilino*"),
-        (tr("Tu casa"), "muebles *_casa casa_limpia"),
+        (tr("Tu casa"), "muebles *_casa casa_limpia venta_patio"),
         (tr("Banco, bolsa y movimientos"), "riesgo_banco ajuste_pagos "
             "intereses_banco plazos_fijos bolsa bolsa_empresas ajuste_movimientos conceptos_dinero"),
         (tr("Joyería"), "joyeria *_joyeria joyas_puestas"),

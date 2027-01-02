@@ -61,6 +61,7 @@ class Necesidades:
                 self.decir(texto)
 
     def pasar_necesidades(self, minutos, durmiendo=False):
+        self.sis.heridos.pasan_horas(minutos, durmiendo)        # los tuyos se recuperan (banda_heridos.py)
         if durmiendo:
             self.sis.vida_mas.al_dormir(minutos)                 # cómo has dormido (vida_mas.py, 1.8.6)
         if not self.vida_realista() or minutos <= 0:

@@ -9,6 +9,8 @@ Antes, los enemigos solo te disparaban a ti: tus guardaespaldas y los de tu band
   acercas con un botiquín (la tecla de curar a los tuyos), se levanta al momento.
 - Con «realista», si le vuelven a dar estando en el suelo, muere: es una baja de tu banda, como cualquier otra (se le
   despide en el cementerio). Con «noqueados», que es lo de serie, nunca muere por esto. Con «no», como antes: no les dan.
+- Recuperan la salud (opción «banda_recupera»): al dormir tú, casi toda; y despacio, con las horas. Con «dormir», solo al
+  dormir; con «no», solo con botiquines. A quien esté en el suelo no le cuenta.
 - Mientras vas en un vehículo, los tuyos van contigo y los tiros los recibe el vehículo, como siempre.
 
 Subsistema p.sis.heridos. No guarda nada en la partida: es cosa del tiroteo. Los números y las frases, en los datos
@@ -21,16 +23,18 @@ from .ajustes import Ajustes
 from .subsistemas import Subsistema, registrar
 
 AJ = Ajustes("banda_heridos", {
-    "blanco_pct": 30, "mas_cerca_pct": 50, "dano_pct": 40, "noqueado_seg": 40, "levanta_pct": 30, "herido_pct": 50,
+    "blanco_pct": 30, "mas_cerca_pct": 50, "dano_pct": 40, "noqueado_seg": 40, "levanta_pct": 30, "herido_pct": 50, "recupera_hora_pct": 5, "dormir_hora_pct": 13,
 }, {
     "frases_herido": [tr("¡Le han dado a {n}! Le cuesta seguir en pie."), tr("{n} se lleva un tiro y aguanta como puede.")],
     "frases_noqueado": [tr("¡{n} cae! Se queda en el suelo, fuera de combate. Se levantará en un rato, o antes con un botiquín.")],
     "frases_levanta": [tr("{n} se levanta del suelo, con dolor, y vuelve contigo.")],
     "frases_levanta_botiquin": [tr("Con el botiquín, {n} se pone en pie y vuelve a la pelea.")],
+    "frases_descansan": [tr("Los tuyos también han descansado, y se les nota: {detalle}.")],
     "frases_muere": [tr("Han rematado a {n} en el suelo. Es una baja de los tuyos.")],
-}, cero=("blanco_pct", "mas_cerca_pct", "dano_pct", "herido_pct"))
+}, cero=("blanco_pct", "mas_cerca_pct", "dano_pct", "herido_pct", "recupera_hora_pct", "dormir_hora_pct"))
 
 MODOS = ("noqueados", "realista", "no")
+RECUPERA = ("no", "dormir", "normal")
 
 
 @registrar
@@ -112,6 +116,35 @@ class Heridos(Subsistema):
             p.banda_quitar_ficha(getattr(a, "bid", None))
         p.sis.avisos_voz.corto(AJ.frase("frases_muere", n=a.nombre), interrumpir=True, prioridad="secundario")
 
+    # ------------------------------------------------------------------ recuperarse
+    def recupera(self):
+        v = self.p.cfg["banda_recupera"]
+        return v if v in RECUPERA else "normal"
+
+    def _recuperar(self, horas, pct):
+        """Sube la salud de los tuyos que no estén en el suelo. Devuelve a quiénes les ha subido."""
+        if horas <= 0 or pct <= 0:
+            return []
+        suben = []
+        for a in self.p.personas:
+            if a.tipo != "aliado" or a.muerto or self.noqueado(a):
+                continue
+            tope = self.p.salud_max_aliado(a)
+            if 0 < a.salud < tope:
+                a.salud = min(tope, float(a.salud) + tope * pct / 100.0 * horas)
+                suben.append(a)
+        return suben
+
+    def pasan_horas(self, minutos, durmiendo):
+        """Pasa el tiempo, poco a poco o de golpe (necesidades.pasar_necesidades). Durmiendo se recupera mucho más, y se dice al despertar."""
+        modo = self.recupera()
+        if modo == "no" or (modo == "dormir" and not durmiendo):
+            return
+        suben = self._recuperar(float(minutos) / 60.0, AJ("dormir_hora_pct" if durmiendo else "recupera_hora_pct"))
+        if suben and durmiendo:
+            self.p.decir(AJ.frase("frases_descansan", detalle=", ".join(tr("{n}, al {s} por ciento").format(
+                n=a.nombre, s=int(100 * a.salud / self.p.salud_max_aliado(a))) for a in suben)))
+
     # ------------------------------------------------------------------ en el suelo
     def paso(self, a, dt):
         """Cada fotograma de uno de los tuyos (extras.py). True si está en el suelo: ni anda ni dispara."""
@@ -142,4 +175,8 @@ def opciones(lista_p, si_no):
                    "más si están más cerca. Pierden salud y, sin salud, caen noqueados un rato; se levantan solos con poca salud, o al momento si les curas "
                    "con un botiquín. Con noqueados, que es lo de serie, nunca mueren por esto; con realista, si les vuelven a dar en el suelo, mueren y es "
                    "una baja de tu banda; con no, como antes: los enemigos solo te disparan a ti.")),
+        lista_p("banda_recupera", tr("Los tuyos recuperan la salud"),
+                {"no": tr("no"), "dormir": tr("solo al dormir"), "normal": tr("al dormir y con el tiempo")},
+                tr("Tus guardaespaldas y los de tu banda se curan solos. Con lo de serie, recuperan casi toda la salud cuando duermes, en casa, en un hotel o donde sea, "
+                   "y un poco cada hora. Con solo al dormir, el resto del día no suben. Con no, hay que curarles con botiquines. Quien esté en el suelo tiene que levantarse antes.")),
     ]

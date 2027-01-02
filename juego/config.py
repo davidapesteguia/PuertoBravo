@@ -541,6 +541,7 @@ POR_DEFECTO = {
     "vacaciones_trabajo": "normal",   # las vacaciones de tu empleo fijo: normal | generosas | estrictas | no (vacaciones.py)
     "permiso_salir": "normal",     # tus hijos adolescentes te piden permiso para salir: normal | rebeldes | tranquilos | no (instituto.py, issue 224)
     "ropa_hijos": True,            # ropa para tus hijos en las tiendas de ropa (ropa_hijos.py, issue 114)
+    "banda_recupera": "normal",    # los tuyos recuperan salud: no | dormir | normal (banda_heridos.py)
     "banda_heridos": "noqueados",  # los tuyos reciben en los tiroteos: noqueados | realista | no (banda_heridos.py, foro 1047)
     "negocios_mas": True,          # los negocios nuevos con lo suyo: flota, programas, producción, servicios y juegos (negocios_mas.py, 1.8.6, issue 135)
     "tragaperras": "variadas",     # las tragaperras: variadas (cada sitio las suyas) | clasica (la de siempre) (tragaperras.py, issue 135)
@@ -780,6 +781,7 @@ POR_DEFECTO = {
     "cesta_ropa": "flechas",       # varias prendas y pagar una vez: flechas (Intro compra al momento; flecha derecha, a la cesta) | siempre | no (cesta_ropa.py)
     "puerta_sucio": "no",          # no dejarte entrar en algunos sitios con mala pinta: no | suave | realista (puerta_sucio.py)
     "patio_casa": "normal",        # el patio de tus casas: no | facil | normal (patio_casa.py)
+    "venta_patio": "normal",       # vender en mercados y tiendas lo que da tu casa: no | sin_encargos | normal (venta_patio.py)
     "patio_cria": "normal",        # que haya pollitos en el patio: no | facil | normal (patio_casa.py)
     "patio_gallo": "normal",       # el canto de tu gallo: no | sin_quejas | normal (patio_casa.py)
     "establo_casa": "normal",      # el establo de tus casas con terreno: no | facil | normal (establo_casa.py)
@@ -1094,6 +1096,7 @@ OPCIONES = {
     "ataudes_distancia": ["plazo", "momento", "no"],
     "limpiar_casa": ["no", "suave", "realista"],
     "patio_casa": ["no", "facil", "normal"],
+    "venta_patio": ["no", "sin_encargos", "normal"],
     "patio_cria": ["no", "facil", "normal"],
     "patio_gallo": ["no", "sin_quejas", "normal"],
     "establo_casa": ["no", "facil", "normal"],
@@ -1324,6 +1327,7 @@ OPCIONES = {
     "ritmo_experiencia": ["normal", "lento", "rapido"],
     "desgaste_armas": ["suave", "realista", "no"],
     "banda_heridos": ["noqueados", "realista", "no"],
+    "banda_recupera": ["no", "dormir", "normal"],
     "tragaperras": ["variadas", "clasica"],
     "bingo": ["marca_solo", "a_mano", "todo_solo", "no"],
     "clientela_negocios": ["viva", "sencilla", "no"],

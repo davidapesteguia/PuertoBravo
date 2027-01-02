@@ -361,7 +361,7 @@ SECCIONES_PRIVADAS = tuple(clave for _, claves in ARCHIVOS_PRIVADOS for clave in
 # oficio, lo que trae cada turno y las empresas que se pueden abrir
 SECCIONES_OFICIOS_OIDO = ("ajuste_oficios_oido", "ajuste_empresa_oficio", "oficios_oido", "averias_electricas", "casos_cerrajero", "pacientes_veterinario",
                           "males_animales", "llamadas_emergencia", "tramos_radio", "empresas_oficio")
-SECCIONES_TIENDAS_CASA = ("cesta_ropa", "calzado_gasto", "cocina_pasos", "casa_limpia", "tareas_casa", "patio_casa", "establo_casa", "puerta_sucio", "ventanilla_comida")
+SECCIONES_TIENDAS_CASA = ("cesta_ropa", "calzado_gasto", "cocina_pasos", "casa_limpia", "tareas_casa", "patio_casa", "venta_patio", "establo_casa", "puerta_sucio", "ventanilla_comida")
 # Conducir el tren y el tranvía (ferrocarril.json): números y frases, los modelos, las líneas con sus paradas y horarios, y los sucesos
 SECCIONES_FERROCARRIL = ("ferrocarril", "trenes", "lineas_tren", "sucesos_tren", "ajuste_sucesos_tren")
 

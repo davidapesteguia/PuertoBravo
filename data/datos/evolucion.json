@@ -1545,6 +1545,11 @@
       ],
       "frases_muere": [
         "Han rematado a {n} en el suelo. Es una baja de los tuyos."
+      ],
+      "recupera_hora_pct": 5,
+      "dormir_hora_pct": 13,
+      "frases_descansan": [
+        "Los tuyos también han descansado, y se les nota: {detalle}."
       ]
     }
   ],

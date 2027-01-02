@@ -1,8 +1,8 @@
 """Esquema del editor para las tiendas y la casa (tiendas_casa.json): la cesta de las tiendas de ropa (cesta_ropa.py), el
-calzado que se gasta (ropa_usada.py), cocinar por pasos (cocina_pasos.py), limpiar la casa (casa_limpia.py), su patio (patio_casa.py) y su establo (establo_casa.py), los sitios que
+calzado que se gasta (ropa_usada.py), cocinar por pasos (cocina_pasos.py), limpiar la casa (casa_limpia.py), su patio (patio_casa.py), vender lo que da (venta_patio.py), su establo (establo_casa.py), los sitios que
 no te dejan entrar con mala pinta (puerta_sucio.py) y la comida por la ventanilla del coche (ventanilla_comida.py)."""
 from juego.i18n import tr
-from juego import casa_limpia, cesta_ropa, cocina_pasos, establo_casa, patio_casa, puerta_sucio, ropa_usada, ventanilla_comida
+from juego import casa_limpia, cesta_ropa, cocina_pasos, establo_casa, patio_casa, puerta_sucio, ropa_usada, venta_patio, ventanilla_comida
 
 
 def c(k, e, t="texto", ayuda="", **kw):
@@ -35,6 +35,29 @@ _NUM = {
         "punto_maximo": (tr("Lo que tarda en estar en su punto, como mucho"), tr("En segundos de verdad."), 1, 120),
         "margen_punto": (tr("Margen para sacarlo perfecto tras el aviso"), _SEG, 0.2, 60),
         "se_quema": (tr("Cuánto tarda en quemarse tras el aviso"), _SEG, 0.2, 120),
+    },
+    "venta_patio": {
+        "tienda_pct": (tr("Lo que paga una tienda"), tr("Por ciento de lo que cuesta comprarlo."), 0, 100),
+        "mercado_pct": (tr("Lo que paga un mercado"), tr("Por ciento de lo que cuesta comprarlo."), 0, 100),
+        "confianza_pct": (tr("Lo que pagan de más con toda la confianza"), _PCT, 0, 100),
+        "tope_dia": (tr("Unidades que te compra cada sitio al día"), "", 1, 1000),
+        "vender_horas": (tr("Horas que lleva vender"), "", 0, 24),
+        "pollito_precio": (tr("Lo que pagan por un pollito"), tr("En euros."), 0, 1000000),
+        "gallina_precio": (tr("Lo que pagan por una gallina"), tr("En euros. Nunca más de lo que cuesta comprarla."), 0, 1000000),
+        "caja_max": (tr("Aves que caben en la caja"), "", 1, 1000),
+        "confianza_venta": (tr("Confianza que da cada venta"), "", 0, 100),
+        "confianza_encargo": (tr("Confianza que da un encargo entregado"), "", 0, 100),
+        "confianza_falla": (tr("Confianza que quita un encargo fallado"), "", 0, 100),
+        "charla_desde": (tr("Confianza desde la que te dan conversación"), "", 0, 100),
+        "encargo_dias": (tr("Días para llevar un encargo"), "", 1, 365),
+        "encargo_cada": (tr("Días entre un encargo y el siguiente"), "", 0, 365),
+        "pollitos_min": (tr("Pollitos de un encargo, como poco"), "", 1, 1000),
+        "pollitos_max": (tr("Pollitos de un encargo, como mucho"), "", 1, 1000),
+        "pollitos_pago": (tr("Lo que pagan por cada pollito de un encargo"), tr("En euros."), 0, 1000000),
+        "verdura_min": (tr("Fruta y verdura de un encargo, como poco"), tr("En unidades."), 1, 1000),
+        "verdura_max": (tr("Fruta y verdura de un encargo, como mucho"), tr("En unidades."), 1, 1000),
+        "verdura_pago": (tr("Lo que pagan por cada unidad de un encargo"), tr("En euros."), 0, 1000000),
+        "encargo_extra": (tr("Lo que pagan además por cualquier encargo"), tr("En euros."), 0, 1000000),
     },
     "patio_casa": {
         "precio": (tr("Preparar el patio"), tr("En euros."), 0, 1000000),
@@ -143,6 +166,18 @@ _FRASES = {
     "cocina_pasos": {
         "frases_bien": (tr("Un paso bien hecho"), ""), "frases_mal": (tr("Un paso mal hecho"), ""), "frases_dejar": (tr("Dejar la receta a medias"), ""),
     },
+    "venta_patio": {
+        "frases_vender": (tr("Al vender huevos, fruta o verdura"), "{lugar}, {detalle} y {euros}"),
+        "frases_aves": (tr("Al vender las aves de la caja"), "{detalle} y {euros}"),
+        "frases_charla": (tr("Lo que te cuentan cuando hay confianza"), ""),
+        "frases_caja_pollitos": (tr("Al meter los pollitos en la caja"), "{n}"),
+        "frases_caja_gallina": (tr("Al meter una gallina en la caja"), ""),
+        "frases_soltar": (tr("Al soltarlas en el patio"), ""),
+        "frases_aceptar": (tr("Al aceptar un encargo"), "{lugar}, {que} y {dias}"),
+        "frases_entrega_pollitos": (tr("Al entregar un encargo de pollitos"), "{lugar} y {euros}"),
+        "frases_entrega_verdura": (tr("Al entregar una caja de fruta y verdura"), "{lugar} y {euros}"),
+        "frases_falla": (tr("Aviso: no llegaste a tiempo"), "{lugar} y {que}"),
+    },
     "patio_casa": {
         "frases_preparar": (tr("Al preparar el patio"), "{n}"),
         "frases_bancal": (tr("Un bancal más"), "{n}"),
@@ -205,6 +240,8 @@ _FRASES = {
 _PASOS_TXT = tr("Uno por línea, en el orden en que se hacen: cortar, fuego, sazonar y punto.")
 # {clave: (etiqueta, tipo, ayuda, a qué hace referencia)}
 _LISTAS = {
+    "mercados": (tr("Mercados donde vender, también las aves"), "textos", tr("Uno por línea, con su identificador."), None),
+    "tiendas": (tr("Tiendas de alimentación donde vender"), "textos", tr("Uno por línea, con su identificador."), None),
     "pasos_no": (tr("Pasos de las recetas sin fuego"), "textos", tr("Uno por línea: cortar y sazonar."), None),
     "pasos_freir": (tr("Pasos de lo de sartén"), "textos", _PASOS_TXT, None),
     "pasos_hervir": (tr("Pasos de lo de olla"), "textos", _PASOS_TXT, None),
@@ -264,6 +301,7 @@ _MODULOS = (("cesta_ropa", cesta_ropa.AJ, tr("La cesta de las tiendas de ropa: f
             ("cocina_pasos", cocina_pasos.AJ, tr("Cocinar por pasos: números, pasos y frases")),
             ("casa_limpia", casa_limpia.AJ, tr("Limpiar la casa: números y frases")),
             ("patio_casa", patio_casa.AJ, tr("El patio de tus casas: números y frases")),
+            ("venta_patio", venta_patio.AJ, tr("Vender lo que da tu casa: números, sitios y frases")),
             ("establo_casa", establo_casa.AJ, tr("El establo de tus casas: números y frases")),
             ("puerta_sucio", puerta_sucio.AJ, tr("Los sitios que no te dejan entrar con mala pinta")),
             ("ventanilla_comida", ventanilla_comida.AJ, tr("La comida desde el coche: números y frases")))

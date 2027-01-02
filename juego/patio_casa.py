@@ -522,7 +522,7 @@ class PatioCasa(Subsistema):
             out.append(Opcion(tr("Darle las gallinas a un vecino"),
                               lambda: self._confirmar(tr("¿Le das todas las gallinas a un vecino?"), tr("Sí, que se las lleve"), lambda: (self.dar_gallinas(l), refrescar())),
                               ayuda=tr("Te da algo por ellas. El gallinero se queda, por si quieres otras.")))
-        return out
+        return out + self.p.sis.venta_patio.opciones_patio(l, hacer)
 
 
 def opciones(si_no, lista_p, D):

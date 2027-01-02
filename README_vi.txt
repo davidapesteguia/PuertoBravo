@@ -1,5 +1,5 @@
 PUERTO BRAVO: LEY DEL ASFALTO
-Trò chơi âm thanh thế giới mở, bằng tiếng Việt, tiếng Anh, tiếng Tây Ban Nha, tiếng Bồ Đào Nha Brasil, tiếng Nga, tiếng Ba Lan, tiếng Trung giản thể và tiếng Đức, hoàn toàn tiếp cận. Phiên bản 1.8.11.
+Trò chơi âm thanh thế giới mở, bằng tiếng Việt, tiếng Anh, tiếng Tây Ban Nha, tiếng Bồ Đào Nha Brasil, tiếng Nga, tiếng Ba Lan, tiếng Trung giản thể và tiếng Đức, hoàn toàn tiếp cận. Phiên bản 1.8.12.
 Trải nghiệm hoàn toàn bằng thính giác, sử dụng bàn phím hoặc tay cầm Xbox / PlayStation.
 
 ĐỂ CHƠI

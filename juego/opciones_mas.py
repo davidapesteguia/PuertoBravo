@@ -4,7 +4,7 @@ no cabe más.
 Cada módulo da las suyas con opciones(si_no, lista_p, D), como los del campo (opciones_campo.py), y se apunta en la lista
 de su sección. Salen al final de ella, en el orden en que se leen aquí, salvo las de DETRAS_DE, que van junto a las que
 tratan de lo mismo: con secciones de más de cien opciones, lo que va junto se oye junto."""
-from . import oficios_oido, abuelos_cuidan, acciones_lugar, alarma_golpes, ampliar_negocios, armas_en_casa, aparcado, armas_categorias, asaltos, aspecto_vehiculos, ataudes_distancia, cabina_pintura, establo_casa, cuenta_negocio, encargos_taller, gasolinera_propia, genero_piezas, pagar_de, avisar, aviso_pendientes, avisos_voz, calabozo, bolsas_compra, captura, turno_comisaria, cara_tapada, carretera_entorno, casa_limpia, cesta_ropa, cielo_ambiente, coche_pareja, cocina_pasos, cocina_raciones, dinero_movimientos, distancias, encargos_red, familia_tope, ferrocarril_sucesos, fijar_filtro, fin_cita, gente_conocida, grupo_golpes, helicoptero_ataque, herencia_eleccion, huida_agua, localidades_mods, llevar_conocido, locales_perdidos, mascaras, movil_apartados, negocios_mas, nietos, ninera_fija, nombres_gente, pareja_dia, patio_casa, perfil_juego, policia_mapa, por_contestar, prision_fuera, puerta_sucio, recuperar_regalo, semaforos, sucesos_fases, turnos_hosteleria, vacaciones, vehiculo_puerta, viaje_gps, rodeos, ventanilla_comida, viaje_familia, vida_en_casa, cursos
+from . import venta_patio, oficios_oido, abuelos_cuidan, acciones_lugar, alarma_golpes, ampliar_negocios, armas_en_casa, aparcado, armas_categorias, asaltos, aspecto_vehiculos, ataudes_distancia, cabina_pintura, establo_casa, cuenta_negocio, encargos_taller, gasolinera_propia, genero_piezas, pagar_de, avisar, aviso_pendientes, avisos_voz, calabozo, bolsas_compra, captura, turno_comisaria, cara_tapada, carretera_entorno, casa_limpia, cesta_ropa, cielo_ambiente, coche_pareja, cocina_pasos, cocina_raciones, dinero_movimientos, distancias, encargos_red, familia_tope, ferrocarril_sucesos, fijar_filtro, fin_cita, gente_conocida, grupo_golpes, helicoptero_ataque, herencia_eleccion, huida_agua, localidades_mods, llevar_conocido, locales_perdidos, mascaras, movil_apartados, negocios_mas, nietos, ninera_fija, nombres_gente, pareja_dia, patio_casa, perfil_juego, policia_mapa, por_contestar, prision_fuera, puerta_sucio, recuperar_regalo, semaforos, sucesos_fases, turnos_hosteleria, vacaciones, vehiculo_puerta, viaje_gps, rodeos, ventanilla_comida, viaje_familia, vida_en_casa, cursos
 from .i18n import tr
 
 
@@ -28,7 +28,7 @@ DETRAS_DE = {
     # Vida, reputación y consecuencias
     "tope_ingresos": ("dinero_sin_decir",),
     "catastrofes": ("sucesos_fases", "sucesos_fases_efecto", "acciones_lugar"),
-    "tu_casa": ("limpiar_casa", "limpieza_convive", "patio_casa", "patio_cria", "patio_gallo", "establo_casa"),
+    "tu_casa": ("limpiar_casa", "limpieza_convive", "patio_casa", "patio_cria", "patio_gallo", "venta_patio", "establo_casa"),
     "compras_internet": ("compra_espacio", "cocina_pasos", "ventanilla_comida"),
     "negocios_vivos": ("limpieza_automatica", "anuncio_radio"),
     "perro_rastreo": ("perro_defensa", "perro_adiestramiento"),
@@ -65,7 +65,7 @@ def _por_seccion():
         tr("Combate y dificultad"): (fijar_filtro, armas_categorias),
         tr("La calle: gente, policía y bandas"): (nombres_gente, gente_conocida, aviso_pendientes, calabozo, turno_comisaria, helicoptero_ataque, policia_mapa, cielo_ambiente, alarma_golpes, huida_agua, asaltos, mascaras, cara_tapada, captura),
         tr("Tu banda, tu armero y tu taller de armas"): (grupo_golpes, locales_perdidos),
-        tr("Vida, reputación y consecuencias"): (perfil_juego, dinero_movimientos, sucesos_fases, acciones_lugar, cesta_ropa, puerta_sucio, casa_limpia, patio_casa, establo_casa, bolsas_compra, cocina_pasos, cocina_raciones, turnos_hosteleria, oficios_oido, ventanilla_comida, coche_pareja, llevar_conocido, recuperar_regalo, vida_en_casa, armas_en_casa, pareja_dia, fin_cita, prision_fuera, vacaciones, cursos, viaje_familia, negocios_mas,
+        tr("Vida, reputación y consecuencias"): (perfil_juego, dinero_movimientos, sucesos_fases, acciones_lugar, cesta_ropa, puerta_sucio, casa_limpia, patio_casa, venta_patio, establo_casa, bolsas_compra, cocina_pasos, cocina_raciones, turnos_hosteleria, oficios_oido, ventanilla_comida, coche_pareja, llevar_conocido, recuperar_regalo, vida_en_casa, armas_en_casa, pareja_dia, fin_cita, prision_fuera, vacaciones, cursos, viaje_familia, negocios_mas,
                                                  cuenta_negocio, ampliar_negocios, pagar_de, gasolinera_propia, encargos_taller, cabina_pintura, genero_piezas, ataudes_distancia,
                                                   familia_tope, ninera_fija, nietos, abuelos_cuidan, herencia_eleccion),
         tr("El móvil y el portátil"): (avisar, por_contestar, movil_apartados),
